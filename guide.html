@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>使い方ガイド｜パワアド デッキシミュレーター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=M+PLUS+1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a13;--panel:#0f1a2e;--line:rgba(88,196,255,.22);--ink:#eef5ff;--mut:#9db1cc;--acc:#3fd8ff;--acc2:#6ff2c4;--gold:#ffd166;--warn:#ff9aac}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(800px 400px at 90% -10%,rgba(63,216,255,.14),transparent 60%),var(--bg);color:var(--ink);font:500 16px/1.75 "M PLUS 1",system-ui,-apple-system,"Hiragino Sans",sans-serif;padding:0 max(16px,env(safe-area-inset-left)) 60px}
+main{max-width:720px;margin:0 auto}
+header{padding:calc(24px + env(safe-area-inset-top)) 0 16px}
+.sys{font:700 11px/1 "Chakra Petch",sans-serif;letter-spacing:.28em;color:var(--acc)}
+h1{font-size:26px;margin:8px 0 2px;line-height:1.3}
+header p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:21px;margin:40px 0 6px;line-height:1.35;padding-left:12px;border-left:4px solid var(--acc)}
+h2 small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.meta{display:inline-flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.meta span{font-size:13px;font-weight:700;color:#03121c;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:999px;padding:3px 12px}
+/* 2択 */
+.choice{display:grid;gap:12px;margin:14px 0}
+@media(min-width:620px){.choice{grid-template-columns:1fr 1fr}}
+.opt{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.opt .tag{font:700 13px "Chakra Petch",sans-serif;color:var(--acc)}
+.opt h3{margin:2px 0 6px;font-size:18px}
+.opt ul{margin:0;padding:0;list-style:none;font-size:14px}
+.opt li{margin:2px 0}
+.opt .go{display:block;margin-top:10px;font-size:14px;font-weight:800;color:var(--acc)}
+.ok{color:var(--acc2);font-weight:800}.ng{color:var(--warn);font-weight:800}
+/* ステップ */
+.steps{list-style:none;counter-reset:s;padding:0;margin:10px 0;display:grid;gap:10px}
+.steps>li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 58px}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 17px "Chakra Petch",sans-serif;color:#03121c;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.steps b.t{display:block;font-size:17px;line-height:1.45}
+.steps p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.ui{display:inline-block;font-weight:800;color:var(--ink);background:rgba(63,216,255,.16);border:1px solid rgba(63,216,255,.5);border-radius:6px;padding:0 7px;margin:0 2px;line-height:1.6}
+.key{color:var(--gold);font-weight:800}
+code{font-family:ui-monospace,monospace;font-size:14px;color:var(--acc2);word-break:break-all}
+.box{border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}
+.box.note{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.5)}
+.box.note b{color:var(--gold)}
+.box.info{background:rgba(63,216,255,.07);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--acc);font-size:13px;white-space:nowrap}
+a{color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="sys">PAWA-AD / DECK SIMULATOR</div>
+  <h1>使い方ガイド</h1>
+  <p>はじめに、使い方を2つから選んでください。</p>
+</header>
+
+<!-- ======================= 2択 ======================= -->
+<h2>どっちで使う？</h2>
+<div class="choice">
+  <a class="opt" href="#a">
+    <div class="tag">A</div>
+    <h3>スマホでも使う（GitHub Pages）</h3>
+    <ul>
+      <li><span class="ok">◯</span> スマホのホーム画面にアイコンを置ける</li>
+      <li><span class="ok">◯</span> パソコンでも同じURLで使える</li>
+      <li><span class="ok">◯</span> 人にURLを送るだけで渡せる</li>
+      <li>無料。最初だけ <b>約15分</b> の準備</li>
+    </ul>
+    <span class="go">→ Aの手順へ（8ステップ）</span>
+  </a>
+  <a class="opt" href="#b">
+    <div class="tag">B</div>
+    <h3>パソコンだけで使う</h3>
+    <ul>
+      <li><span class="ok">◯</span> ファイルを開くだけ。<b>約3分</b>で使える</li>
+      <li><span class="ok">◯</span> アカウント登録なし</li>
+      <li><span class="ng">✕</span> スマホでは使えない</li>
+      <li><span class="ng">✕</span> 取り込みは「コピーして貼り付け」になる</li>
+    </ul>
+    <span class="go">→ Bの手順へ（3ステップ）</span>
+  </a>
+</div>
+<div class="box info">迷ったら <b>A</b> がおすすめです。あとから A に切り替えることもできます（バックアップを貼り付ければ、データもそのまま移せます）。</div>
+
+<!-- ======================= A ======================= -->
+<h2 id="a">A．スマホでも使う（GitHub Pages）<small>パソコンで準備して、スマホで使えるようにします</small></h2>
+<div class="meta"><span>全8ステップ</span><span>約15分</span><span>無料</span></div>
+
+<h3 style="margin:18px 0 4px">パソコンでやること（ステップ1〜6）</h3>
+<ol class="steps">
+  <li><b class="t">zipを解凍する</b><p>届いた <code>pawasim.zip</code> を解凍すると、<code>pawasim</code> フォルダができます。</p></li>
+  <li><b class="t"><a href="https://github.com/" target="_blank" rel="noopener">github.com</a> でアカウントを作る</b><p>メールアドレスで無料登録できます。持っていればログインするだけ。</p></li>
+  <li><b class="t">右上の <span class="ui">＋</span> → <span class="ui">New repository</span></b><p>名前に <code>pawasim</code> と入れて、<span class="ui">Public</span> を選び、<span class="ui">Create repository</span> を押します。</p></li>
+  <li><b class="t"><span class="ui">uploading an existing file</span> を押して、ファイルをドラッグ</b><p><span class="key">フォルダごとではなく、pawasim フォルダの「中身」8つを全部</span> まとめてドラッグします。終わったら <span class="ui">Commit changes</span>。</p></li>
+  <li><b class="t"><span class="ui">Settings</span> → 左の <span class="ui">Pages</span> を開く</b><p>Source を <span class="ui">Deploy from a branch</span>、Branch を <span class="ui">main</span> と <span class="ui">/(root)</span> にして <span class="ui">Save</span>。</p></li>
+  <li><b class="t">1〜2分待って、URLを開く</b><p><code>https://（あなたのユーザー名）.github.io/pawasim/</code> で開けたら完成です。<span class="key">このURLをLINEなどで自分のスマホに送ります。</span></p></li>
+</ol>
+
+<h3 style="margin:18px 0 4px">スマホでやること（ステップ7〜8）</h3>
+<ol class="steps" start="7" style="counter-reset:s 6">
+  <li><b class="t">送ったURLを <span class="key">Safari</span> で開く</b><p>LINEの中で開いた場合は、右下などの「Safariで開く」を押します。Androidは Chrome で開きます。</p></li>
+  <li><b class="t">共有ボタン → <span class="ui">ホーム画面に追加</span> → <span class="ui">追加</span></b><p>ホーム画面にアイコンができます。<span class="key">次からはこのアイコンから開いてください。</span>（Androidは「︙」→「アプリをインストール」）</p></li>
+</ol>
+<div class="box note"><b>大事：</b>iPhoneは、Safariのタブで開くだけだと、しばらく使わないうちにデータが消えることがあります。<b>必ずホーム画面のアイコンから使ってください。</b></div>
+<p>準備はここまでです。続けて <a href="#c">「C．はじめての取り込み」</a> へ進みます。</p>
+
+<!-- ======================= B ======================= -->
+<h2 id="b">B．パソコンだけで使う</h2>
+<div class="meta"><span>全3ステップ</span><span>約3分</span></div>
+<ol class="steps">
+  <li><b class="t">zipを解凍して、<code>pawasim</code> フォルダを決まった場所に置く</b><p>例：ドキュメントの中。<span class="key">あとから場所を動かさないでください。</span></p></li>
+  <li><b class="t"><code>index.html</code> を <span class="key">Chrome</span> で開く</b><p>右クリック →「プログラムから開く」→ Chrome。開いたページをブックマークしておくと、次から1クリックで開けます。</p></li>
+  <li><b class="t">続けて「C．はじめての取り込み」へ</b><p>パソコンだけの場合は、取り込みの最後が <span class="ui">コピーして貼り付け</span> になります（Cの中で説明します）。</p></li>
+</ol>
+
+<hr>
+
+<!-- ======================= C ======================= -->
+<h2 id="c">C．はじめての取り込み（A・B共通）<small>パワフルコネクト（公式）のキャラのデータをアプリに入れます</small></h2>
+<div class="meta"><span>全4ステップ</span><span>約20分（ほとんど待ち時間）</span></div>
+<ol class="steps">
+  <li><b class="t">取り込み用のブックマークを作る（最初の1回だけ）</b>
+    <p><b>パソコン：</b>アプリの <span class="ui">データ</span> タブにある <span class="ui">デッキシミュに取り込む</span> ボタンを、ブックマークバーへドラッグ。</p>
+    <p><b>iPhone：</b>①アプリの <span class="ui">データ</span> → <span class="ui">コードをコピー</span>　②Safariで適当なページを「ブックマークに追加」　③そのブックマークを「編集」して、<span class="key">URL欄を全部消してコピーしたコードを貼り付け</span>。</p></li>
+  <li><b class="t"><a href="https://pawafuru-connect.konami.net/characters" target="_blank" rel="noopener">パワフルコネクトのイベキャラ一覧</a> を開いて、作ったブックマークを押す</b><p>画面の下に「デッキシミュ 取り込み」のパネルが出ます。</p></li>
+  <li><b class="t"><span class="ui">全キャラを取り込む</span> を押して待つ</b><p><span class="key">約15分。画面は開いたまま</span>にしてください（スマホは画面を消さない）。</p></li>
+  <li><b class="t">アプリに送る</b>
+    <p><b>A の人：</b><span class="ui">アプリに送る</span> を押すだけ。アプリが開いて自動で保存されます。</p>
+    <p><b>B の人：</b><span class="ui">コピーして貼り付け</span> を押す → アプリの <span class="ui">データ</span> → 枠に貼り付けて <span class="ui">貼り付けて取り込む</span>。</p></li>
+</ol>
+
+<!-- ======================= D ======================= -->
+<h2 id="d">D．デッキを作る</h2>
+<div class="meta"><span>全3ステップ</span><span>約5分</span></div>
+<ol class="steps">
+  <li><b class="t"><span class="ui">手持ち</span> タブで凸数を登録</b><p><span class="ui">＋</span> を押すと「0凸」→ 押すごとに1凸ずつ上がります（最大10凸）。<span class="ui">−</span> で下げ、0凸から下げると「未所持」。</p></li>
+  <li><b class="t"><span class="ui">シミュ</span> タブで条件を選ぶ</b><p>シナリオ・ジョブ・属性・特化モードを選びます。欲しいスキルがあれば追加（<span class="ui">優先</span>＝加点／<span class="ui">必須</span>＝取れないデッキを外す）。</p></li>
+  <li><b class="t"><span class="ui">デッキを探す</span> を押す</b><p>点数の高い順に並びます。<span class="ui">内訳</span> で理由が見られ、<span class="ui">保存</span> でプリセット（5枠）に保存できます。</p></li>
+</ol>
+<table>
+  <tr><th>もっと使う</th><th>やり方</th></tr>
+  <tr><td>比べる</td><td>保存したデッキが「プリセットの比較」に並びます。<b>今の条件でそろえて</b> にすると同じ条件で比較。</td></tr>
+  <tr><td>入れ替える</td><td>結果の <b>組み替え</b> → 枠の <b>入替</b> を押すと、誰を入れると何点上がるかが出ます。押すとそのまま入れ替わります。</td></tr>
+  <tr><td>点数の決まり方を変える</td><td><b>評価の細かい設定（全係数）</b> で全部変えられます。変えた所には印、<b>↺</b> で元に戻ります。</td></tr>
+  <tr><td>アクセを使う</td><td><b>アクセ</b> タブで持っているものを登録して「使う」にすると、12枠に自動で割り当てます。</td></tr>
+</table>
+
+<hr>
+
+<!-- ======================= E ======================= -->
+<h2 id="e">E．新キャラが出たら（2週間ごと）</h2>
+<div class="meta"><span>全3ステップ</span><span>約1分</span></div>
+<ol class="steps">
+  <li><b class="t">パワフルコネクトのイベキャラ一覧を開いて、ブックマークを押す</b></li>
+  <li><b class="t"><span class="ui">新キャラだけ取り込む</span> を押す</b><p>新キャラ2人なら数十秒。</p></li>
+  <li><b class="t"><span class="ui">アプリに送る</span>（Bの人は <span class="ui">コピーして貼り付け</span>）</b></li>
+</ol>
+
+<!-- ======================= F ======================= -->
+<h2 id="f">F．人に渡す・機種変更</h2>
+<div class="meta"><span>全2ステップ</span><span>約2分</span></div>
+<ol class="steps">
+  <li><b class="t">自分のアプリで <span class="ui">データ</span> → <span class="ui">バックアップ</span> の <span class="ui">コピー</span></b><p>キャラのデータ・手持ち・プリセット・設定がまとめて入ります。</p></li>
+  <li><b class="t">相手にアプリのURLと、コピーした文字を送る</b><p>相手は A のステップ7〜8をして、<span class="ui">データ</span> → <span class="ui">貼り付けて取り込む</span> に貼るだけ。<span class="key">15分の取り込みが要りません。</span></p></li>
+</ol>
+
+<!-- ======================= 困ったとき ======================= -->
+<h2 id="q">困ったとき</h2>
+<table>
+  <tr><th>こんなとき</th><th>こうする</th></tr>
+  <tr><td>「アプリに送る」で何も起きない</td><td><b>コピーして貼り付け</b> を使う。</td></tr>
+  <tr><td>取り込みで「失敗」が出た</td><td>もう一度 <b>新キャラだけ取り込む</b>。足りない分だけ取り込みます。</td></tr>
+  <tr><td>何度やっても読み取れない</td><td>公式サイトの作りが変わった可能性があります。作った人に連絡してください。</td></tr>
+  <tr><td>データが消えた</td><td><b>バックアップを貼り付け</b> て戻す。月1回くらいバックアップを取っておくと安心です。</td></tr>
+  <tr><td>キャラの画像が出ない</td><td>名前の頭文字が出るだけで、動作には影響ありません。</td></tr>
+  <tr><td>ホーム画面のウィジェットに置きたい</td><td>ウェブアプリなのでウィジェットにはできません。<b>アイコンとして置く</b> 形になります。</td></tr>
+</table>
+
+<div class="box note"><b>ご注意：</b>キャラのデータの権利は KONAMI にあります。データの再配布はしないでください（バックアップを知り合いに渡す程度の、個人の範囲で使ってください）。点数は攻略情報をもとにした<b>目安</b>で、ゲーム内の計算式そのものではありません。</div>
+
+<footer>制作：そうた</footer>
+</main>
+</body>
+</html>

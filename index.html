@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="デッキシミュ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060a13">
+<title>パワアド デッキシミュレーター</title>
+<meta name="claude:search" content="スマホゲーム「パワプロアドベンチャーズ」の育成デッキを組むシミュレーター。手持ちのイベキャラと凸数を登録し、シナリオ・ジョブ・属性・特化モードを選ぶと、点数の高いデッキ6人を順に提案する。暗い紺に水色のラインの近未来的な画面。デッキビルダー、編成ツール。">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAJ+UlEQVR42u2dW4hd1RnHv2+ttfc+l5kzOXOjtojUgjNqi9WkQomTaosYoUj0TQyWUKSg9EVq6EueBdFSfMqDIogVawqFIAasxowmapJBYk3q2E5SfGjTmsQ5c+ZcZu+91vr6ENRe5naSdY5n0v+P/Tzrv/f67bXXXvvM+jgujRAAy6FwCQDkAJADQA4AOQDkAJADQA4AOQDkAJADAMgBIAeAHAByAMgBIAeAHAByAMgBIAcAkANADgA5AOQAkANADgA5wAbFhPpDzKxZMRNJuHRM3osXL5ebTIe/cl5EPIlcgcECysHMJJLZXNJ2UDWISEjHOi5ESol0frqsSLzkuW1ekMDBSFGiCyUyhrynKybYf8W8zC0YtFJLeUbMX6sM/3Tzj2ITk/gwNwCJigpHz3x4eO6DhSyN44SJ1m8Ia+3SNpOKx8fHdzyo4lhC9YL3uqgWZmZqx6Z9s6kKRSKijR8s8MjBzO20PVYceO7+X/xgcvNAcYCUCTl4sKJW/Vy7+bN9T//+xKE4KrDW6/KD2TUbulqdePzZ6tRtplJmE3I4I012nmzj07k9j547sE8lJVaGNnSwsCOHZpVl7R/f+P3nHthdLQ1QnllnRYg41HyDRMQozSYiE71y4q2dLz6Rei9r2cdau6XG8B33TD65V1eGJCOf29CDN7HWHLFK6NyBVz/evYtyR8Srd0PfBluxi3VUuqQHm8pcOlgov/vzXw0WB2zaujgh1UppDnMoVlopZhbvbJ5ef93Nebvxh1NvFZKKX+XJpZTPlvTA0E0vvWEqA65hifnzvxfyIGZy4luuunXC1uj82/tNsbLaY75vgwWXQ0gM0W93/vL6b3zLpS2jNFO3YGbFbNvNW6+98f2/fzL7j7/GJllxHidCLJNPvTB4w4RreDYm2FC2QjJXd0Nbbmmd+qh5+kMdF1e8R/s2WNh1DibOnR0ZHL57cgvbXKuuL5YwMYkrD1bvnthCNlfMK10UsXk8clV16k6fMevur+Iwi6N4rFzddpe3KW24YMHlMEpJ2t615YdSLOcu5+7dAf/RqJbm4v3fnapuGm/bbNlGWWubLY7veMBUxOf20q5Ix71gdD4vo9vvK4xe49OlZRvt22BdWiGVgom10tRDmKgUJbzGSQrHBTY6+ERvjdeqQok2arAuLJ976elZdtBooIWWDm8Wv4GD4dsKgBwAcgDIASAHgBwAcgDIASAHgBwAQA4AOQDkAJADQA4AOQDkAJADQA4AOQCAHAByAMgBIAeAHAByAMgBIAeAHAByAMiBSwAgB4AcAHIAyAEgB7jC5OjfDeO8p95H837tTd/7NljwrSbLcULc24FHpBwnitXq56qKJdbU024QUsW1t6Dv22Ah5fAibOJDZ06mrbpSqmdjho+iQ2dONlv1WOllt7cWEaWT+vHDeS1lo3q2l6NK/MLMkbxxgaNo2W7o22BdkUNFycG5D2y7qXTkqRfbazrvVXHgtT+faC0tRittjuu9jkq1o4dsPeeYL78azbquhvVmUNXeeTNv1lhHGyxYcDmEJFYmy9MH9z3NJrJOpMtjZebyuDR45I9Hnnn3laS0Kfduxc3njfFZa27PwypmcZa6PDGSLI+q0fnXjp59eW9cHhFnN1gw6k7VBKXMyb/95Xtfv/b6626WpaZ1TnHQbdCFiFnEW2/j8pAX/5PfPDH7z0+SqLjavE6EddSYfb88cWt164Sri1jHioPvtC1eJLdRNSIvs4891Dp9Sifl1YaEvg0WXI6LlQyU1r87+a60G1Pf/LYZGmabMytmzawCHEoxMccFXRl+40/HHn7xiYNzHxRLg07cegrrffb6frtohzZvTcaNz8Ik+vJgVkWOx/T89PTs7kcW3jsYDQyL27DBulHj7WLpv7R14a7v3H7H5JZdN00Vo0TEBxlAnHgVF947c3J67sSvD7/Sai8WSxXn3TqTEVHWPD92+73VbdtGt+9UhSTUo0+86CIvzBxfOHbw7PPP5I0L0eC6x+2+DdaNAoBEFGnTbDfIZsObxplVyHc1pWrNultajEubtNLrNeOLfjDG1uc9ZYXRq4O+dQsrzms1m9ai0ghr02EH9G2wLshxsUYkE6c2Dz4zNUpH2uSXepKsNCn2aRq43K0IG8MmEptfYcHCy/FlPaXg06sgs/puFL+5soOFrUh98RUm+AJfv12vvu1Iwoc3ADkA5ACQA0AOADnA/w0mZIlsrbvyOw7xl/XKh2Bf5SIYKxIv1rqsHnypQ1GiCyUy5lK+KyLYVysHa+3SNpOKx8fHdzyo4jjYuo73uqgWZmZqx6Z9s6kKRaIOVo0QrNNgoR8rzK7Z0NXqxOPPVqduM5Uym6DLo5rsPNnGp3N7Hj13YJ9K1v1zSATrNFjYkYO1dkuN4TvumXxyr64MSUY+t8EX0FlrjlgldO7Aqx/v3kW5u/jFBcECBqPAP/ZRymdLemDoppfeMJUB17DEzEqzUmEPYiYnvuWqWydsjc6/vd8UK6s9TRGs02Dh5RAhlsmnXhi8YcI1PBtD1IUPjF/M6hW7uhvackvr1EfN0x/quLjirYBgnQYLvM7BLDaPR66qTt3pM2bd/cUSZnEUj5Wr2+7yNl3xSzeCdRosuBystc0Wx3c8YCric9uVHyX8b6NG5/Myuv2+wug1Pl1atlEE6zRYt/7jjeMCG93b/+9jVSitdZII1mmwbiyfi6fes55GESxQo/i2AiAHgBwAcgDIASAHgBwAcgDIASAHgBwAQA4AOQDkAJADQA4AOQDkAJADQA4AOQCAHAByAMgBIAeAHAByAMgBIAeAHAByAAA5AOQAkANADgA5wIaVw3vqfW1D79euGYlgnQYLLocqllhTT89WSBXX3ukdwToNFlIOEVE6qR8/nNdSNqpnWyaqxC/MHMkbFziKlj1bBOs0WBdGDu91VKodPWTrOcd8+UVf1tWm9WZQ1d55M2/WWEcIFiZYeDlEyBifteb2PKxiFme7XVlZsjyqRudfO3r25b1xeURWKm2PYJ0Go+5UTWAdNWbfL0/cWt064eoi1rHqQi17L5LbqBqRl9nHHmqdPqWT8mp3HoJ1Giy8HJ/Xr/vs9f120Q5t3pqMG58xq6AHsypyPKbnp6dndz+y8N7BaGBYnEOwwMG6UuONmYiy5vmx2++tbts2un2nKiShZuPiRRd5Yeb4wrGDZ59/Jm9ciAbXPTwiWKfBulMdktkYW5/3lBVGryYOOBUXVpzXajatRaUR1qbD80QwczlmBCodSsRKk2KfpkHf4plE2Bg2kdgcwXoTLLwc/z5mhp52C4J9BcGIKGRF6qCx+vZ6/b8Ew4c3ADkA5ACQA0AOADkA5ACQA0AOADkA5AAAcgDIASAHgBwAcgDIASAHgBwAcgDIAQDkAJADQA4AOQDkAJADbAT+BQhJSsr2pSqaAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=M+PLUS+1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 近未来の戦術シミュレーター。IDEA: 作戦卓のHUD（暗い紺に水色の計器線）。COLOUR: 深い紺・水色・ミント、注意は桃。TYPE: 日本語 M PLUS 1／数字と英字 Chakra Petch。LAYOUT: スマホ1列、下にタブ */
+:root{color-scheme:dark;--bg:#060a13;--panel:rgba(14,23,41,.82);--panel2:rgba(20,33,58,.9);--line:rgba(88,196,255,.18);--line2:rgba(88,196,255,.5);--ink:#e8f2ff;--mut:#8ea5c4;--acc:#3fd8ff;--acc2:#6ff2c4;--acc-ink:#03121c;--warn:#ff7d93;--gold:#ffd166;--pink:#ff8fc0;--jp:"M PLUS 1",system-ui,-apple-system,"Hiragino Sans",sans-serif;--num:"Chakra Petch","M PLUS 1",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);font:500 16px/1.6 var(--jp);letter-spacing:.01em;padding-bottom:calc(78px + env(safe-area-inset-bottom));overflow-x:clip;min-height:100vh;
+ background:radial-gradient(900px 500px at 85% -10%,rgba(63,216,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(111,242,196,.08),transparent 60%),
+ linear-gradient(rgba(88,196,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(88,196,255,.045) 1px,transparent 1px) 0 0/32px 32px,var(--bg);background-attachment:fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))}
+/* ヘッダー */
+header.top{position:relative;padding:calc(16px + env(safe-area-inset-top)) 0 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(63,216,255,.10),transparent)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc2) 70%,transparent);opacity:.8}
+header.top .sys{font:600 11px/1 var(--num);letter-spacing:.28em;color:var(--acc);margin-bottom:6px}
+header.top h1{margin:0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:.04em}
+header.top p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+header.top p::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 8px var(--acc2);margin-right:7px;vertical-align:1px}
+h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:26px 0 12px;line-height:1.3;letter-spacing:.04em}
+h2::before{content:"";flex:none;width:4px;height:18px;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 10px var(--acc)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+h2 small{font-size:12px;color:var(--mut);font-weight:500;font-family:var(--num)}
+h3{font-size:14px;font-weight:700;margin:20px 0 8px;color:var(--acc);letter-spacing:.06em}
+/* パネル */
+.card,.deck,.clist li,.acc-item,#scen-edit li{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel)) padding-box,linear-gradient(135deg,var(--line2),var(--line) 30%,var(--line) 70%,var(--line2)) border-box;border:1px solid transparent;border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card{padding:16px;margin:12px 0}
+.card::before,.deck::before{content:"";position:absolute;top:-1px;left:22px;width:56px;height:2px;background:var(--acc);box-shadow:0 0 10px var(--acc);border-radius:2px}
+.muted{color:var(--mut)}.small{font-size:13px}.warn{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:grid;gap:5px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.05em}
+select,input[type=text],input[type=search],input[type=number],textarea{background:rgba(4,10,20,.7);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:500;min-height:46px;width:100%;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+select option{background:#0c1426;color:var(--ink)}
+select:focus,input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(63,216,255,.18);outline:none}
+textarea{min-height:110px;font-size:13px;font-family:ui-monospace,monospace}
+::placeholder{color:#5f7593}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{border:1px solid var(--line2);background:rgba(4,10,20,.5);border-radius:8px;padding:8px 14px;min-height:42px;font-size:14px;font-weight:700;color:var(--mut);transition:.15s}
+.seg button:hover{color:var(--ink);border-color:var(--acc)}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:var(--acc-ink);box-shadow:0 0 16px rgba(63,216,255,.35)}
+.btn{position:relative;display:block;width:100%;border:0;background:linear-gradient(100deg,var(--acc),var(--acc2));color:var(--acc-ink);font:800 18px/1 var(--jp);letter-spacing:.12em;padding:18px;min-height:58px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:0 0 24px rgba(63,216,255,.35);transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{filter:saturate(.3) brightness(.8)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sm,.btnlike{border:1px solid var(--line2);background:rgba(4,10,20,.55);border-radius:8px;padding:8px 13px;min-height:40px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.sm:hover,.btnlike:hover{border-color:var(--acc);color:var(--acc)}
+.sm.danger{color:var(--warn);border-color:rgba(255,125,147,.4)}
+.ck{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:42px}
+.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:8px;padding:3px 4px 3px 4px;margin:3px 5px 3px 0;background:rgba(4,10,20,.55);font-size:14px}
+.chip>span{padding-left:6px}
+.chip button{border:0;background:none;padding:6px 8px;min-height:32px;color:var(--ink)}
+.chip button:first-child{font-size:11px;font-weight:800;border-radius:6px;background:rgba(63,216,255,.14);color:var(--acc);padding:4px 8px;min-height:auto}
+.chip.must button:first-child{background:var(--acc);color:var(--acc-ink)}
+.chip .x{font-size:16px;color:var(--mut)}
+.face{position:relative;flex:none;width:50px;height:50px;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1d3354,#0b1424);border:1px solid var(--line2);display:inline-grid;place-items:center}
+.face img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.face i{font-style:normal;font-weight:800;color:var(--acc);font-size:18px}
+.face.sm{width:30px;height:30px;border-radius:7px;vertical-align:middle;margin-right:8px}.face.sm i{font-size:13px}
+.face.lg{width:88px;height:88px;border-radius:14px;box-shadow:0 0 22px rgba(63,216,255,.25)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tg{font-weight:700;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tg.gf{border-color:rgba(255,143,192,.5);color:var(--pink)}
+.tg.tr{border-color:rgba(63,216,255,.5);color:var(--acc)}
+.tg.rr{font-family:var(--num);letter-spacing:.06em}
+.tg.el-火{color:#ff9b7a;border-color:rgba(255,155,122,.45)}.tg.el-水{color:#7cc6ff;border-color:rgba(124,198,255,.45)}.tg.el-風{color:#7ff0a8;border-color:rgba(127,240,168,.45)}
+.new{font:700 10px/1.6 var(--num);letter-spacing:.1em;color:var(--acc-ink);background:var(--gold);padding:1px 6px;border-radius:4px;box-shadow:0 0 10px rgba(255,209,102,.5)}
+/* 結果 */
+#results .deck{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.deck{padding:14px 16px;margin:14px 0}
+.deck header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck header>b{font:700 15px/1 var(--num);color:var(--acc);border:1px solid var(--line2);border-radius:6px;padding:6px 8px;letter-spacing:.06em}
+#results .deck:first-of-type header>b{color:var(--acc-ink);background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px rgba(255,209,102,.45)}
+.score{font:700 30px/1 var(--num);font-variant-numeric:tabular-nums;margin-right:auto;color:#fff;text-shadow:0 0 14px rgba(63,216,255,.55);letter-spacing:.02em}
+.score small{font:500 12px var(--jp);color:var(--mut);margin-left:4px;text-shadow:none}
+.score.big{font-size:42px}
+.members{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px}
+.members li{display:flex;gap:11px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(4,10,20,.4);border:1px solid rgba(88,196,255,.08)}
+.members .nm{font-weight:700;font-size:15px;line-height:1.3}
+.members .rk{font:600 12px var(--num);color:var(--acc2);margin-left:4px}
+.members .pt{margin-left:auto;font:600 15px var(--num);font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.members .acc{font-size:12px;color:var(--gold);margin-top:2px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(4,10,20,.8);border:1px solid var(--line);margin-top:8px;gap:1px}
+.bar span{box-shadow:0 0 10px currentColor}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-top:7px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.legend .neg{color:var(--warn)}
+.p0{background:#3fd8ff;color:#3fd8ff}.p1{background:#6ff2c4;color:#6ff2c4}.p2{background:#ffd166;color:#ffd166}.p3{background:#ff8f5c;color:#ff8f5c}.p4{background:#8aa7c9;color:#8aa7c9}.p5{background:#ff8fc0;color:#ff8fc0}.p6{background:#b59bff;color:#b59bff}.p7{background:#9be36b;color:#9be36b}.p8{background:#e6b17a;color:#e6b17a}.p9{background:#4fa3ff;color:#4fa3ff}.p10{background:#f5a3a3;color:#f5a3a3}.p11{background:#a7b6c6;color:#a7b6c6}
+.trc{font-size:13px;color:var(--mut);margin-top:7px}
+.notes{margin:8px 0 0;padding-left:18px;color:var(--warn);font-size:13px}
+.deck.mini .names{font-size:13px;color:var(--mut);margin:6px 0}
+/* 一覧 */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters input{grid-column:1/-1}
+@media(min-width:720px){.filters{grid-template-columns:2fr repeat(5,1fr)}.filters input{grid-column:auto}}
+.clist{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+@media(min-width:780px){.clist{grid-template-columns:1fr 1fr}}
+.clist li{display:flex;gap:11px;align-items:center;padding:9px 10px;border-radius:12px}
+.clist li.not{opacity:.55;filter:saturate(.6)}
+.clist .info{flex:1}
+.clist .nm{font-weight:700;font-size:15px;line-height:1.3}
+.clist .rt{font:600 14px var(--num);color:var(--acc);white-space:nowrap}
+#lib-list li{cursor:pointer;transition:transform .12s}
+#lib-list li:active{transform:scale(.99)}
+.rank{display:flex;align-items:center;gap:3px;flex:none}
+.rank button{width:42px;height:42px;border-radius:9px;border:1px solid var(--line2);background:rgba(4,10,20,.6);font:600 20px/1 var(--num);color:var(--acc)}
+.rank button:active{background:rgba(63,216,255,.2)}
+.rank output{min-width:56px;text-align:center;font:700 15px var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
+.rank.big{margin-top:10px}
+/* モーダル */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(2,5,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 30px}
+#modal .sheet{position:relative;max-width:780px;margin:0 auto;border-radius:16px;padding:18px;background:linear-gradient(180deg,#132341,#0b1528) padding-box,linear-gradient(135deg,var(--acc),var(--line) 35%,var(--line) 65%,var(--acc2)) border-box;border:1px solid transparent;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#modal-close{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#0b1528;color:var(--acc);font-size:22px;z-index:1}
+#modal h2{margin-top:4px}
+.ch-head{display:flex;gap:16px;align-items:center}
+.ch-head h2{margin:0 0 4px}.ch-head h2::before,.ch-head h2::after{display:none}
+.kv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 14px;font-size:14px}
+.kv span{color:var(--mut)}.kv b{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums;color:var(--acc)}
+.kv.six{grid-template-columns:repeat(3,auto 1fr)}
+@media(max-width:480px){.kv.six{grid-template-columns:auto 1fr auto 1fr}}
+.kts{display:flex;flex-wrap:wrap;gap:6px}
+.kts span{border:1px solid var(--line2);border-radius:7px;padding:3px 9px;font-size:13px;background:rgba(4,10,20,.5)}
+.kts span small{color:var(--mut);margin-left:6px;font-size:11px}
+.kts span.off{opacity:.35;text-decoration:line-through}
+.tbl{border-collapse:collapse;width:100%;font-size:13px}
+.tbl th{color:var(--acc);font-weight:700;font-size:12px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.tbl .num{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.md{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+.md h3{color:var(--ink);font-size:15px}
+.md h3 small{font-weight:500;color:var(--mut);font-size:12px}
+.lb,.evl{padding-left:20px;font-size:13px;margin:4px 0}
+.evl li{margin-bottom:5px}
+/* アクセ */
+#acc-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.acc-item{padding:12px;display:grid;gap:8px}
+.acc-item input[type=text]{flex:1}
+.acc-item .eff select{flex:2}.acc-item .eff input{flex:1;max-width:110px}
+/* データ */
+.steps{padding-left:20px;margin:6px 0}
+.steps li{margin-bottom:7px}
+.steps li::marker{color:var(--acc);font-family:var(--num);font-weight:700}
+#scen-edit{list-style:none;padding:0;display:grid;gap:12px}
+#scen-edit li{padding:12px;display:grid;gap:7px}
+#scen-edit label{display:grid;gap:4px;font-size:12px;color:var(--mut)}
+a.bm{display:inline-block;padding:13px 18px;border-radius:10px;border:1px dashed var(--acc);color:var(--acc);font-weight:800;text-decoration:none;margin:6px 0;background:rgba(63,216,255,.07)}
+a{color:var(--acc)}
+details summary{cursor:pointer;color:var(--acc)}
+/* ナビ */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(7,12,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#nav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.6}
+#nav button{position:relative;border:0;background:none;padding:10px 2px 10px;font-size:11.5px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:3px;min-height:60px;letter-spacing:.04em}
+#nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7}
+#nav button.on{color:var(--acc)}
+#nav button.on svg{filter:drop-shadow(0 0 6px var(--acc))}
+#nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--acc);box-shadow:0 0 10px var(--acc);border-radius:2px}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0e1c33;border:1px solid var(--acc);color:var(--ink);padding:11px 16px;border-radius:10px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 0 20px rgba(63,216,255,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{font-size:12px;color:var(--mut);text-align:center;padding:26px 0 8px;font-family:var(--num);letter-spacing:.08em}
+.wbox{margin:10px 0 4px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:rgba(4,10,20,.35)}
+.wbox summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+#s-weights{display:grid;gap:6px;margin:6px 0 10px}
+@media(min-width:640px){#s-weights{grid-template-columns:1fr 1fr;column-gap:18px}}
+.wt{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.wt.chg span{color:var(--gold)}
+.wt input{width:100%;accent-color:var(--acc)}
+.wt output{font:600 14px var(--num);color:var(--acc);text-align:right}
+.cfg-g{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 12px;background:rgba(4,10,20,.35)}
+.cfg-g>summary{cursor:pointer;font-weight:800;padding:12px 0;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+.cfg-g>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);transition:.15s}
+.cfg-g[open]>summary::before{transform:rotate(45deg)}
+.cf-grid{display:grid;gap:8px;padding-bottom:12px}
+@media(min-width:640px){.cf-grid{grid-template-columns:1fr 1fr}.cf-grid>.cf-sub,.cf-grid>.cf-row{grid-column:1/-1}}
+.cf-row{display:grid;gap:8px;grid-template-columns:1fr 1fr;border-top:1px dashed var(--line);padding-top:8px}
+.cf-row>.cf-sub{grid-column:1/-1}
+.cf-sub{font-size:12px;font-weight:800;color:var(--acc);margin-top:6px;letter-spacing:.04em}
+.cf{display:grid;gap:4px}
+.cf label{font-size:12px;color:var(--mut);font-weight:700}
+.cf label small{display:block;font-weight:500;font-size:11px;color:#6f86a3}
+.cf.chg label{color:var(--gold)}
+.cf.chg input,.cf.chg select{border-color:rgba(255,209,102,.6)}
+.cf-in{display:flex;gap:6px;align-items:center}
+.cf-in input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.rs{flex:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--gold);font-size:18px}
+#cfg-json{min-height:160px}
+.kts span.good{border-color:rgba(255,209,102,.6)}
+.stb{margin:10px 0;display:grid;gap:4px}
+.stb-r{display:grid;grid-template-columns:4.5em 1fr;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.stb-r i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px rgba(63,216,255,.4)}
+.slots{display:grid;gap:8px}
+@media(min-width:640px){.slots{grid-template-columns:1fr 1fr}}
+.slotrow{display:flex;gap:6px}.slotrow select{flex:1}
+.swaps{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.swaps button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:rgba(4,10,20,.5);border-radius:10px;padding:8px 10px;min-height:48px}
+.swaps .nm{flex:1;font-weight:700;font-size:14px}.swaps .nm small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.swaps b{font:700 15px var(--num)}.swaps b.up{color:var(--acc2)}.swaps b.down{color:var(--warn)}
+.presets{display:grid;gap:10px}
+@media(min-width:760px){.presets{grid-template-columns:1fr 1fr}}
+.deck.mini header{gap:8px}.deck.mini .pname{font-weight:700;flex:1}.deck.mini .score{font-size:22px;margin-right:0}
+.deck.mini.empty{opacity:.6}
+.deck.mini .names small{color:var(--acc2);margin-left:3px;font-family:var(--num)}
+.slotpick{display:grid;gap:8px}.slotpick .sm{justify-content:flex-start;gap:10px;min-height:48px}.slotpick b{font-family:var(--num);color:var(--acc)}
+.cmp th{vertical-align:bottom;min-width:84px}.cmp td:first-child,.cmp th:first-child{white-space:nowrap;min-width:8.5em;position:sticky;left:0;background:#0f1a2e;z-index:1}.cmp th small{font-weight:500;color:var(--mut)}
+.cmp td.top{color:var(--acc);font-weight:700;text-shadow:0 0 8px rgba(63,216,255,.5)}
+.cmp tr.sep td{color:var(--acc);font-weight:700;font-size:12px;padding-top:14px}
+.p12{background:#6fd3c0;color:#6fd3c0}.p13{background:#d4a5ff;color:#d4a5ff}.p14{background:#ffb86b;color:#ffb86b}.p15{background:#9fb4ff;color:#9fb4ff}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="sys">PAWA-AD / DECK SIMULATOR</div><h1>パワアド デッキシミュレーター</h1><p id="s-status">読み込み中…</p></div></header>
+
+<main class="wrap">
+<!-- シミュレーター -->
+<section class="tab" id="tab-sim">
+  <div class="card">
+    <div class="grid2">
+      <label class="f">シナリオ<select id="s-scen"></select></label>
+      <label class="f">育成するジョブ<select id="s-job"></select></label>
+      <label class="f">属性<select id="s-el"></select></label>
+      <label class="f">使うキャラ<select id="s-owned"><option value="owned">手持ちだけ</option><option value="all">未所持も含める（理想のデッキ）</option></select></label>
+    </div>
+    <p class="small muted" id="s-note"></p>
+    <div id="s-assume-wrap" hidden><label class="f">未所持キャラは何凸として計算するか<select id="s-assume"><option value="0">0凸</option><option value="1">1凸</option><option value="2">2凸</option><option value="3">3凸</option><option value="4">4凸</option><option value="5">5凸</option><option value="6">6凸</option><option value="7">7凸</option><option value="8">8凸</option><option value="9">9凸</option><option value="10" selected>10凸</option></select></label></div>
+    <h3>特化モード</h3>
+    <div class="seg" id="s-mode"></div>
+    <details class="wbox"><summary>重視度を細かく調整する</summary>
+      <p class="small muted">特化モードの中身です。動かすと、このモードの値を上書きして探索します（1.0が標準、0で無視）。</p>
+      <div id="s-weights"></div>
+      <button type="button" class="sm" id="s-wreset" hidden>モードの初期値に戻す</button>
+    </details>
+    <h3>彼女枠</h3>
+    <div class="seg" id="s-gf"></div>
+    <h3>欲しいスキル（コツ）</h3>
+    <div class="row"><input type="text" id="want-in" list="kotsu-list" placeholder="スキル名を入力して追加" style="flex:1"><button type="button" class="sm" id="want-add">追加</button></div>
+    <datalist id="kotsu-list"></datalist>
+    <p class="small muted">「優先」は点数を上乗せ、「必須」はそのスキルが取れないデッキを外します（ボタンで切り替え）。</p>
+    <div id="s-want"></div>
+    <h3>必ず入れる／外すキャラ</h3>
+    <p class="small muted">「図鑑」でキャラを開いて追加できます。</p>
+    <div class="small">必ず入れる：<span id="s-inc"></span></div>
+    <div class="small">外す：<span id="s-exc"></span></div>
+    <h3>そのほか</h3>
+    <label class="ck"><input type="checkbox" id="s-needsp">必殺技が取れないデッキは外す</label>
+    <label class="ck"><input type="checkbox" id="s-acc">アクセサリーも割り当てる（使う設定：<span id="s-acc-n">0</span>個）</label>
+    <label class="f">公式サイトのみんなの評価をどれだけ加味するか<select id="s-rating"><option value="0">加味しない</option><option value="5">少し</option><option value="12">しっかり</option></select></label>
+    <div class="row" style="margin:6px 0 14px"><button type="button" class="sm" id="open-settings">評価の細かい設定（全係数）</button></div>
+    <button type="button" class="btn" id="s-run">デッキを探す</button>
+  </div>
+  <div id="results"></div>
+  <h2>手動編成・組み替えシミュレーション</h2>
+  <div class="card" id="manual"><div class="slots"></div><div id="manual-out"></div></div>
+  <h2>プリセット（5枠）</h2>
+  <div id="saved"></div>
+  <h2>プリセットの比較</h2>
+  <div class="card" id="compare"></div>
+</section>
+
+<!-- 手持ち -->
+<section class="tab" id="tab-own" hidden>
+  <h2>手持ちと凸数</h2>
+  <p class="small muted">＋で「0凸」から登録、−で「未所持」に戻ります。手持ちは、この端末の中だけに保存されます。</p>
+  <div class="filters" id="own-filter"></div>
+  <div class="row" style="margin-top:8px"><span class="small muted" id="own-count"></span><button type="button" class="sm danger" id="own-none" style="margin-left:auto">全部を未所持にする</button></div>
+  <ul class="clist" id="own-list"></ul>
+</section>
+
+<!-- 図鑑 -->
+<section class="tab" id="tab-lib" hidden>
+  <h2>イベキャラ図鑑</h2>
+  <div class="filters" id="lib-filter"></div>
+  <ul class="clist" id="lib-list"></ul>
+</section>
+
+<!-- アクセ -->
+<section class="tab" id="tab-acc" hidden>
+  <h2>アクセサリー</h2>
+  <p class="small muted">持っているアクセを登録して「使う」にすると、デッキ探索のときに6人×2個（最大12個）へ一番効く組み合わせで割り当てます。専用アクセは、専用キャラの名前を入れると本人にだけ付けます。</p>
+  <p class="small" id="acc-n"></p>
+  <div class="row"><button type="button" class="sm" id="acc-add">アクセを追加</button><button type="button" class="sm" id="acc-preset">名もなき冒険者のアクセ（6種）を足す</button><button type="button" class="sm" id="acc-special">特製アクセ（分かっている15種）を足す</button></div>
+  <p></p>
+  <ul id="acc-list"></ul>
+</section>
+
+<!-- データ -->
+<section class="tab" id="tab-data" hidden>
+  <h2>キャラデータ</h2>
+  <div class="card"><div id="d-status"></div></div>
+
+  <h2>新キャラの取り込み（更新ボタン）</h2>
+  <div class="card">
+    <p class="small">パワフルコネクト（公式）のイベキャラ一覧を開いて、下の「ブックマークレット」を押すと、公式ページの表示内容を読み取ってこのアプリに送ります。AIもお金も不要で、2週間ごとの新キャラも自分で取り込めます。</p>
+    <p class="warn small" id="bm-warn" hidden>今このアプリは端末内のファイルとして開かれています。サーバーやホスティングに置いたURLで開くと「アプリに送る」が使えます（ファイルのままでも「コピーして貼り付け」は使えます）。</p>
+    <h3>はじめに一度だけ：ブックマークを作る</h3>
+    <p class="small"><b>パソコン（Chrome）</b>：下のボタンをブックマークバーへドラッグ。</p>
+    <a class="bm" id="bm-link" href="#" onclick="event.preventDefault();alert('このボタンはブックマークバーにドラッグして使います')">デッキシミュに取り込む</a>
+    <p class="small"><b>iPhone（Safari）</b></p>
+    <ol class="steps small">
+      <li>下の「コードをコピー」を押す</li>
+      <li>どのページでもいいので、共有ボタン →「ブックマークを追加」→ 名前を「デッキシミュに取り込む」にして保存</li>
+      <li>ブックマーク一覧で今のブックマークを「編集」→ URL欄を全部消して、コピーしたコードを貼り付けて保存</li>
+    </ol>
+    <div class="row"><button type="button" class="sm" id="bm-copy">コードをコピー</button></div>
+    <textarea id="bm-code" readonly hidden></textarea>
+    <h3>取り込むとき（2週間ごと・新キャラが出たら）</h3>
+    <ol class="steps small">
+      <li><a href="https://pawafuru-connect.konami.net/characters" target="_blank" rel="noopener">パワフルコネクトのイベキャラ一覧</a>を開く</li>
+      <li>さっきのブックマーク「デッキシミュに取り込む」を押す</li>
+      <li>出てきたパネルで「新キャラだけ取り込む」（はじめては「全キャラを取り込む」・数分）</li>
+      <li>終わったら「アプリに送る」。このアプリが開いて自動で保存されます</li>
+    </ol>
+  </div>
+
+  <h2>貼り付け・ファイルで取り込む</h2>
+  <div class="card">
+    <textarea id="imp-text" placeholder="ブックマークレットでコピーしたデータ、またはバックアップを貼り付け"></textarea>
+    <div class="row" style="margin-top:8px"><button type="button" class="sm" id="imp-paste">貼り付けて取り込む</button><label class="sm">ファイルから取り込む<input type="file" id="imp-file" accept=".json,application/json" hidden></label></div>
+  </div>
+
+  <h2>バックアップ（機種変更・別の端末へ）</h2>
+  <div class="card">
+    <p class="small">キャラデータ・手持ち・アクセ・保存デッキ・設定をまとめて書き出します。別の端末で「貼り付けて取り込む」に入れると、そのまま復元できます。</p>
+    <div class="row"><button type="button" class="sm" id="bk-copy">コピー</button><button type="button" class="sm" id="bk-file">ファイルに保存</button></div>
+  </div>
+
+  <h2>評価の設定</h2>
+  <div class="card">
+    <p class="small">ボーナスの単価、ジョブの目標訓練、シナリオの倍率と特効キャラ、コツ・必殺技・イベント・ステータス配分の点、探索の幅など、点数の決まり方をすべて変えられます。新しいシナリオが来たときも、ここで特効キャラを書き足せます。</p>
+    <button type="button" class="sm" id="open-settings2">評価の細かい設定を開く</button>
+  </div>
+  <h2>使い方</h2>
+  <div class="card small"><p>置き方・スマホのホーム画面への追加・取り込み・渡し方まで、<a href="guide.html" target="_blank" rel="noopener">使い方ガイド</a>にまとめています（アプリと同じ場所に guide.html を置いたとき）。</p></div>
+  <h2>このアプリについて</h2>
+  <div class="card small">
+    <p>キャラのデータは、パワフルコネクト（KONAMI公式）に表示されている内容を、使う人が自分のブラウザで読み取って、この端末の中だけに保存しています。データの権利はKONAMIにあります。個人で使う範囲にとどめ、データを再配布しないでください。</p>
+    <p>点数は、公開されているボーナス値・得意訓練・コツ・イベントに、攻略情報をもとにした重みを掛けた目安です。ゲーム内の計算式そのものではありません。</p>
+  </div>
+</section>
+<footer>制作：そうた</footer>
+</main>
+
+<nav id="nav">
+  <button type="button" data-tab="sim" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l3-3 3 2 4-5"/></svg>シミュ</button>
+  <button type="button" data-tab="own"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="2"/><rect x="13" y="3" width="7" height="9" rx="2"/><rect x="4" y="14" width="7" height="7" rx="2"/><path d="M16.5 15v5M14 17.5h5"/></svg>手持ち</button>
+  <button type="button" data-tab="lib"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/></svg>図鑑</button>
+  <button type="button" data-tab="acc"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-1.5 4h-3z"/></svg>アクセ</button>
+  <button type="button" data-tab="data"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>データ</button>
+</nav>
+
+<div id="modal" hidden><div class="sheet"><button type="button" id="modal-close" aria-label="閉じる">×</button><div id="modal-body"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>window.PAWA_BM_CORE="function pawaParseDetail(t,e,n){const o=t.split(\"\\n\").map(t=>t.replace(/ /g,\" \").trim()).filter(t=>t.length),a=(t,e=0)=>{for(let n=e;n<o.length;n++)if(o[n]===t)return n;return-1},r={id:e,v:1};n&&Object.assign(r,n);let i=a(\"イベキャラ詳細\");r.name=o[i+1];const s=a(\"ジョブ\",i);r.profile=o.slice(i+2,s).join(\"\"),r.job=o[s+1];const l=a(\"属性\",s);r.element=o[l+1];const c=a(\"得意訓練\",l);r.training=o[c+1],r.stats={};for(const t of[\"生命力\",\"パワー\",\"魔力\",\"器用さ\",\"耐久力\",\"精神力\"]){const e=a(t,c);e>=0&&e<c+20&&(r.stats[t]=/^\\d+$/.test(o[e+1])?Number(o[e+1]):null)}const d=a(\"目次\",c),p=d>=0?a(\"おすすめ投稿\",d):-1,u=p>0&&p<d+15?p+1:c+1,f=a(\"総合評価\",u);if(f>=0){const t=a(\"直近60日間の平均\",f),e=a(\"全期間の平均\",f);r.rating={recent:parseFloat(o[t+1])||null,all:parseFloat(o[e+1])||null,count:parseInt((o[e+2]||\"\").replace(/[^0-9]/g,\"\"))||0}}const g=a(\"もらえるコツ\",f>0?f:u),m=a(\"イベント\",g);r.kotsu=[];const h=[\"必殺技\",\"超特殊能力\",\"特殊能力\",\"アクションスキル\",\"サポートスキル\",\"パーティスキル\",\"金特\",\"青特\"];let b=\"\";for(let t=g+1;t<m;t++)h.includes(o[t])?b=o[t]:/もらえるコツはありません/.test(o[t])||r.kotsu.push({name:o[t],cat:b});const x=a(\"ボーナス\",m);r.events=parseEvents(o.slice(m+1,x)),r.girlfriend=r.events.some(t=>/^(告白|デート)/.test(t.title));const y=o.findIndex((t,e)=>e>x&&/^Lv\\d+(\\s+Lv\\d+)+/.test(t)),w=a(\"上限開放で得られるボーナス\",x);r.bonusTable={};let v=[];if(y>=0){v=o[y].split(/\\s+/);for(let t=y+1;t<w;t++){const e=o[t].split(/\\s+/);if(e.length<2)continue;const n=e[0];r.bonusTable[n]=e.slice(1).map(t=>\"-\"===t?null:parseFloat(t))}}r.lvCols=v,r.limitBreak=[];const k=a(\"獲得ボーナス\",w),$=a(\"みんなの評価\",k);let S=null;for(let t=k+1;t<($>0?$:o.length);t++){const e=o[t].match(/^\\+(\\d+)$/);if(e)S={n:+e[1],bonus:[]},r.limitBreak.push(S);else if(!/^\\(\\d+凸\\)$/.test(o[t])&&S){const e=o[t].match(/^(.+?)\\+([\\d.]+)(%?)$/);e?S.bonus.push({name:e[1],value:parseFloat(e[2]),pct:!!e[3]}):S.bonus.push({name:o[t],value:null})}}return r}const PAWA_EXP=[\"筋力\",\"敏捷\",\"技術\",\"知力\",\"精神\"];function parseExpLine(t,e){let n=!1;for(const o of t.split(/[、,]/)){const t=o.trim().match(/^(筋力|敏捷|技術|知力|精神|体力|やる気|評価)[：:]\\s*([+-]?\\d+)/);t&&(e[t[1]]=(e[t[1]]||0)+Number(t[2]),n=!0)}return n}function parseEvents(t){const e=[];let n=null,o=null,a=null;const r=t=>{a={cond:[],exp:{},kotsu:[],hp:0},t&&(a.choice=t),o.branches.push(a)};for(let i=0;i<t.length;i++){const s=t[i],l=/^(\\d+)回目$/.exec(s);if(!l&&\"1回目\"===t[i+1]&&\"-\"!==s){n={title:s.replace(/［複］|\\[複\\]/,\"\").trim(),multi:/［複］|\\[複\\]/.test(s),steps:[]},e.push(n),o=null,a=null;continue}if(!n)continue;if(l){o={n:+l[1],branches:[]},n.steps.push(o),a=null;continue}if(!o)continue;if(\"-\"===s){r();continue}if(\"選択肢\"===s){r(t[i+1]||\"\"),i++;continue}if(a||r(),/^条件\\d*$/.test(s)){const e=t[i+1];e&&(a.cond.push(e),i++);continue}let c=s.match(/^体力(\\d+)(減少|増加|回復)$/);c?a.hp+=(\"減少\"===c[2]?-1:1)*Number(c[1]):(c=s.match(/^最大体力(\\d+)増加$/),c?a.maxHp=(a.maxHp||0)+Number(c[1]):(c=s.match(/^やる気(\\d+)段階(増加|減少)$/),c?a.mot=(a.mot||0)+(\"減少\"===c[2]?-1:1)*Number(c[1]):(c=s.match(/^（コツLv\\.?\\+(\\d+)）$/),c?a.kotsu.length&&(a.kotsu[a.kotsu.length-1].lv=+c[1]):parseExpLine(s,a.exp)||(/^（コツLv/.test(t[i+1]||\"\")?a.kotsu.push({name:s,lv:1}):a.other=(a.other?a.other+\" / \":\"\")+s))))}return e}async function pawaCollect(t={}){const e=t.known||{},n=!!t.onlyNew,o=t.delay||1200,a=t.log||(()=>{});if(!/\\/characters\\/?$/.test(location.pathname))throw new Error(\"イベキャラ一覧ページ（/characters）で実行してください\");for(let t=0;t<40&&!document.querySelector('a[href*=\"/characters/\"]');t++)await new Promise(t=>setTimeout(t,250));const r=[...document.querySelectorAll('a[href*=\"/characters/\"]')].map((t,e)=>{const n=t.getAttribute(\"href\").split(\"/characters/\")[1].replace(/\\/.*/,\"\"),o=[...t.querySelectorAll(\"img\")].map(t=>t.getAttribute(\"alt\")||\"\").filter(Boolean),a=t.querySelector('img[alt=\"\"]');return{id:n,order:e,rarity:o[0]||\"\",icons:o.slice(1),img:a?a.src:\"\"}});let i=r.filter(t=>!n||!e[t.id]);t.ids&&(i=i.filter(e=>t.ids.includes(e.id))),t.limit&&(i=i.slice(0,t.limit)),a(`一覧 ${r.length}件 / 取り込み対象 ${i.length}件`);const s=[],l=[],c=document.createElement(\"iframe\");c.style.cssText=\"position:fixed;left:0;top:0;width:900px;height:12000px;opacity:0.01;z-index:-1;pointer-events:none;border:0\",document.body.appendChild(c);for(let t=0;t<i.length;t++){const e=i[t];try{const n=pawaParseDetail(await loadText(c,\"/characters/\"+e.id),e.id,{rarity:e.rarity,icons:e.icons,img:e.img,order:e.order});n.fetchedAt=(new Date).toISOString(),s.push(n),a(`${t+1}/${i.length} ${n.name}`)}catch(n){l.push({id:e.id,err:String(n)}),a(`${t+1}/${i.length} 失敗 ${e.id}`)}await new Promise(t=>setTimeout(t,o))}return c.remove(),{source:location.origin,collectedAt:(new Date).toISOString(),listIds:r.map(t=>t.id),chars:s,fail:l}}function loadText(t,e){return new Promise((n,o)=>{let a,r=!1,i=-1,s=0;const l=(t,e)=>{r||(r=!0,clearInterval(a),t(e))};t.onload=()=>{let e=0;a=setInterval(()=>{e++;try{const a=t.contentDocument,r=a&&(a.querySelector(\"main\")||a.body),c=r?r.innerText:\"\";let d=!1;if(c.includes(\"獲得ボーナス\")){const t=pawaParseDetail(c,\"\"),n=t.name&&\"ジョブ\"!==t.name&&t.job,o=t.kotsu.length>0&&t.events.length>0&&t.limitBreak.length>0;d=n&&(o||e>48)}d&&(c.length===i?s++:s=0,i=c.length,s>=2&&l(n,c)),e>100&&l(o,new Error(\"読み込みタイムアウト\"))}catch(t){l(o,t)}},250)},t.src=e})}!function(){if(\"pawafuru-connect.konami.net\"!==location.hostname)return void alert(\"パワフルコネクト（pawafuru-connect.konami.net）のページで押してください\");if(!/\\/characters\\/?$/.test(location.pathname))return location.href=\"/characters\",void alert(\"イベキャラ一覧を開きました。読み込みが終わったら、もう一度ブックマークを押してください\");const t=document.getElementById(\"pawasim-panel\");t&&t.remove();const e=\"pawasim.known\";let n={};try{n=JSON.parse(localStorage.getItem(e)||\"{}\")}catch(t){}const o=document.createElement(\"div\");o.id=\"pawasim-panel\",o.style.cssText=\"position:fixed;z-index:2147483647;left:8px;right:8px;bottom:8px;max-width:440px;margin:auto;background:#0d182c;color:#e8f2ff;border:1px solid #3fd8ff;border-radius:14px;box-shadow:0 0 30px rgba(63,216,255,.35),0 10px 40px rgba(0,0,0,.5);font:500 15px/1.55 system-ui,-apple-system,sans-serif;padding:16px\";const a=Object.keys(n).length;o.innerHTML=`\\n    <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><b style=\"letter-spacing:.06em\"><span style=\"color:#3fd8ff\">▍<\/span>デッキシミュ 取り込み<\/b><button data-a=\"close\" style=\"border:0;background:none;color:#3fd8ff;font-size:24px;line-height:1;cursor:pointer\">×<\/button><\/div>\\n    <div data-r=\"msg\" style=\"font-size:13px;color:#a9bdd6;margin-bottom:12px\">${a?`前回までに ${a} 件取り込み済み`:\"はじめての取り込みです（全キャラで数分かかります）\"}<\/div>\\n    <div data-r=\"btns\" style=\"display:grid;gap:8px\">\\n      ${a?'<button data-a=\"new\" style=\"padding:12px;border-radius:10px;border:0;background:linear-gradient(100deg,#3fd8ff,#6ff2c4);color:#03121c;font-weight:800;font-size:15px\">新キャラだけ取り込む<\/button>':\"\"}\\n      <button data-a=\"all\" style=\"padding:12px;border-radius:10px;border:1px solid #3fd8ff;background:${a?\"transparent;color:#3fd8ff\":\"linear-gradient(100deg,#3fd8ff,#6ff2c4);color:#03121c\"};font-weight:800;font-size:15px\">全キャラを取り込む<\/button>\\n    <\/div>\\n    <div data-r=\"prog\" style=\"display:none;margin-top:6px\"><div style=\"height:8px;background:#040a14;border:1px solid rgba(63,216,255,.3);border-radius:4px;overflow:hidden\"><div data-r=\"bar\" style=\"height:100%;width:0;background:linear-gradient(90deg,#3fd8ff,#6ff2c4);box-shadow:0 0 10px #3fd8ff;transition:width .3s\"><\/div><\/div><div data-r=\"log\" style=\"font-size:12px;color:#a9bdd6;margin-top:6px\"><\/div><\/div>\\n    <div data-r=\"send\" style=\"display:none;gap:8px;margin-top:10px\"><\/div>`,document.body.appendChild(o);const r=t=>o.querySelector(`[data-r=\"${t}\"]`);let i=null;o.addEventListener(\"click\",async t=>{const a=t.target.getAttribute(\"data-a\");if(!a)return;if(\"close\"===a)return void o.remove();if(\"new\"===a||\"all\"===a){r(\"btns\").style.display=\"none\",r(\"prog\").style.display=\"block\";try{i=await pawaCollect({onlyNew:\"new\"===a,known:n,delay:900,log:t=>{r(\"log\").textContent=t;const e=t.match(/^(\\d+)\\/(\\d+)/);e&&(r(\"bar\").style.width=100*e[1]/e[2]+\"%\")}})}catch(t){return void(r(\"msg\").textContent=\"失敗しました: \"+t.message)}const t=i.listIds.filter(t=>!n[t]).length;r(\"msg\").innerHTML=`取り込み完了：<b>${i.chars.length}<\/b> 件（一覧の新顔 ${t} 件${i.fail.length?`、失敗 ${i.fail.length} 件`:\"\"}）`;const e=r(\"send\");return e.style.display=\"grid\",void(e.innerHTML='<button data-a=\"send\" style=\"padding:12px;border-radius:10px;border:0;background:linear-gradient(100deg,#3fd8ff,#6ff2c4);color:#03121c;font-weight:800;font-size:15px\">アプリに送る<\/button>\\n        <button data-a=\"copy\" style=\"padding:10px;border-radius:10px;border:1px solid rgba(63,216,255,.5);background:transparent;color:#e8f2ff;font-size:14px\">うまく送れないとき：コピーして貼り付け<\/button>\\n        <button data-a=\"file\" style=\"padding:10px;border-radius:10px;border:1px solid rgba(63,216,255,.5);background:transparent;color:#e8f2ff;font-size:14px\">ファイルに保存（PC向け）<\/button>')}if(!i)return;const s=JSON.stringify(i),l=()=>{i.chars.forEach(t=>n[t.id]=t.fetchedAt);try{localStorage.setItem(e,JSON.stringify(n))}catch(t){}};if(\"send\"===a){const t=window.open(APP+\"#import\",\"pawasim\");if(!t)return void(r(\"msg\").textContent=\"アプリを開けませんでした。ポップアップを許可するか、コピーして貼り付けてください\");r(\"msg\").textContent=\"アプリの準備を待っています…\";let e=!1;const n=o=>{o.data&&\"object\"==typeof o.data&&(\"pawasim-ready\"!==o.data.type||e||(e=!0,t.postMessage({type:\"pawasim-data\",payload:i},\"*\")),\"pawasim-ok\"===o.data.type&&(l(),r(\"msg\").innerHTML=`アプリに送りました（${o.data.count} 件を保存）。このパネルは閉じてOKです`,window.removeEventListener(\"message\",n)))};return window.addEventListener(\"message\",n),void setTimeout(()=>{e||(r(\"msg\").textContent=\"アプリから応答がありません。アプリのタブを開いたまま、もう一度「アプリに送る」を押すか、コピーして貼り付けてください\")},2e4)}if(\"copy\"!==a){if(\"file\"===a){const t=new Blob([s],{type:\"application/json\"}),e=document.createElement(\"a\");e.href=URL.createObjectURL(t),e.download=\"pawa-data-\"+(new Date).toISOString().slice(0,10)+\".json\",e.click(),l(),r(\"msg\").textContent=\"ファイルを保存しました。アプリの「データ」→「ファイルから取り込む」で読み込めます\"}}else try{await navigator.clipboard.writeText(s),l(),r(\"msg\").textContent=\"コピーしました。アプリの「データ」→「貼り付けて取り込む」に貼り付けてください\"}catch(t){const e=document.createElement(\"textarea\");e.value=s,e.style.cssText=\"width:100%;height:80px;margin-top:8px\",o.appendChild(e),e.select(),r(\"msg\").textContent=\"下の枠の文字を全部選んでコピーしてください\"}})}();\n";window.PAWA_ENGINE_SRC="!function(t){\"use strict\";const e=[\"筋力\",\"持久力\",\"瞬発力\",\"命中\",\"知能\",\"メンタル\"],n={\"筋\":\"筋力\",\"持\":\"持久力\",\"瞬\":\"瞬発力\",\"命\":\"命中\",\"知\":\"知能\",\"メン\":\"メンタル\",\"メ\":\"メンタル\"},o=[\"筋力\",\"敏捷\",\"技術\",\"知力\",\"精神\"],s=[\"生命力\",\"パワー\",\"魔力\",\"器用さ\",\"耐久力\",\"精神力\"],a=[\"火\",\"水\",\"風\",\"無\"],r={weight:{training:1,yaruki:1,tag:1,ninzu:1,exp:1,kotsu:1,stamina:1,love:1,other:1,kotsuSkill:1,party:1,event:1,balance:1,concentration:1,special:1,tokko:1,combo:1,status:1},modes:{\"バランス\":{},\"やる気特化\":{yaruki:2.6,training:1.1},\"練習人数特化\":{ninzu:2.6,concentration:1.6,balance:1.2},\"タッグ特化\":{tag:2.6},\"パーティスキル特化\":{party:3},\"コツ（スキル）特化\":{kotsu:2.2,kotsuSkill:1.6}},bonus:{\"訓練効果アップ\":{w:1,g:\"training\",fit:!0},\"得意訓練出現頻度アップ\":{w:.4,g:\"training\",fit:!0},\"やる気効果アップ\":{w:.25,g:\"yaruki\",fit:!0},\"スペシャルタッグボーナス\":{w:.7,g:\"tag\",fit:!0},\"初期評価\":{w:.15,g:\"tag\",fit:!1,cap:80},\"訓練人数効果アップ\":{w:.3,g:\"ninzu\",fit:!0},\"筋力ボーナス\":{w:3,g:\"exp\",fit:!0,exp:\"筋力\"},\"敏捷ボーナス\":{w:3,g:\"exp\",fit:!0,exp:\"敏捷\"},\"技術ボーナス\":{w:3,g:\"exp\",fit:!0,exp:\"技術\"},\"知力ボーナス\":{w:3,g:\"exp\",fit:!0,exp:\"知力\"},\"精神ボーナス\":{w:3,g:\"exp\",fit:!0,exp:\"精神\"},\"試合経験点ボーナス\":{w:.1,g:\"exp\",fit:!1},\"コツイベント率アップ\":{w:.15,g:\"kotsu\",fit:!1,useful:!0},\"コツイベントボーナス\":{w:.1,g:\"kotsu\",fit:!1,useful:!0},\"コツレベルボーナス\":{w:1,g:\"kotsu\",fit:!1},\"イベントボーナス\":{w:.05,g:\"other\",fit:!1},\"訓練体力消費量ダウン\":{w:.4,g:\"stamina\",fit:!1},\"イベント体力回復量アップ\":{w:.1,g:\"stamina\",fit:!1},\"訓練ケガ率ダウン\":{w:.5,g:\"stamina\",fit:!1},\"快調ボーナス\":{w:.1,g:\"stamina\",fit:!1},\"ワンダー出現率アップ\":{w:.1,g:\"other\",fit:!1},\"ラブパワー発生率アップ\":{w:2,g:\"love\",fit:!1},\"ラブパワー効果アップ\":{w:.3,g:\"love\",fit:!1},\"ラブパワー継続率アップ\":{w:1,g:\"love\",fit:!1}},bonusOther:{w:.1,g:\"other\",fit:!1},jobs:{\"剣士\":{type:\"物理\",needSpecial:!1,tr:{\"筋力\":2,\"命中\":2,\"持久力\":1},exp:{\"筋力\":1,\"敏捷\":.55,\"技術\":.85,\"知力\":.25,\"精神\":.55},good:[\"怪力\",\"必殺の書\",\"加護\",\"剛力\",\"エースアタッカー\",\"慈愛の祈り\",\"ライジングストライク\",\"渦巻く剣刃\",\"テンペストスイープ\"]},\"双剣士\":{type:\"物理\",needSpecial:!1,tr:{\"筋力\":2,\"命中\":2,\"持久力\":1},exp:{\"筋力\":1,\"敏捷\":.6,\"技術\":1,\"知力\":.3,\"精神\":.55},good:[\"怪力\",\"剛力\",\"エースアタッカー\",\"慈愛の祈り\",\"旋風双撃\"]},\"弓使い\":{type:\"物理\",needSpecial:!1,tr:{\"命中\":2,\"筋力\":1.5,\"持久力\":.5,\"瞬発力\":.5,\"メンタル\":.5},exp:{\"筋力\":.85,\"敏捷\":.6,\"技術\":1,\"知力\":.3,\"精神\":.5},good:[\"怪力\",\"トリックスター\",\"剛力\",\"エースアタッカー\",\"慈愛の祈り\",\"加護\",\"平常心\"]},\"重戦士\":{type:\"耐久\",needSpecial:!1,tr:{\"持久力\":2.5,\"メンタル\":1.5,\"筋力\":.5,\"瞬発力\":.5},exp:{\"筋力\":.9,\"敏捷\":.5,\"技術\":.35,\"知力\":.35,\"精神\":1},good:[\"救援者\",\"不朽の意志\",\"タフネス\",\"無頼漢の教え\",\"加護\",\"物理防御\",\"魔法防御\",\"見切り\",\"ケガしにくさ\",\"鉄壁の盾\"]},\"魔法使い\":{type:\"魔法\",needSpecial:!1,tr:{\"知能\":2,\"瞬発力\":2,\"メンタル\":1},exp:{\"筋力\":.35,\"敏捷\":.65,\"技術\":.55,\"知力\":1,\"精神\":.8},good:[\"マジックフォーカス\",\"魔力探求\",\"平常心\",\"不朽の意志\",\"救援者\",\"魔族キラー\",\"魔法の理解\",\"魔法攻撃\",\"魔力改変\"]},\"魔闘士\":{type:\"魔法\",needSpecial:!1,tr:{\"知能\":2,\"メンタル\":1.5,\"瞬発力\":1,\"持久力\":1},exp:{\"筋力\":.5,\"敏捷\":.75,\"技術\":.65,\"知力\":1,\"精神\":.9},good:[\"魔力増強\",\"魔力探求\",\"魔力改変\",\"ゴブリンキラー\",\"慈愛の祈り\"]},\"僧侶\":{type:\"回復\",needSpecial:!1,tr:{\"知能\":2,\"瞬発力\":2,\"メンタル\":1,\"持久力\":.5},exp:{\"筋力\":.4,\"敏捷\":.75,\"技術\":.6,\"知力\":1,\"精神\":.85},good:[\"救援者\",\"不朽の意志\",\"治癒の教え\",\"平常心\",\"癒しの恩寵\",\"無頼漢の教え\"]},\"オーブストライカー\":{type:\"魔法\",needSpecial:!1,tr:{\"知能\":2,\"メンタル\":1.5,\"瞬発力\":1,\"持久力\":1},exp:{\"筋力\":.5,\"敏捷\":.75,\"技術\":.65,\"知力\":1,\"精神\":.9},good:[\"魔力増強\",\"魔力探求\",\"魔力改変\"]}},scenarios:{\"パワフルアカデミー\":{jobs:[\"剣士\",\"弓使い\",\"魔法使い\",\"魔闘士\"],tokko:[\"マリセア\",\"リート\",\"ヤンスロット\",\"オードウェル\",\"シュトマ\",\"フィラティア\",\"ムーピョン\"],note:\"教本の報告で訓練Lvアップ、10月3週からの特訓は訓練ポイント2倍。練習性能（タッグ・能力ボーナス・やる気）が強い。特効：冒険者は教本の目標が下がり、彼女は開始時に全訓練Lv+1。\",mul:{\"訓練効果アップ\":1.2,\"スペシャルタッグボーナス\":1.1,\"やる気効果アップ\":1.1,\"筋力ボーナス\":1.1,\"敏捷ボーナス\":1.1,\"技術ボーナス\":1.1,\"知力ボーナス\":1.1,\"精神ボーナス\":1.1},concentration:1.2,dualTraining:1,elementSpread:0,tokkoPts:10,tokkoPct:.2,tokkoGfPct:.4,tokkoGfMul:2},\"タテレスキュアアカデミー\":{jobs:[\"重戦士\",\"僧侶\",\"魔法使い\"],tokko:[\"エシュナ\",\"リタリー\",\"トレアーティ\",\"リベリヤ\",\"リーチャス\",\"コレマース\",\"ロース\"],note:\"依頼の成功で2ターンのレスキュータッグ。コツ系・訓練人数系が強い。特効：冒険者は依頼後の休憩が半分・依頼時に全能力+20、彼女は一緒の訓練で依頼ゲージ15。\",mul:{\"スペシャルタッグボーナス\":1.3,\"初期評価\":1.3,\"訓練人数効果アップ\":1.2,\"コツイベント率アップ\":1.2,\"コツイベントボーナス\":1.2,\"コツレベルボーナス\":1.2},concentration:1,dualTraining:1,elementSpread:0,tokkoPts:10,tokkoPct:.2,tokkoGfPct:.4,tokkoGfMul:2},\"カジナイトアカデミー\":{jobs:[\"剣士\",\"弓使い\",\"魔闘士\"],tokko:[\"パラノン\",\"ブレイル\",\"ルシック\",\"ハガネ\",\"クロツキー\",\"リュゼラ\",\"スキット\"],note:\"仲間の属性で鉱石の色が決まる（赤＝火・青＝水・緑＝風）。特効キャラは訓練の鉱石2倍、パラノンとのデートで得意訓練に集まりやすくなる。ッカーン！タッグ。\",mul:{\"スペシャルタッグボーナス\":1.2},concentration:.9,dualTraining:1,elementSpread:12,tokkoPts:10,tokkoPct:.25,tokkoGfPct:.4,tokkoGfMul:2},\"ブートレインアカデミー\":{jobs:[\"双剣士\",\"剣士\",\"重戦士\",\"魔法使い\"],tokko:[\"シャリン\",\"チルピノ\",\"ロスター\",\"ブラボルディ\",\"アーチカ\",\"ムスクル\"],note:\"連結訓練で人数が増えるほど伸び、車掌のいる訓練は人数効果に補正。特効：冒険者はタッグ時に自分の得意訓練も連結、彼女は選んだ訓練の両隣を連結。\",mul:{\"訓練人数効果アップ\":1.5,\"スペシャルタッグボーナス\":1.2},concentration:1.1,dualTraining:1,elementSpread:0,tokkoPts:10,tokkoPct:.2,tokkoGfPct:.4,tokkoGfMul:2},\"アクアバレルアカデミー\":{jobs:[\"魔闘士\",\"オーブストライカー\",\"弓使い\",\"僧侶\"],tokko:[\"カイレド\",\"ザニア\",\"リルーネ\",\"ネーシック\",\"ウェカ\",\"サグミン\",\"レジメル\"],note:\"訓練で集めた商品を売る商売システム（12/1配信、攻略情報が少ない）。特効はカイレド・ザニア・リルーネまで確認、ほかは新登場キャラからの推定。\",mul:{},concentration:1,dualTraining:1.2,elementSpread:0,tokkoPts:10,tokkoPct:.2,tokkoGfPct:.4,tokkoGfMul:2}},fit:{floor:.35,second:.35,gf:.6,none:.3},bal:{meet:14,over:3,overDecay:.5,stack:8,stackCap:3,unused:-10,dualCount:.6,mainMissing:-30},kotsu:{base:{\"必殺技\":0,\"超特殊能力\":25,\"パーティスキル\":12,\"アクションスキル\":12,\"サポートスキル\":8,\"特殊能力\":4,\"金特\":25,\"青特\":4,\"\":4},goodPts:20,rel:{match:1,near:.6,other:.3,unknown:.6},keywords:{\"物理\":\"物理|剛力|体幹|闘争|斬|剣|矢|弓|狙い|追撃|会心|エースアタッカー|連撃|双\",\"魔法\":\"魔法|魔力|精霊|詠唱|オーブ|マジック|火炎|雷|氷|闘争\",\"耐久\":\"防御|タフネス|守|加護|頑丈|耐性|鉄壁|不朽|体幹|生存|護身\",\"回復\":\"回復|癒|ヒール|治癒|仲間思い|加護|祈り\"},randomFactor:.75,dupRatio:.3,lvPt:1.5},special:{first:100,extra:5},party:{dup:15},event:{expPt:.08,hpPt:.05,motPt:2,eventBonusMul:!0},combo:{base:8,kotsu:6,expPt:.08},want:{bonus:50,mustMode:\"exclude\"},rating:{w:0,base:7,field:\"all\"},trainExp:{\"筋力\":{\"筋力\":1,\"敏捷\":0,\"技術\":.5,\"知力\":0,\"精神\":.25},\"持久力\":{\"筋力\":.5,\"敏捷\":.5,\"技術\":0,\"知力\":0,\"精神\":.5},\"瞬発力\":{\"筋力\":0,\"敏捷\":1,\"技術\":.25,\"知力\":.5,\"精神\":0},\"命中\":{\"筋力\":.25,\"敏捷\":.5,\"技術\":1,\"知力\":0,\"精神\":0},\"知能\":{\"筋力\":0,\"敏捷\":.5,\"技術\":0,\"知力\":1,\"精神\":.25},\"メンタル\":{\"筋力\":0,\"敏捷\":0,\"技術\":0,\"知力\":.5,\"精神\":1}},expToStat:{\"生命力\":{\"筋力\":5,\"知力\":1,\"精神\":4},\"パワー\":{\"筋力\":6,\"敏捷\":1,\"技術\":3},\"魔力\":{\"敏捷\":2,\"知力\":6,\"精神\":2},\"器用さ\":{\"敏捷\":3,\"技術\":6,\"知力\":1},\"耐久力\":{\"筋力\":1,\"敏捷\":6,\"技術\":3},\"精神力\":{\"知力\":3,\"精神\":7}},status:{pts:80},gf:{noneMul:.7,twoMul:.92},lb:{merge:\"add\"},search:{width:18,perCond:4,maxCand:22,gfCand:8,gfFix:3,keep:300,top:30,exhaustiveUpTo:24},acc:{perChar:2,method:\"optimal\"}},c=t=>t&&\"object\"==typeof t&&!Array.isArray(t);function i(t,e){if(!c(e))return void 0===e?l(t):e;const n=c(t)?l(t):{};for(const t in e)n[t]=c(e[t])&&c(n[t])?i(n[t],e[t]):c(e[t])?i({},e[t]):e[t];return n}function l(t){return null==t?t:JSON.parse(JSON.stringify(t))}function f(t){const e=i(r,t||{}),n=[];for(const t in e.jobs){const o=e.jobs[t];o.tr=o.tr||{},o.exp=Object.assign({\"筋力\":0,\"敏捷\":0,\"技術\":0,\"知力\":0,\"精神\":0},o.exp||{}),Object.values(o.tr).some(t=>+t>0)||(n.push(`ジョブ「${t}」の目標訓練がすべて0です（筋力1として計算）`),o.tr={\"筋力\":1}),o.type||(o.type=\"物理\")}for(const t in e.scenarios){const o=e.scenarios[t];o.jobs=Array.isArray(o.jobs)?o.jobs:[],o.tokko=Array.isArray(o.tokko)?o.tokko:[],o.mul=o.mul||{},[\"concentration\",\"dualTraining\"].forEach(t=>{(null==o[t]||isNaN(o[t]))&&(o[t]=1)}),[\"elementSpread\"].forEach(t=>{(null==o[t]||isNaN(o[t]))&&(o[t]=0)}),null==o.tokkoPts&&(o.tokkoPts=10),null==o.tokkoGfMul&&(o.tokkoGfMul=2),null==o.tokkoPct&&(o.tokkoPct=.2),null==o.tokkoGfPct&&(o.tokkoGfPct=.4),o.jobs.forEach(o=>{e.jobs[o]||n.push(`シナリオ「${t}」のジョブ「${o}」は設定にありません`)})}return e.warnings=n,e}function u(t){if(!t)return\"無\";for(const e of a)if(0===t.indexOf(e))return e;return\"無\"}function p(t){return t&&\"-\"!==t?t.split(/[\\/／・、\\s]+/).map(t=>t.trim()).filter(Boolean).map(t=>e.includes(t)?t:n[t]||e.find(e=>0===e.indexOf(t))).filter(Boolean):[]}const h=/^(.+?)を編成$/;function m(t){return t.split(/[\\/／・、,，]|または|もしくは/).map(t=>t.trim()).filter(Boolean)}function d(t,e,n){let o=!0;for(const s of t){let t=s.match(/^ジョブ[：:](.+)$/);t?m(t[1]).includes(e)||(o=!1):(t=s.match(/^属性[：:](.+)$/),t?m(t[1]).some(t=>u(t)===n)||(o=!1):(t=s.match(/^(.+?)が育成可能$/),t&&(m(t[1]).includes(e)||(o=!1))))}return o}const g=t=>/^ジョブ[：:]|^属性[：:]|が育成可能$/.test(t),k=t=>/その他のジョブ・属性/.test(t),b=t=>h.test(t);function x(t){const e=t.cond.join(\" \").match(/確率[：:]\\s*(\\d+)%/);return e?+e[1]/100:null}function w(t,e,n){const{job:o,el:s}=e,a=t.filter(t=>!t.cond.some(b));if(!a.length)return[];const r=a.filter(t=>t.cond.some(t=>g(t)||k(t)));if(r.length){const t=r.find(t=>!t.cond.some(k)&&d(t.cond.filter(g),o,s)),e=r.find(t=>t.cond.some(k)),n=t||e;return n?[[n,1]]:[]}if(a.some(t=>t.choice)){let t=a[0],e=-1/0;return a.forEach(o=>{const s=n(o);s>e&&(e=s,t=o)}),[[t,1]]}const c=a.map(x);return a.length>1&&c.every(t=>null!=t)?a.map((t,e)=>[t,c[e]]):a.map(t=>[t,1/a.length])}function v(t,e){const{jc:n,cfg:s}=e,a={\"筋力\":0,\"敏捷\":0,\"技術\":0,\"知力\":0,\"精神\":0};let r=0,c=0;const i=t=>{let e=0;for(const s of o)e+=(t.exp[s]||0)*(n.exp[s]||0);return e+=(t.hp||0)*s.event.hpPt/Math.max(s.event.expPt,1e-6)+10*t.kotsu.length,e};for(const n of t.events)for(const t of n.steps)for(const[n,s]of w(t.branches,e,i)){for(const t of o)a[t]+=(n.exp[t]||0)*s;r+=(n.hp||0)*s,c+=(n.mot||0)*s}return{exp:a,hp:r,mot:c}}function y(t,e,n){const{job:o,el:s,cfg:a}=n;let r=!1,c=0,i=1;for(const n of t.events)for(const t of n.steps){const n=t.branches;for(const t of n){const l=t.kotsu.find(t=>t.name===e);if(!l)continue;if(r=!0,i=Math.max(i,l.lv||1),t.cond.some(b)){c=Math.max(c,.5);continue}const f=t.cond.filter(g);if(f.length&&!d(f,o,s))continue;if(t.cond.some(k)){if(n.filter(t=>t.cond.some(t=>g(t))&&!t.cond.some(k)).some(t=>d(t.cond.filter(g),o,s)))continue}const u=x(t);c=Math.max(c,null!=u&&u<1?a.kotsu.randomFactor:1)}}return{chance:r?c:1,lv:i,seen:r}}function E(t,e,n){const o=n.kotsu.keywords,s=n.kotsu.rel,a=e.type,r=e=>{try{return o[e]&&new RegExp(o[e]).test(t)}catch(t){return!1}};if(r(a))return s.match;for(const t in o)if(t!==a&&r(t))return\"耐久\"===a&&\"回復\"===t||\"回復\"===a&&\"耐久\"===t?s.near:s.other;return s.unknown}function j(t,e,n){if(!t.trainings.length)return t.girlfriend?n.fit.gf:n.fit.none;const o=Math.max(...Object.values(e.tr).map(Number),1e-6),s=t.trainings.map(t=>(e.tr[t]||0)/o).sort((t,e)=>e-t);return Math.min(1,s[0]+(s[1]||0)*n.fit.second)}function S(t,e){if(!e)return!1;const n=t.name.replace(/^\\[.*?\\]/,\"\");return e.tokko.some(e=>e&&(n===e||e.length>=3&&t.name.indexOf(e)>=0))}function M(t,e,n,o,s){const{cfg:a,jc:r,scen:c,W:i}=s,l=a.bonus[t]||a.bonusOther;let f=l.w*(null!=i[l.g]?i[l.g]:1);return l.exp&&(f*=r.exp[l.exp]||0),l.fit&&(f*=a.fit.floor+(1-a.fit.floor)*n,c&&1!==c.dualTraining&&o.trainings.length>=2&&(f*=c.dualTraining)),f*=c&&c.mul[t]||1,null!=l.cap&&e>l.cap&&(e=l.cap),l.useful&&null!=o.__kotsuUseful&&(f*=.3+.7*o.__kotsuUseful),e*f}function P(t,e,n){const{jc:s,scen:a,cfg:r,W:c}=n,i=j(t,s,r);{let e=0,n=0;for(const o of t.kotsu)\"必殺技\"!==o.cat&&(n++,e+=E(o.name,s,r)*((s.good||[]).some(t=>t&&o.name.indexOf(t)>=0)?1.5:1));t.__kotsuUseful=n?Math.min(1,e/n):.5}const l=t.bonusByRank[Math.max(0,Math.min(10,e))]||{},f={},u=(t,e)=>{f[t]=(f[t]||0)+e},p=[];for(const e in l){const o=l[e];if(!o)continue;const s=M(e,o,i,t,n),a=(r.bonus[e]||r.bonusOther).g;u(\"kotsu\"===a?\"コツ系ボーナス\":\"exp\"===a?\"経験点ボーナス\":\"training\"===a||\"yaruki\"===a||\"tag\"===a||\"ninzu\"===a?\"訓練系ボーナス\":\"その他ボーナス\",s),p.push([e,o,s])}const m=[];for(const e of t.kotsu){const o=y(t,e.name,n),a=null!=r.kotsu.base[e.cat]?r.kotsu.base[e.cat]:r.kotsu.base[\"\"],i=E(e.name,s,r),l=(s.good||[]).some(t=>t&&(e.name===t||e.name.indexOf(t)>=0));let f=(a*i+(l?r.kotsu.goodPts:0))*o.chance*(c.kotsuSkill||1);\"パーティスキル\"===e.cat&&(f*=c.party||1),o.lv>1&&(f+=(o.lv-1)*r.kotsu.lvPt*o.chance),\"必殺技\"!==e.cat&&u(\"コツ\",f),m.push({name:e.name,cat:e.cat,avail:o.chance>0,chance:o.chance,lv:o.lv,v:f,good:l,fromEvent:!!e.fromEvent})}const d=v(t,n);let g=0;for(const t of o)g+=d.exp[t]*(s.exp[t]||0);let k=1;if(r.event.eventBonusMul&&l[\"イベントボーナス\"]&&(k+=l[\"イベントボーナス\"]/100),u(\"イベント\",(g*r.event.expPt*k+d.hp*r.event.hpPt+d.mot*r.event.motPt)*(c.event||1)),S(t,a)){const e=Object.values(f).reduce((t,e)=>t+e,0);u(\"特効\",(a.tokkoPts*(t.girlfriend?a.tokkoGfMul:1)+Math.max(0,e)*(t.girlfriend?a.tokkoGfPct:a.tokkoPct))*(c.tokko||1))}if(r.rating.w&&t.rating){const e=t.rating[r.rating.field]||t.rating.all;e&&u(\"評価\",(e-r.rating.base)*r.rating.w)}const b=[];for(const e of t.events)for(const t of e.steps)for(const e of t.branches)for(const t of e.cond){const n=t.match(h);if(!n)continue;let a=r.combo.base+e.kotsu.length*r.combo.kotsu;for(const t of o)a+=(e.exp[t]||0)*(s.exp[t]||0)*r.combo.expPt;b.push({partner:n[1].trim(),v:a*(c.combo||1)})}return{total:Object.values(f).reduce((t,e)=>t+e,0),parts:f,fit:i,detail:p,kotsu:m,eventExp:d.exp,eventHp:d.hp,combos:b,tokko:S(t,a)}}function O(t){const e=t.length,n=t[0]?t[0].length:0;if(!e||!n)return[];let o=0;t.forEach(t=>t.forEach(t=>{t>o&&(o=t)}));const s=t.map(t=>t.map(t=>o-t)),a=new Array(e+1).fill(0),r=new Array(n+1).fill(0),c=new Array(n+1).fill(0),i=new Array(n+1).fill(0);for(let t=1;t<=e;t++){c[0]=t;let e=0;const o=new Array(n+1).fill(1/0),l=new Array(n+1).fill(!1);do{l[e]=!0;const t=c[e];let f=1/0,u=0;for(let c=1;c<=n;c++)if(!l[c]){const n=s[t-1][c-1]-a[t]-r[c];n<o[c]&&(o[c]=n,i[c]=e),o[c]<f&&(f=o[c],u=c)}for(let t=0;t<=n;t++)l[t]?(a[c[t]]+=f,r[t]-=f):o[t]-=f;e=u}while(0!==c[e]);do{const t=i[e];c[e]=c[t],e=t}while(e)}const l=new Array(e).fill(-1);for(let t=1;t<=n;t++)c[t]&&(l[c[t]-1]=t-1);return l}function C(t,e,n){const o=n.cfg.acc.perChar,s=[];t.forEach((t,e)=>{for(let t=0;t<o;t++)s.push(e)});const a=t.map(()=>[]);if(!e.length||!s.length)return{total:0,plan:a};const r=e.map(e=>t.map(t=>function(t,e,n){if(e.only&&t.c.name.indexOf(e.only)<0)return-1;let o=0;return(e.effects||[]).forEach(e=>{o+=M(e.name,e.value||0,t.s.fit,t.c,n)}),o}(t,e,n)));let c=0;if(\"greedy\"===n.cfg.acc.method){const n=[];e.forEach((e,o)=>t.forEach((t,e)=>{r[o][e]>0&&n.push({ai:o,di:e,v:r[o][e]})})),n.sort((t,e)=>e.v-t.v);const s=new Set,i=t.map(()=>0);for(const t of n)s.has(t.ai)||i[t.di]>=o||(s.add(t.ai),i[t.di]++,a[t.di].push(t.ai),c+=t.v);return{total:c,plan:a}}const i=Math.max(s.length,e.length);return O(e.map((t,e)=>{const n=[];for(let t=0;t<i;t++){const o=s[t];n.push(null==o?0:Math.max(0,r[e][o]))}return n})).forEach((t,e)=>{const n=s[t];null!=n&&r[e][n]>0&&(a[n].push(e),c+=r[e][n])}),{total:c,plan:a}}function G(t,n){const{jc:a,scen:r,cfg:c,W:i,want:l}=n,f={},u=(t,e)=>{e&&(f[t]=(f[t]||0)+e)},p=[];t.forEach(t=>{for(const e in t.s.parts)u(e,t.s.parts[e])});const h={};e.forEach(t=>h[t]=0),t.forEach(t=>{if(t.c.girlfriend)return;const e=t.c.trainings;e.forEach(t=>h[t]+=e.length>1?c.bal.dualCount:1)});let m=0;const d=(r?r.concentration:1)*(i.concentration||1);for(const t of e){const e=+a.tr[t]||0,n=h[t];if(e>0){if(m+=Math.min(n,e)*c.bal.meet,n>e){const t=n-e;let o=0;for(let e=0;e<Math.ceil(t);e++)o+=Math.min(1,t-e)*c.bal.over*Math.pow(c.bal.overDecay,e);m+=o}n>=2&&(m+=(Math.min(n,c.bal.stackCap)-1)*c.bal.stack*d)}else n>0&&(m+=n*c.bal.unused)}const g=Math.max(...Object.values(a.tr).map(Number));for(const t of e)+a.tr[t]===g&&g>0&&0===h[t]&&(m+=c.bal.mainMissing,p.push(`主軸の得意訓練（${t}）のキャラがいません`));u(\"得意訓練バランス\",m*(i.balance||1));const k={\"筋力\":0,\"敏捷\":0,\"技術\":0,\"知力\":0,\"精神\":0};for(const t of e)if(h[t])for(const e of o)k[e]+=h[t]*((c.trainExp[t]||{})[e]||0);t.forEach(t=>{for(const e of o)k[e]+=(t.s.eventExp[e]||0)/100});const b=o.reduce((t,e)=>t+k[e],0),x=o.reduce((t,e)=>t+(a.exp[e]||0),0);let w=0;if(b>0&&x>0){let t=0;for(const e of o)t+=Math.abs(k[e]/b-(a.exp[e]||0)/x);w=1-t/2}u(\"ステータス配分\",w*c.status.pts*(i.status||1));const v={};for(const t of s){const e=c.expToStat[t]||{};let n=0;for(const t of o)n+=k[t]*(e[t]||0)/10;v[t]=n}const y=[];t.forEach(t=>t.s.kotsu.forEach(t=>{\"必殺技\"===t.cat&&t.avail&&y.push(t.name)}));const E=[...new Set(y)];E.length?u(\"必殺技\",(c.special.first+(E.length-1)*c.special.extra)*(i.special||1)):p.push(\"このジョブ・属性で取れる必殺技がありません\");const j={};t.forEach(t=>t.s.kotsu.forEach(t=>{\"必殺技\"!==t.cat&&t.avail&&(j[t.name]&&u(\"コツ\",-t.v*(1-c.kotsu.dupRatio)),j[t.name]=1)}));const S={};t.forEach(t=>t.s.kotsu.forEach(t=>{\"パーティスキル\"===t.cat&&t.avail&&(S[t.name]=(S[t.name]||0)+1)}));for(const t in S)S[t]>=2&&u(\"パーティスキル\",(S[t]-1)*c.party.dup*(i.party||1));const M=t.map(t=>t.c.name),P=[];for(const e of t)for(const t of e.s.combos)M.some(n=>n!==e.c.name&&n.indexOf(t.partner)>=0)&&(u(\"コンビ\",t.v),P.push(`${e.c.name}×${t.partner}`));if(r&&r.elementSpread){const e=new Set(t.filter(t=>r.elementIncludeGf||!t.c.girlfriend).map(t=>t.c.element).filter(t=>\"無\"!==t));u(\"属性\",e.size*r.elementSpread)}const O={};t.forEach(t=>t.s.kotsu.forEach(t=>{t.avail&&(O[t.name]=Math.max(O[t.name]||0,t.chance))}));const G=[],T=[];for(const t in l)O[t]?u(\"欲しいスキル\",c.want.bonus*O[t]*(\"must\"===l[t]?1.5:1)):(G.push(t),\"must\"===l[t]&&T.push(t));G.length&&p.push(\"取れない欲しいスキル: \"+G.join(\"、\"));const A=t.filter(t=>t.c.girlfriend).length;0===A&&p.push(\"彼女候補がいません\"),a.needSpecial&&!E.length&&T.push(\"必殺技\");const $=Object.values(f).reduce((t,e)=>t+e,0);0===A&&1!==c.gf.noneMul&&u(\"彼女の人数\",$*(c.gf.noneMul-1)),A>=2&&1!==c.gf.twoMul&&u(\"彼女の人数\",$*(c.gf.twoMul-1));let B=null;n.accs&&n.accs.length&&(B=C(t,n.accs,n),u(\"アクセ\",B.total));return{total:Object.values(f).reduce((t,e)=>t+e,0),parts:f,notes:p,trainingCount:h,specials:E,acc:B,partySkills:S,combos:[...new Set(P)],missingMust:T,statusFit:w,expProfile:k,statProfile:v}}function T(t,e){const n=t.job,o=t.element||\"無\",s=Object.assign({},e.jobs[n]||e.jobs[Object.keys(e.jobs)[0]]),a=e.scenarios[t.scenario]||null,r=Object.assign({},e.weight,e.modes[t.mode]||{},t.weight||{});return null!=t.needSpecial&&(s.needSpecial=!!t.needSpecial),{job:n,el:o,jc:s,scen:a,W:r,cfg:e,want:t.want||{},accs:t.accs||[]}}function A(t,e,n){const o=[],s=a=>{if(o.length!==e)for(let n=a;n<=t.length-(e-o.length);n++)o.push(t[n]),s(n+1),o.pop();else n(o.slice())};e<=0?n([]):e>t.length||s(0)}t.PawaEngine={TRAININGS:e,EXP:o,STATS:s,ELEMENTS:a,GROUPS:{training:\"訓練系\",yaruki:\"やる気\",tag:\"タッグ・評価\",ninzu:\"訓練人数\",exp:\"経験点ボーナス\",kotsu:\"コツ系\",stamina:\"体力系\",love:\"ラブパワー\",other:\"その他\"},DEFAULT_CFG:r,resolveCfg:f,deepMerge:i,normalize:function(t,e){const n={id:t.id,name:t.name,rarity:t.rarity||\"\",img:t.img||\"\",job:t.job&&\"-\"!==t.job?t.job:\"\",element:u(t.element),trainings:[...new Set(p(t.training))],girlfriend:!!t.girlfriend,stats:t.stats||{},rating:t.rating||null,kotsu:(t.kotsu||[]).map(t=>({name:t.name,cat:t.cat||\"\"})),events:t.events||[],fetchedAt:t.fetchedAt||\"\",raw:t},o=new Set(Object.keys(t.bonusTable||{}));(t.limitBreak||[]).forEach(t=>t.bonus.forEach(t=>null!=t.value&&o.add(t.name))),n.bonusByRank=[];for(let s=0;s<=10;s++){const a={};o.forEach(n=>{const o=(t.bonusTable||{})[n]||[];let r=o[0]||0;(t.limitBreak||[]).forEach(t=>{t.n<=s&&t.bonus.forEach(t=>{t.name===n&&null!=t.value&&(r+=t.value)})}),s>0&&null!=o[s]&&(\"table\"===e?r=o[s]:\"max\"===e&&(r=Math.max(r,o[s]))),a[n]=r}),n.bonusByRank.push(a)}n.unlocks=[],(t.limitBreak||[]).forEach(t=>t.bonus.forEach(e=>{null==e.value&&n.unlocks.push({n:t.n,name:e.name})})),n.lbText=(t.limitBreak||[]).map(t=>({n:t.n,text:t.bonus.map(t=>null!=t.value?`${t.name}+${t.value}${t.pct?\"%\":\"\"}`:t.name).join(\"、\")}));const s=new Set(n.kotsu.map(t=>t.name));for(const t of n.events)for(const e of t.steps)for(const t of e.branches)for(const e of t.kotsu)s.has(e.name)||(s.add(e.name),n.kotsu.push({name:e.name,cat:\"\",fromEvent:!0}));return n},scoreChar:P,scoreDeck:G,search:function(t,n,o,s){const a=s&&s.warnings?s:f(s),r=T(o,a),c=a.search,i=new Set(o.exclude||[]),l=new Set(o.include||[]),u=[];for(const e of t){if(i.has(e.id))continue;let t=n[e.id];if(null==t||t<0){if(!1!==o.ownedOnly&&!l.has(e.id))continue;t=null!=o.assumeRank?o.assumeRank:0}u.push({c:e,rank:t,s:P(e,t,r)})}const p=[],h=u.filter(t=>t.c.girlfriend).sort((t,e)=>e.s.total-t.s.total),m=u.filter(t=>!t.c.girlfriend).sort((t,e)=>e.s.total-t.s.total);let d=Math.max(0,Math.min(2,null!=o.gfCount?o.gfCount:1));h.length<d&&(p.push(`彼女候補が${h.length}人しかいないため、彼女枠を${h.length}人にしました`),d=h.length);const g=h.filter(t=>l.has(t.c.id)),k=m.filter(t=>l.has(t.c.id));if(g.length>d)return{error:\"「必ず入れる」の彼女候補が彼女枠より多いです\",results:[],notes:p};const b=d-g.length,x=6-d-k.length;if(x<0)return{error:\"「必ず入れる」キャラが多すぎます\",results:[],notes:p};const w=m.filter(t=>!k.includes(t));if(w.length<x)return{error:`冒険者が足りません（あと${x-w.length}人必要）`,results:[],notes:p};let v,y=!1;if(w.length<=c.exhaustiveUpTo)v=w,y=!0;else{const t=new Set(w.slice(0,c.width)),n=new Set;for(const t in r.want)w.filter(e=>e.s.kotsu.some(e=>e.name===t&&e.avail)).slice(0,c.perCond).forEach(t=>n.add(t));w.filter(t=>t.s.kotsu.some(t=>\"必殺技\"===t.cat&&t.avail)).slice(0,c.perCond).forEach(t=>n.add(t));for(const n of e)r.jc.tr[n]&&w.filter(t=>t.c.trainings.includes(n)).slice(0,c.perCond).forEach(e=>t.add(e));const o=[...g,...k,...w.slice(0,c.width)];o.forEach(t=>t.s.combos.forEach(t=>w.filter(e=>e.c.name.indexOf(t.partner)>=0).forEach(t=>n.add(t)))),w.forEach(t=>t.s.combos.forEach(e=>{o.some(t=>t.c.name.indexOf(e.partner)>=0)&&n.add(t)}));const s=[...t].filter(t=>!n.has(t)).sort((t,e)=>e.s.total-t.s.total);v=[...n,...s].slice(0,Math.max(c.maxCand,n.size+x)),n.size>c.maxCand&&p.push(\"候補が多いため一部を省略しました\")}const E=h.filter(t=>!g.includes(t)).slice(0,c.gfCand),j=[];A(E,b,t=>j.push(t)),j.length||j.push([]);const S=[];A(v,x,t=>S.push(t));const M=Object.assign({},r,{accs:[]});let O=0;const C=\"exclude\"===a.want.mustMode,$=t=>!(C&&t.missingMust.length);let B=[];for(const t of j.slice(0,c.gfFix))for(const e of S){const n=G([...g,...t,...k,...e],M);O++,$(n)&&B.push({o:e,t:n.total})}B.sort((t,e)=>e.t-t.t);const N=new Set;B=B.filter(t=>{const e=t.o.map(t=>t.c.id).join();return!N.has(e)&&(N.add(e),!0)}).slice(0,c.keep);let R=[];for(const t of B)for(const e of j){const n=[...g,...e,...k,...t.o],o=G(n,M);O++,$(o)&&R.push({deck:n,t:o.total})}R.sort((t,e)=>e.t-t.t),R=R.slice(0,c.keep);const z=R.map(t=>({deck:t.deck,...G(t.deck,r)})).filter($);z.sort((t,e)=>e.total-t.total);const F=[],U=new Set;for(const t of z){const e=t.deck.map(t=>t.c.id).sort().join(\",\");if(!U.has(e)&&(U.add(e),F.push(t),F.length>=(o.top||c.top)))break}return!F.length&&C&&(Object.values(r.want).includes(\"must\")||r.jc.needSpecial)?{error:\"「必須」の条件を満たすデッキがありません（必須スキル・必殺技を見直してください）\",results:[],notes:p,evaluated:O}:{results:F,evaluated:O,pool:u,ctx:r,notes:p.concat(a.warnings||[]),exhaustive:y}},evaluate:function(t,e,n,o,s){const a=s&&s.warnings?s:f(s),r=T(o,a),c=n.map(e=>t.find(t=>t.id===e)).filter(Boolean).map(t=>{let n=e[t.id];return(null==n||n<0)&&(n=null!=o.assumeRank?o.assumeRank:0),{c:t,rank:n,s:P(t,n,r)}});return{deck:c,...G(c,r)}},eventGain:v,trainingFit:j,kotsuChance:y,elementOf:u,trainingsOf:p,assignAccessories:C,hungarianMax:O,get JOBS(){return r.jobs},get SCENARIOS(){return r.scenarios},get BONUS(){return r.bonus},get MODES(){return r.modes}}}(\"undefined\"!=typeof window?window:globalThis);\n";</script>
+<script>
+// ===== パワアド デッキシミュレーター 計算エンジン v2 =====
+// すべての係数は DEFAULT_CFG にまとめ、ユーザー設定（部分的な上書き）と深くマージして使う
+(function (G) {
+'use strict';
+
+const TRAININGS = ['筋力', '持久力', '瞬発力', '命中', '知能', 'メンタル'];
+const TR_SHORT = { '筋': '筋力', '持': '持久力', '瞬': '瞬発力', '命': '命中', '知': '知能', 'メン': 'メンタル', 'メ': 'メンタル' };
+const EXP = ['筋力', '敏捷', '技術', '知力', '精神'];
+const STATS = ['生命力', 'パワー', '魔力', '器用さ', '耐久力', '精神力'];
+const ELEMENTS = ['火', '水', '風', '無'];
+
+// ボーナスの系統（重視度スライダーがこの単位で効く）
+const GROUPS = { training: '訓練系', yaruki: 'やる気', tag: 'タッグ・評価', ninzu: '訓練人数', exp: '経験点ボーナス', kotsu: 'コツ系', stamina: '体力系', love: 'ラブパワー', other: 'その他' };
+
+// ================= 初期設定（すべて画面から変更できる） =================
+const DEFAULT_CFG = {
+  // 重視度（1.0が標準）。特化モードはこの値のプリセット
+  weight: { training: 1, yaruki: 1, tag: 1, ninzu: 1, exp: 1, kotsu: 1, stamina: 1, love: 1, other: 1, kotsuSkill: 1, party: 1, event: 1, balance: 1, concentration: 1, special: 1, tokko: 1, combo: 1, status: 1 },
+  modes: {
+    'バランス': {},
+    'やる気特化': { yaruki: 2.6, training: 1.1 },
+    '練習人数特化': { ninzu: 2.6, concentration: 1.6, balance: 1.2 },
+    'タッグ特化': { tag: 2.6 },
+    'パーティスキル特化': { party: 3 },
+    'コツ（スキル）特化': { kotsu: 2.2, kotsuSkill: 1.6 },
+  },
+  // ボーナス1あたりの点。g=系統、fit=得意訓練が合うほど効く、exp=対象の経験点
+  // 調査：攻略サイトの評価軸と前身アプリの相場から（訓練効果アップ1%＝1.0）。初期評価はタッグ条件の80で頭打ち
+  bonus: {
+    '訓練効果アップ':           { w: 1.0,  g: 'training', fit: true },
+    '得意訓練出現頻度アップ':   { w: 0.4,  g: 'training', fit: true },
+    'やる気効果アップ':         { w: 0.25, g: 'yaruki',   fit: true },
+    'スペシャルタッグボーナス': { w: 0.7,  g: 'tag',      fit: true },
+    '初期評価':                 { w: 0.15, g: 'tag',      fit: false, cap: 80 },
+    '訓練人数効果アップ':       { w: 0.3,  g: 'ninzu',    fit: true },
+    '筋力ボーナス':             { w: 3.0,  g: 'exp', fit: true, exp: '筋力' },
+    '敏捷ボーナス':             { w: 3.0,  g: 'exp', fit: true, exp: '敏捷' },
+    '技術ボーナス':             { w: 3.0,  g: 'exp', fit: true, exp: '技術' },
+    '知力ボーナス':             { w: 3.0,  g: 'exp', fit: true, exp: '知力' },
+    '精神ボーナス':             { w: 3.0,  g: 'exp', fit: true, exp: '精神' },
+    '試合経験点ボーナス':       { w: 0.1,  g: 'exp',      fit: false },
+    'コツイベント率アップ':     { w: 0.15, g: 'kotsu',    fit: false, useful: true },
+    'コツイベントボーナス':     { w: 0.1,  g: 'kotsu',    fit: false, useful: true },
+    'コツレベルボーナス':       { w: 1.0,  g: 'kotsu',    fit: false },
+    'イベントボーナス':         { w: 0.05, g: 'other',    fit: false },
+    '訓練体力消費量ダウン':     { w: 0.4,  g: 'stamina',  fit: false },
+    'イベント体力回復量アップ': { w: 0.1,  g: 'stamina',  fit: false },
+    '訓練ケガ率ダウン':         { w: 0.5,  g: 'stamina',  fit: false },
+    '快調ボーナス':             { w: 0.1,  g: 'stamina',  fit: false },
+    'ワンダー出現率アップ':     { w: 0.1,  g: 'other',    fit: false },
+    'ラブパワー発生率アップ':   { w: 2.0,  g: 'love',     fit: false },
+    'ラブパワー効果アップ':     { w: 0.3,  g: 'love',     fit: false },
+    'ラブパワー継続率アップ':   { w: 1.0,  g: 'love',     fit: false },
+  },
+  bonusOther: { w: 0.10, g: 'other', fit: false },
+  // ジョブ：tr=得意訓練の目標人数（彼女以外5枠）、exp=経験点の重要度、type=コツの関連度に使う
+  // ジョブ：exp＝経験点の重要度（攻略サイトの目標ステータス×経験点→ステータス換算表から算出）、tr＝得意訓練の目標人数（複数サイトの推奨）
+  // good＝攻略サイトのおすすめ金特・必殺技（持っていると加点）
+  jobs: {
+    '剣士':   { type: '物理', needSpecial: false, tr: { '筋力': 2, '命中': 2, '持久力': 1 }, exp: { '筋力': 1, '敏捷': .55, '技術': .85, '知力': .25, '精神': .55 },
+                good: ['怪力', '必殺の書', '加護', '剛力', 'エースアタッカー', '慈愛の祈り', 'ライジングストライク', '渦巻く剣刃', 'テンペストスイープ'] },
+    '双剣士': { type: '物理', needSpecial: false, tr: { '筋力': 2, '命中': 2, '持久力': 1 }, exp: { '筋力': 1, '敏捷': .6, '技術': 1, '知力': .3, '精神': .55 },
+                good: ['怪力', '剛力', 'エースアタッカー', '慈愛の祈り', '旋風双撃'] },
+    '弓使い': { type: '物理', needSpecial: false, tr: { '命中': 2, '筋力': 1.5, '持久力': 0.5, '瞬発力': 0.5, 'メンタル': 0.5 }, exp: { '筋力': .85, '敏捷': .6, '技術': 1, '知力': .3, '精神': .5 },
+                good: ['怪力', 'トリックスター', '剛力', 'エースアタッカー', '慈愛の祈り', '加護', '平常心'] },
+    '重戦士': { type: '耐久', needSpecial: false, tr: { '持久力': 2.5, 'メンタル': 1.5, '筋力': 0.5, '瞬発力': 0.5 }, exp: { '筋力': .9, '敏捷': .5, '技術': .35, '知力': .35, '精神': 1 },
+                good: ['救援者', '不朽の意志', 'タフネス', '無頼漢の教え', '加護', '物理防御', '魔法防御', '見切り', 'ケガしにくさ', '鉄壁の盾'] },
+    '魔法使い': { type: '魔法', needSpecial: false, tr: { '知能': 2, '瞬発力': 2, 'メンタル': 1 }, exp: { '筋力': .35, '敏捷': .65, '技術': .55, '知力': 1, '精神': .8 },
+                good: ['マジックフォーカス', '魔力探求', '平常心', '不朽の意志', '救援者', '魔族キラー', '魔法の理解', '魔法攻撃', '魔力改変'] },
+    '魔闘士': { type: '魔法', needSpecial: false, tr: { '知能': 2, 'メンタル': 1.5, '瞬発力': 1, '持久力': 1 }, exp: { '筋力': .5, '敏捷': .75, '技術': .65, '知力': 1, '精神': .9 },
+                good: ['魔力増強', '魔力探求', '魔力改変', 'ゴブリンキラー', '慈愛の祈り'] },
+    '僧侶':   { type: '回復', needSpecial: false, tr: { '知能': 2, '瞬発力': 2, 'メンタル': 1, '持久力': 0.5 }, exp: { '筋力': .4, '敏捷': .75, '技術': .6, '知力': 1, '精神': .85 },
+                good: ['救援者', '不朽の意志', '治癒の教え', '平常心', '癒しの恩寵', '無頼漢の教え'] },
+    'オーブストライカー': { type: '魔法', needSpecial: false, tr: { '知能': 2, 'メンタル': 1.5, '瞬発力': 1, '持久力': 1 }, exp: { '筋力': .5, '敏捷': .75, '技術': .65, '知力': 1, '精神': .9 },
+                good: ['魔力増強', '魔力探求', '魔力改変'] },
+  },
+  // シナリオ
+  // シナリオ（調査：Gamerch・AppMedia・プレスリリース）。tokkoPct＝特効キャラの点に上乗せする割合
+  scenarios: {
+    'パワフルアカデミー': {
+      jobs: ['剣士', '弓使い', '魔法使い', '魔闘士'], tokko: ['マリセア', 'リート', 'ヤンスロット', 'オードウェル', 'シュトマ', 'フィラティア', 'ムーピョン'],
+      note: '教本の報告で訓練Lvアップ、10月3週からの特訓は訓練ポイント2倍。練習性能（タッグ・能力ボーナス・やる気）が強い。特効：冒険者は教本の目標が下がり、彼女は開始時に全訓練Lv+1。',
+      mul: { '訓練効果アップ': 1.2, 'スペシャルタッグボーナス': 1.1, 'やる気効果アップ': 1.1, '筋力ボーナス': 1.1, '敏捷ボーナス': 1.1, '技術ボーナス': 1.1, '知力ボーナス': 1.1, '精神ボーナス': 1.1 },
+      concentration: 1.2, dualTraining: 1, elementSpread: 0, tokkoPts: 10, tokkoPct: 0.2, tokkoGfPct: 0.4, tokkoGfMul: 2,
+    },
+    'タテレスキュアアカデミー': {
+      jobs: ['重戦士', '僧侶', '魔法使い'], tokko: ['エシュナ', 'リタリー', 'トレアーティ', 'リベリヤ', 'リーチャス', 'コレマース', 'ロース'],
+      note: '依頼の成功で2ターンのレスキュータッグ。コツ系・訓練人数系が強い。特効：冒険者は依頼後の休憩が半分・依頼時に全能力+20、彼女は一緒の訓練で依頼ゲージ15。',
+      mul: { 'スペシャルタッグボーナス': 1.3, '初期評価': 1.3, '訓練人数効果アップ': 1.2, 'コツイベント率アップ': 1.2, 'コツイベントボーナス': 1.2, 'コツレベルボーナス': 1.2 },
+      concentration: 1, dualTraining: 1, elementSpread: 0, tokkoPts: 10, tokkoPct: 0.2, tokkoGfPct: 0.4, tokkoGfMul: 2,
+    },
+    'カジナイトアカデミー': {
+      jobs: ['剣士', '弓使い', '魔闘士'], tokko: ['パラノン', 'ブレイル', 'ルシック', 'ハガネ', 'クロツキー', 'リュゼラ', 'スキット'],
+      note: '仲間の属性で鉱石の色が決まる（赤＝火・青＝水・緑＝風）。特効キャラは訓練の鉱石2倍、パラノンとのデートで得意訓練に集まりやすくなる。ッカーン！タッグ。',
+      mul: { 'スペシャルタッグボーナス': 1.2 }, concentration: 0.9, dualTraining: 1, elementSpread: 12, tokkoPts: 10, tokkoPct: 0.25, tokkoGfPct: 0.4, tokkoGfMul: 2,
+    },
+    'ブートレインアカデミー': {
+      jobs: ['双剣士', '剣士', '重戦士', '魔法使い'], tokko: ['シャリン', 'チルピノ', 'ロスター', 'ブラボルディ', 'アーチカ', 'ムスクル'],
+      note: '連結訓練で人数が増えるほど伸び、車掌のいる訓練は人数効果に補正。特効：冒険者はタッグ時に自分の得意訓練も連結、彼女は選んだ訓練の両隣を連結。',
+      mul: { '訓練人数効果アップ': 1.5, 'スペシャルタッグボーナス': 1.2 }, concentration: 1.1, dualTraining: 1, elementSpread: 0, tokkoPts: 10, tokkoPct: 0.2, tokkoGfPct: 0.4, tokkoGfMul: 2,
+    },
+    'アクアバレルアカデミー': {
+      jobs: ['魔闘士', 'オーブストライカー', '弓使い', '僧侶'], tokko: ['カイレド', 'ザニア', 'リルーネ', 'ネーシック', 'ウェカ', 'サグミン', 'レジメル'],
+      note: '訓練で集めた商品を売る商売システム（12/1配信、攻略情報が少ない）。特効はカイレド・ザニア・リルーネまで確認、ほかは新登場キャラからの推定。',
+      mul: {}, concentration: 1, dualTraining: 1.2, elementSpread: 0, tokkoPts: 10, tokkoPct: 0.2, tokkoGfPct: 0.4, tokkoGfMul: 2,
+    },
+  },
+  // 得意訓練の適合度
+  fit: { floor: 0.35, second: 0.35, gf: 0.6, none: 0.3 },
+  // 得意訓練の配分（デッキ全体）
+  bal: { meet: 14, over: 3, overDecay: 0.5, stack: 8, stackCap: 3, unused: -10, dualCount: 0.6, mainMissing: -30 },
+  // コツ
+  kotsu: {
+    base: { '必殺技': 0, '超特殊能力': 25, 'パーティスキル': 12, 'アクションスキル': 12, 'サポートスキル': 8, '特殊能力': 4, '金特': 25, '青特': 4, '': 4 },
+    goodPts: 20,          // ジョブのおすすめスキル（good）に当てはまるときの上乗せ
+    rel: { match: 1, near: 0.6, other: 0.3, unknown: 0.6 },
+    keywords: {
+      '物理': '物理|剛力|体幹|闘争|斬|剣|矢|弓|狙い|追撃|会心|エースアタッカー|連撃|双',
+      '魔法': '魔法|魔力|精霊|詠唱|オーブ|マジック|火炎|雷|氷|闘争',
+      '耐久': '防御|タフネス|守|加護|頑丈|耐性|鉄壁|不朽|体幹|生存|護身',
+      '回復': '回復|癒|ヒール|治癒|仲間思い|加護|祈り',
+    },
+    randomFactor: 0.75,   // 確率で起きる分岐でしか取れないコツの割合
+    dupRatio: 0.3,        // 同じコツを2人目以降が持っているときの割合
+    lvPt: 1.5,            // コツLv+1 あたりの点（イベントで2以上上がるとき）
+  },
+  // 必殺技は主人公が1つしか持てないので、2つ目以降はほぼ価値なし（調査）
+  special: { first: 100, extra: 5 },
+  party: { dup: 15 },
+  event: { expPt: 0.08, hpPt: 0.05, motPt: 2, eventBonusMul: true },
+  combo: { base: 8, kotsu: 6, expPt: 0.08 },
+  want: { bonus: 50, mustMode: 'exclude' },
+  rating: { w: 0, base: 7, field: 'all' },
+  // ステータス配分：訓練ごとに主に増える経験点（相対値）。デッキの経験点配分がジョブの重要度に近いほど加点
+  // 調査：Gamerch「獲得/必要経験値早見表」（◎＝1、○＝0.5、△＝0.25）
+  trainExp: {
+    '筋力':     { '筋力': 1.0,  '敏捷': 0,   '技術': 0.5,  '知力': 0,   '精神': 0.25 },
+    '持久力':   { '筋力': 0.5,  '敏捷': 0.5, '技術': 0,    '知力': 0,   '精神': 0.5 },
+    '瞬発力':   { '筋力': 0,    '敏捷': 1.0, '技術': 0.25, '知力': 0.5, '精神': 0 },
+    '命中':     { '筋力': 0.25, '敏捷': 0.5, '技術': 1.0,  '知力': 0,   '精神': 0 },
+    '知能':     { '筋力': 0,    '敏捷': 0.5, '技術': 0,    '知力': 1.0, '精神': 0.25 },
+    'メンタル': { '筋力': 0,    '敏捷': 0,   '技術': 0,    '知力': 0.5, '精神': 1.0 },
+  },
+  // 調査：Gamerch「経験点→ステータス」換算（各行の合計10）。目安のステータス配分の表示に使う
+  expToStat: {
+    '生命力': { '筋力': 5, '知力': 1, '精神': 4 }, 'パワー': { '筋力': 6, '敏捷': 1, '技術': 3 }, '魔力': { '敏捷': 2, '知力': 6, '精神': 2 },
+    '器用さ': { '敏捷': 3, '技術': 6, '知力': 1 }, '耐久力': { '筋力': 1, '敏捷': 6, '技術': 3 }, '精神力': { '知力': 3, '精神': 7 },
+  },
+  status: { pts: 80 },
+  // 彼女の人数：0人・2人のときデッキ全体に掛ける倍率（調査：1人が基本、二股は評価ダウンのイベントあり）
+  gf: { noneMul: 0.7, twoMul: 0.92 },
+  lb: { merge: 'add' },
+  search: { width: 18, perCond: 4, maxCand: 22, gfCand: 8, gfFix: 3, keep: 300, top: 30, exhaustiveUpTo: 24 },
+  acc: { perChar: 2, method: 'optimal' },
+};
+
+// ---------- 設定の深いマージと検証 ----------
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function deepMerge(base, over) {
+  if (!isObj(over)) return over === undefined ? clone(base) : over;
+  const out = isObj(base) ? clone(base) : {};
+  for (const k in over) out[k] = isObj(over[k]) && isObj(out[k]) ? deepMerge(out[k], over[k]) : (isObj(over[k]) ? deepMerge({}, over[k]) : over[k]);
+  return out;
+}
+function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+function resolveCfg(user) {
+  const c = deepMerge(DEFAULT_CFG, user || {});
+  const warnings = [];
+  for (const j in c.jobs) {
+    const jc = c.jobs[j];
+    jc.tr = jc.tr || {}; jc.exp = Object.assign({ '筋力': 0, '敏捷': 0, '技術': 0, '知力': 0, '精神': 0 }, jc.exp || {});
+    if (!Object.values(jc.tr).some(v => +v > 0)) { warnings.push(`ジョブ「${j}」の目標訓練がすべて0です（筋力1として計算）`); jc.tr = { '筋力': 1 }; }
+    if (!jc.type) jc.type = '物理';
+  }
+  for (const s in c.scenarios) {
+    const sc = c.scenarios[s];
+    sc.jobs = Array.isArray(sc.jobs) ? sc.jobs : []; sc.tokko = Array.isArray(sc.tokko) ? sc.tokko : []; sc.mul = sc.mul || {};
+    ['concentration', 'dualTraining'].forEach(k => { if (sc[k] == null || isNaN(sc[k])) sc[k] = 1; });
+    ['elementSpread'].forEach(k => { if (sc[k] == null || isNaN(sc[k])) sc[k] = 0; });
+    if (sc.tokkoPts == null) sc.tokkoPts = 10; if (sc.tokkoGfMul == null) sc.tokkoGfMul = 2; if (sc.tokkoPct == null) sc.tokkoPct = 0.2; if (sc.tokkoGfPct == null) sc.tokkoGfPct = 0.4;
+    sc.jobs.forEach(j => { if (!c.jobs[j]) warnings.push(`シナリオ「${s}」のジョブ「${j}」は設定にありません`); });
+  }
+  c.warnings = warnings;
+  return c;
+}
+
+// ---------- データの正規化 ----------
+function elementOf(s) { if (!s) return '無'; for (const e of ELEMENTS) if (s.indexOf(e) === 0) return e; return '無'; }
+function trainingsOf(s) {
+  if (!s || s === '-') return [];
+  return s.split(/[\/／・、\s]+/).map(x => x.trim()).filter(Boolean).map(x => TRAININGS.includes(x) ? x : (TR_SHORT[x] || TRAININGS.find(t => t.indexOf(x) === 0))).filter(Boolean);
+}
+function normalize(c, merge) {
+  const n = {
+    id: c.id, name: c.name, rarity: c.rarity || '', img: c.img || '', job: (!c.job || c.job === '-') ? '' : c.job, element: elementOf(c.element),
+    trainings: [...new Set(trainingsOf(c.training))], girlfriend: !!c.girlfriend, stats: c.stats || {}, rating: c.rating || null,
+    kotsu: (c.kotsu || []).map(k => ({ name: k.name, cat: k.cat || '' })), events: c.events || [], fetchedAt: c.fetchedAt || '', raw: c,
+  };
+  const names = new Set(Object.keys(c.bonusTable || {}));
+  (c.limitBreak || []).forEach(l => l.bonus.forEach(b => b.value != null && names.add(b.name)));
+  n.bonusByRank = [];
+  for (let r = 0; r <= 10; r++) {
+    const o = {};
+    names.forEach(nm => {
+      const col = (c.bonusTable || {})[nm] || [];
+      let v = col[0] || 0;
+      (c.limitBreak || []).forEach(l => { if (l.n <= r) l.bonus.forEach(b => { if (b.name === nm && b.value != null) v += b.value; }); });
+      if (r > 0 && col[r] != null) { if (merge === 'table') v = col[r]; else if (merge === 'max') v = Math.max(v, col[r]); }
+      o[nm] = v;
+    });
+    n.bonusByRank.push(o);
+  }
+  n.unlocks = []; (c.limitBreak || []).forEach(l => l.bonus.forEach(b => { if (b.value == null) n.unlocks.push({ n: l.n, name: b.name }); }));
+  n.lbText = (c.limitBreak || []).map(l => ({ n: l.n, text: l.bonus.map(b => b.value != null ? `${b.name}+${b.value}${b.pct ? '%' : ''}` : b.name).join('、') }));
+  // コツ一覧に載っていないが、イベントで取れるコツも拾う
+  const listed = new Set(n.kotsu.map(k => k.name));
+  for (const ev of n.events) for (const st of ev.steps) for (const b of st.branches) for (const k of b.kotsu) if (!listed.has(k.name)) { listed.add(k.name); n.kotsu.push({ name: k.name, cat: '', fromEvent: true }); }
+  return n;
+}
+
+// ---------- 条件の判定 ----------
+const COMBO_RE = /^(.+?)を編成$/;
+function splitNames(s) { return s.split(/[\/／・、,，]|または|もしくは/).map(x => x.trim()).filter(Boolean); }
+// true=満たす / false=満たさない
+function condMatch(conds, job, el) {
+  let ok = true;
+  for (const cd of conds) {
+    let m = cd.match(/^ジョブ[：:](.+)$/);
+    if (m) { if (!splitNames(m[1]).includes(job)) ok = false; continue; }
+    m = cd.match(/^属性[：:](.+)$/);
+    if (m) { if (!splitNames(m[1]).some(x => elementOf(x) === el)) ok = false; continue; }
+    m = cd.match(/^(.+?)が育成可能$/);
+    if (m) { if (!splitNames(m[1]).includes(job)) ok = false; continue; }
+  }
+  return ok;
+}
+const isHard = cd => /^ジョブ[：:]|^属性[：:]|が育成可能$/.test(cd);
+const isOther = cd => /その他のジョブ・属性/.test(cd);
+const isCombo = cd => COMBO_RE.test(cd);
+function probOf(b) { const m = b.cond.join(' ').match(/確率[：:]\s*(\d+)%/); return m ? +m[1] / 100 : null; }
+
+// 1ステップの分岐から「実際に起きる分岐と重み」を選ぶ
+function pickBranches(brs, ctx, valueOf) {
+  const { job, el } = ctx;
+  const usable = brs.filter(b => !b.cond.some(isCombo));
+  if (!usable.length) return [];
+  const condBrs = usable.filter(b => b.cond.some(cd => isHard(cd) || isOther(cd)));
+  if (condBrs.length) {
+    const hit = condBrs.find(b => !b.cond.some(isOther) && condMatch(b.cond.filter(isHard), job, el));
+    const other = condBrs.find(b => b.cond.some(isOther));
+    const p = hit || other; return p ? [[p, 1]] : [];
+  }
+  if (usable.some(b => b.choice)) {
+    let best = usable[0], bv = -Infinity;
+    usable.forEach(b => { const v = valueOf(b); if (v > bv) { bv = v; best = b; } });
+    return [[best, 1]];
+  }
+  const probs = usable.map(probOf);
+  if (usable.length > 1 && probs.every(p => p != null)) return usable.map((b, i) => [b, probs[i]]);
+  return usable.map(b => [b, 1 / usable.length]);
+}
+
+// イベントから：経験点・体力・やる気の期待値
+function eventGain(c, ctx) {
+  const { jc, cfg } = ctx;
+  const exp = { '筋力': 0, '敏捷': 0, '技術': 0, '知力': 0, '精神': 0 };
+  let hp = 0, mot = 0;
+  const valueOf = b => { let v = 0; for (const k of EXP) v += (b.exp[k] || 0) * (jc.exp[k] || 0); v += (b.hp || 0) * cfg.event.hpPt / Math.max(cfg.event.expPt, 1e-6) + b.kotsu.length * 10; return v; };
+  for (const ev of c.events) for (const st of ev.steps) {
+    for (const [b, p] of pickBranches(st.branches, ctx, valueOf)) {
+      for (const k of EXP) exp[k] += (b.exp[k] || 0) * p;
+      hp += (b.hp || 0) * p; mot += (b.mot || 0) * p;
+    }
+  }
+  return { exp, hp, mot };
+}
+
+// コツごとの取りやすさ（0〜1）と、イベントで上がるコツLv
+function kotsuChance(c, name, ctx) {
+  const { job, el, cfg } = ctx;
+  let seen = false, best = 0, lv = 1;
+  for (const ev of c.events) for (const st of ev.steps) {
+    const brs = st.branches;
+    for (const b of brs) {
+      const k = b.kotsu.find(x => x.name === name); if (!k) continue;
+      seen = true; lv = Math.max(lv, k.lv || 1);
+      if (b.cond.some(isCombo)) { best = Math.max(best, 0.5); continue; }
+      const hard = b.cond.filter(isHard);
+      if (hard.length && !condMatch(hard, job, el)) continue;
+      if (b.cond.some(isOther)) {
+        const condBrs = brs.filter(x => x.cond.some(cd => isHard(cd)) && !x.cond.some(isOther));
+        if (condBrs.some(x => condMatch(x.cond.filter(isHard), job, el))) continue; // ジョブ一致側が起きるので、こちらは起きない
+      }
+      const p = probOf(b);
+      best = Math.max(best, p != null && p < 1 ? cfg.kotsu.randomFactor : 1);
+    }
+  }
+  return { chance: seen ? best : 1, lv, seen };
+}
+
+function kotsuRelevance(name, jc, cfg) {
+  const kw = cfg.kotsu.keywords, rel = cfg.kotsu.rel, t = jc.type;
+  const test = k => { try { return kw[k] && new RegExp(kw[k]).test(name); } catch (e) { return false; } };
+  if (test(t)) return rel.match;
+  for (const k in kw) if (k !== t && test(k)) return ((t === '耐久' && k === '回復') || (t === '回復' && k === '耐久')) ? rel.near : rel.other;
+  return rel.unknown;
+}
+function trainingFit(c, jc, cfg) {
+  if (!c.trainings.length) return c.girlfriend ? cfg.fit.gf : cfg.fit.none;
+  const maxT = Math.max(...Object.values(jc.tr).map(Number), 1e-6);
+  const fits = c.trainings.map(t => (jc.tr[t] || 0) / maxT).sort((a, b) => b - a);
+  return Math.min(1, fits[0] + (fits[1] || 0) * cfg.fit.second);
+}
+function isTokko(c, scen) {
+  if (!scen) return false;
+  const base = c.name.replace(/^\[.*?\]/, '');
+  return scen.tokko.some(t => t && (base === t || (t.length >= 3 && c.name.indexOf(t) >= 0)));
+}
+
+// ---------- キャラ単体の評価 ----------
+function bonusValue(name, v, fit, c, ctx) {
+  const { cfg, jc, scen, W } = ctx;
+  const def = cfg.bonus[name] || cfg.bonusOther;
+  let w = def.w * (W[def.g] != null ? W[def.g] : 1);
+  if (def.exp) w *= (jc.exp[def.exp] || 0);
+  if (def.fit) {
+    w *= cfg.fit.floor + (1 - cfg.fit.floor) * fit;
+    if (scen && scen.dualTraining !== 1 && c.trainings.length >= 2) w *= scen.dualTraining;
+  }
+  w *= (scen && scen.mul[name]) || 1;
+  if (def.cap != null && v > def.cap) v = def.cap;
+  if (def.useful && c.__kotsuUseful != null) w *= 0.3 + 0.7 * c.__kotsuUseful;
+  return v * w;
+}
+function scoreChar(c, rank, ctx) {
+  const { jc, scen, cfg, W } = ctx;
+  const fit = trainingFit(c, jc, cfg);
+  // コツ系ボーナスは「そのキャラのコツが役立つ度合い」で効きが変わる
+  { let u = 0, n = 0; for (const k of c.kotsu) { if (k.cat === '必殺技') continue; n++; u += kotsuRelevance(k.name, jc, cfg) * ((jc.good || []).some(g => g && k.name.indexOf(g) >= 0) ? 1.5 : 1); } c.__kotsuUseful = n ? Math.min(1, u / n) : 0.5; }
+  const bon = c.bonusByRank[Math.max(0, Math.min(10, rank))] || {};
+  const parts = {};
+  const add = (k, v) => { parts[k] = (parts[k] || 0) + v; };
+  const detail = [];
+  for (const nm in bon) {
+    const v = bon[nm]; if (!v) continue;
+    const p = bonusValue(nm, v, fit, c, ctx);
+    const g = (cfg.bonus[nm] || cfg.bonusOther).g;
+    add(g === 'kotsu' ? 'コツ系ボーナス' : g === 'exp' ? '経験点ボーナス' : (g === 'training' || g === 'yaruki' || g === 'tag' || g === 'ninzu') ? '訓練系ボーナス' : 'その他ボーナス', p);
+    detail.push([nm, v, p]);
+  }
+  // コツ（取りやすさ×関連度×基礎点）
+  const kotsuList = [];
+  for (const k of c.kotsu) {
+    const kc = kotsuChance(c, k.name, ctx);
+    const base = cfg.kotsu.base[k.cat] != null ? cfg.kotsu.base[k.cat] : cfg.kotsu.base[''];
+    const rel = kotsuRelevance(k.name, jc, cfg);
+    const good = (jc.good || []).some(g => g && (k.name === g || k.name.indexOf(g) >= 0));
+    let v = (base * rel + (good ? cfg.kotsu.goodPts : 0)) * kc.chance * (W.kotsuSkill || 1);
+    if (k.cat === 'パーティスキル') v *= (W.party || 1);
+    if (kc.lv > 1) v += (kc.lv - 1) * cfg.kotsu.lvPt * kc.chance;
+    if (k.cat !== '必殺技') add('コツ', v);
+    kotsuList.push({ name: k.name, cat: k.cat, avail: kc.chance > 0, chance: kc.chance, lv: kc.lv, v, good, fromEvent: !!k.fromEvent });
+  }
+  // イベント
+  const eg = eventGain(c, ctx);
+  let expPts = 0; for (const k of EXP) expPts += eg.exp[k] * (jc.exp[k] || 0);
+  let evMul = 1;
+  if (cfg.event.eventBonusMul && bon['イベントボーナス']) evMul += bon['イベントボーナス'] / 100;
+  add('イベント', (expPts * cfg.event.expPt * evMul + eg.hp * cfg.event.hpPt + eg.mot * cfg.event.motPt) * (W.event || 1));
+  // 特効
+  if (isTokko(c, scen)) {
+    const sub = Object.values(parts).reduce((a, x) => a + x, 0);
+    add('特効', (scen.tokkoPts * (c.girlfriend ? scen.tokkoGfMul : 1) + Math.max(0, sub) * (c.girlfriend ? scen.tokkoGfPct : scen.tokkoPct)) * (W.tokko || 1));
+  }
+  // みんなの評価
+  if (cfg.rating.w && c.rating) { const r = c.rating[cfg.rating.field] || c.rating.all; if (r) add('評価', (r - cfg.rating.base) * cfg.rating.w); }
+  // コンビ候補（「〇〇を編成」が条件の分岐）
+  const combos = [];
+  for (const ev of c.events) for (const st of ev.steps) for (const b of st.branches) for (const cd of b.cond) {
+    const mm = cd.match(COMBO_RE); if (!mm) continue;
+    let v = cfg.combo.base + b.kotsu.length * cfg.combo.kotsu; for (const k of EXP) v += (b.exp[k] || 0) * (jc.exp[k] || 0) * cfg.combo.expPt;
+    combos.push({ partner: mm[1].trim(), v: v * (W.combo || 1) });
+  }
+  const total = Object.values(parts).reduce((a, x) => a + x, 0);
+  return { total, parts, fit, detail, kotsu: kotsuList, eventExp: eg.exp, eventHp: eg.hp, combos, tokko: isTokko(c, scen) };
+}
+
+// ---------- アクセ割り当て（ハンガリアン法で最適に） ----------
+function accValue(m, a, ctx) {
+  if (a.only && m.c.name.indexOf(a.only) < 0) return -1;
+  let v = 0; (a.effects || []).forEach(e => { v += bonusValue(e.name, e.value || 0, m.s.fit, m.c, ctx); });
+  return v;
+}
+function hungarianMax(M) { // M: rows×cols（rows<=cols）、最大化
+  const n = M.length, m = M[0] ? M[0].length : 0; if (!n || !m) return [];
+  let mx = 0; M.forEach(r => r.forEach(v => { if (v > mx) mx = v; }));
+  const a = M.map(r => r.map(v => mx - v));
+  const u = new Array(n + 1).fill(0), v = new Array(m + 1).fill(0), p = new Array(m + 1).fill(0), way = new Array(m + 1).fill(0);
+  for (let i = 1; i <= n; i++) {
+    p[0] = i; let j0 = 0; const minv = new Array(m + 1).fill(Infinity), used = new Array(m + 1).fill(false);
+    do {
+      used[j0] = true; const i0 = p[j0]; let delta = Infinity, j1 = 0;
+      for (let j = 1; j <= m; j++) if (!used[j]) { const cur = a[i0 - 1][j - 1] - u[i0] - v[j]; if (cur < minv[j]) { minv[j] = cur; way[j] = j0; } if (minv[j] < delta) { delta = minv[j]; j1 = j; } }
+      for (let j = 0; j <= m; j++) { if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta; }
+      j0 = j1;
+    } while (p[j0] !== 0);
+    do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+  }
+  const res = new Array(n).fill(-1); for (let j = 1; j <= m; j++) if (p[j]) res[p[j] - 1] = j - 1;
+  return res;
+}
+function assignAccessories(deck, accs, ctx) {
+  const per = ctx.cfg.acc.perChar;
+  const slots = []; deck.forEach((m, di) => { for (let k = 0; k < per; k++) slots.push(di); });
+  const plan = deck.map(() => []);
+  if (!accs.length || !slots.length) return { total: 0, plan };
+  const val = accs.map(a => deck.map(m => accValue(m, a, ctx)));
+  let total = 0;
+  if (ctx.cfg.acc.method === 'greedy') {
+    const pairs = []; accs.forEach((a, ai) => deck.forEach((m, di) => { if (val[ai][di] > 0) pairs.push({ ai, di, v: val[ai][di] }); }));
+    pairs.sort((x, y) => y.v - x.v); const used = new Set(), cnt = deck.map(() => 0);
+    for (const p of pairs) { if (used.has(p.ai) || cnt[p.di] >= per) continue; used.add(p.ai); cnt[p.di]++; plan[p.di].push(p.ai); total += p.v; }
+    return { total, plan };
+  }
+  // 行＝アクセ、列＝枠（足りなければダミー列で「付けない」を表す）
+  const cols = Math.max(slots.length, accs.length);
+  const M = accs.map((a, ai) => { const row = []; for (let j = 0; j < cols; j++) { const di = slots[j]; row.push(di == null ? 0 : Math.max(0, val[ai][di])); } return row; });
+  const res = hungarianMax(M);
+  res.forEach((j, ai) => { const di = slots[j]; if (di != null && val[ai][di] > 0) { plan[di].push(ai); total += val[ai][di]; } });
+  return { total, plan };
+}
+
+// ---------- デッキ全体の評価 ----------
+function scoreDeck(deck, ctx) {
+  const { jc, scen, cfg, W, want } = ctx;
+  const parts = {};
+  const add = (k, v) => { if (v) parts[k] = (parts[k] || 0) + v; };
+  const notes = [];
+  deck.forEach(m => { for (const k in m.s.parts) add(k, m.s.parts[k]); });
+  // 得意訓練の配分（彼女以外）
+  const cnt = {}; TRAININGS.forEach(t => cnt[t] = 0);
+  deck.forEach(m => { if (m.c.girlfriend) return; const ts = m.c.trainings; ts.forEach(t => cnt[t] += ts.length > 1 ? cfg.bal.dualCount : 1); });
+  let bal = 0;
+  const conc = (scen ? scen.concentration : 1) * (W.concentration || 1);
+  for (const t of TRAININGS) {
+    const target = +jc.tr[t] || 0, n = cnt[t];
+    if (target > 0) {
+      bal += Math.min(n, target) * cfg.bal.meet;
+      if (n > target) { const over = n - target; let s = 0; for (let i = 0; i < Math.ceil(over); i++) s += Math.min(1, over - i) * cfg.bal.over * Math.pow(cfg.bal.overDecay, i); bal += s; }
+      if (n >= 2) bal += (Math.min(n, cfg.bal.stackCap) - 1) * cfg.bal.stack * conc;
+    } else if (n > 0) bal += n * cfg.bal.unused;
+  }
+  const maxT = Math.max(...Object.values(jc.tr).map(Number));
+  for (const t of TRAININGS) if (+jc.tr[t] === maxT && maxT > 0 && cnt[t] === 0) { bal += cfg.bal.mainMissing; notes.push(`主軸の得意訓練（${t}）のキャラがいません`); }
+  add('得意訓練バランス', bal * (W.balance || 1));
+  // ステータス配分（デッキの得意訓練＋イベントから見込む経験点の配分 ↔ ジョブの重要度）
+  const prof = { '筋力': 0, '敏捷': 0, '技術': 0, '知力': 0, '精神': 0 };
+  for (const t of TRAININGS) if (cnt[t]) for (const k of EXP) prof[k] += cnt[t] * ((cfg.trainExp[t] || {})[k] || 0);
+  deck.forEach(m => { for (const k of EXP) prof[k] += (m.s.eventExp[k] || 0) / 100; });
+  const ps = EXP.reduce((a, k) => a + prof[k], 0), js = EXP.reduce((a, k) => a + (jc.exp[k] || 0), 0);
+  let statusFit = 0;
+  if (ps > 0 && js > 0) { let d = 0; for (const k of EXP) d += Math.abs(prof[k] / ps - (jc.exp[k] || 0) / js); statusFit = 1 - d / 2; }
+  add('ステータス配分', statusFit * cfg.status.pts * (W.status || 1));
+  const statProfile = {};
+  for (const st of STATS) { const r = cfg.expToStat[st] || {}; let v = 0; for (const k of EXP) v += prof[k] * (r[k] || 0) / 10; statProfile[st] = v; }
+  // 必殺技
+  const sp = [];
+  deck.forEach(m => m.s.kotsu.forEach(k => { if (k.cat === '必殺技' && k.avail) sp.push(k.name); }));
+  const spU = [...new Set(sp)];
+  if (spU.length) add('必殺技', (cfg.special.first + (spU.length - 1) * cfg.special.extra) * (W.special || 1));
+  else notes.push('このジョブ・属性で取れる必殺技がありません');
+  // 同じコツの重複は2人目以降を減らす
+  const seen = {};
+  deck.forEach(m => m.s.kotsu.forEach(k => { if (k.cat === '必殺技' || !k.avail) return; if (seen[k.name]) add('コツ', -k.v * (1 - cfg.kotsu.dupRatio)); seen[k.name] = 1; }));
+  // パーティスキル
+  const psk = {};
+  deck.forEach(m => m.s.kotsu.forEach(k => { if (k.cat === 'パーティスキル' && k.avail) psk[k.name] = (psk[k.name] || 0) + 1; }));
+  for (const k in psk) if (psk[k] >= 2) add('パーティスキル', (psk[k] - 1) * cfg.party.dup * (W.party || 1));
+  // コンビ
+  const names = deck.map(m => m.c.name), combos = [];
+  for (const m of deck) for (const cb of m.s.combos) {
+    if (!names.some(n => n !== m.c.name && n.indexOf(cb.partner) >= 0)) continue;
+    add('コンビ', cb.v); combos.push(`${m.c.name}×${cb.partner}`);
+  }
+  // 属性の散らばり
+  if (scen && scen.elementSpread) {
+    const els = new Set(deck.filter(m => scen.elementIncludeGf || !m.c.girlfriend).map(m => m.c.element).filter(e => e !== '無'));
+    add('属性', els.size * scen.elementSpread);
+  }
+  // 欲しいスキル（デッキに1人いれば1回だけ加点）
+  const have = {}; deck.forEach(m => m.s.kotsu.forEach(k => { if (k.avail) have[k.name] = Math.max(have[k.name] || 0, k.chance); }));
+  const missing = [], missingMust = [];
+  for (const w in want) { if (have[w]) add('欲しいスキル', cfg.want.bonus * have[w] * (want[w] === 'must' ? 1.5 : 1)); else { missing.push(w); if (want[w] === 'must') missingMust.push(w); } }
+  if (missing.length) notes.push('取れない欲しいスキル: ' + missing.join('、'));
+  const gf = deck.filter(m => m.c.girlfriend).length;
+  if (gf === 0) notes.push('彼女候補がいません');
+  if (jc.needSpecial && !spU.length) missingMust.push('必殺技');
+  // 彼女の人数
+  const pre = Object.values(parts).reduce((a, x) => a + x, 0);
+  if (gf === 0 && cfg.gf.noneMul !== 1) add('彼女の人数', pre * (cfg.gf.noneMul - 1));
+  if (gf >= 2 && cfg.gf.twoMul !== 1) add('彼女の人数', pre * (cfg.gf.twoMul - 1));
+  // アクセ
+  let acc = null;
+  if (ctx.accs && ctx.accs.length) { acc = assignAccessories(deck, ctx.accs, ctx); add('アクセ', acc.total); }
+  const total = Object.values(parts).reduce((a, x) => a + x, 0);
+  return { total, parts, notes, trainingCount: cnt, specials: spU, acc, partySkills: psk, combos: [...new Set(combos)], missingMust, statusFit, expProfile: prof, statProfile };
+}
+
+function makeCtx(opts, cfg) {
+  const job = opts.job, el = opts.element || '無';
+  const jc = Object.assign({}, cfg.jobs[job] || cfg.jobs[Object.keys(cfg.jobs)[0]]);
+  const scen = cfg.scenarios[opts.scenario] || null;
+  const W = Object.assign({}, cfg.weight, cfg.modes[opts.mode] || {}, opts.weight || {});
+  if (opts.needSpecial != null) jc.needSpecial = !!opts.needSpecial;
+  return { job, el, jc, scen, W, cfg, want: opts.want || {}, accs: opts.accs || [] };
+}
+
+// ---------- デッキ探索 ----------
+function combosOf(arr, k, cb) {
+  const cur = [];
+  const rec = start => { if (cur.length === k) { cb(cur.slice()); return; } for (let i = start; i <= arr.length - (k - cur.length); i++) { cur.push(arr[i]); rec(i + 1); cur.pop(); } };
+  if (k <= 0) { cb([]); return; } if (k > arr.length) return; rec(0);
+}
+function search(chars, owned, opts, userCfg) {
+  const cfg = userCfg && userCfg.warnings ? userCfg : resolveCfg(userCfg);
+  const ctx = makeCtx(opts, cfg);
+  const S = cfg.search;
+  const exclude = new Set(opts.exclude || []), include = new Set(opts.include || []);
+  const pool = [];
+  for (const c of chars) {
+    if (exclude.has(c.id)) continue;
+    let rank = owned[c.id];
+    if (rank == null || rank < 0) { if (opts.ownedOnly !== false && !include.has(c.id)) continue; rank = opts.assumeRank != null ? opts.assumeRank : 0; }
+    pool.push({ c, rank, s: scoreChar(c, rank, ctx) });
+  }
+  const SIZE = 6;
+  const notes = [];
+  const gfs = pool.filter(m => m.c.girlfriend).sort((a, b) => b.s.total - a.s.total);
+  const others = pool.filter(m => !m.c.girlfriend).sort((a, b) => b.s.total - a.s.total);
+  let gfN = Math.max(0, Math.min(2, opts.gfCount != null ? opts.gfCount : 1));
+  if (gfs.length < gfN) { notes.push(`彼女候補が${gfs.length}人しかいないため、彼女枠を${gfs.length}人にしました`); gfN = gfs.length; }
+  const mustGf = gfs.filter(m => include.has(m.c.id)), mustOt = others.filter(m => include.has(m.c.id));
+  if (mustGf.length > gfN) return { error: '「必ず入れる」の彼女候補が彼女枠より多いです', results: [], notes };
+  const needGf = gfN - mustGf.length, needOt = SIZE - gfN - mustOt.length;
+  if (needOt < 0) return { error: '「必ず入れる」キャラが多すぎます', results: [], notes };
+  const restOt = others.filter(m => !mustOt.includes(m));
+  if (restOt.length < needOt) return { error: `冒険者が足りません（あと${needOt - restOt.length}人必要）`, results: [], notes };
+  // 候補：単体上位＋必ず残す人（欲しいスキル・必殺技・コンビ相方・各訓練の上位）
+  let cand, exhaustive = false;
+  if (restOt.length <= S.exhaustiveUpTo) { cand = restOt; exhaustive = true; }
+  else {
+    const keep = new Set(restOt.slice(0, S.width)), force = new Set();
+    for (const w in ctx.want) restOt.filter(m => m.s.kotsu.some(k => k.name === w && k.avail)).slice(0, S.perCond).forEach(m => force.add(m));
+    restOt.filter(m => m.s.kotsu.some(k => k.cat === '必殺技' && k.avail)).slice(0, S.perCond).forEach(m => force.add(m));
+    for (const t of TRAININGS) if (ctx.jc.tr[t]) restOt.filter(m => m.c.trainings.includes(t)).slice(0, S.perCond).forEach(m => keep.add(m));
+    const inPool = [...mustGf, ...mustOt, ...restOt.slice(0, S.width)];
+    inPool.forEach(m => m.s.combos.forEach(cb => restOt.filter(o => o.c.name.indexOf(cb.partner) >= 0).forEach(o => force.add(o))));
+    restOt.forEach(o => o.s.combos.forEach(cb => { if (inPool.some(m => m.c.name.indexOf(cb.partner) >= 0)) force.add(o); }));
+    const rest = [...keep].filter(m => !force.has(m)).sort((a, b) => b.s.total - a.s.total);
+    cand = [...force, ...rest].slice(0, Math.max(S.maxCand, force.size + needOt));
+    if (force.size > S.maxCand) notes.push('候補が多いため一部を省略しました');
+  }
+  const gfCand = gfs.filter(m => !mustGf.includes(m)).slice(0, S.gfCand);
+  const gfSets = []; combosOf(gfCand, needGf, s => gfSets.push(s)); if (!gfSets.length) gfSets.push([]);
+  const otSets = []; combosOf(cand, needOt, s => otSets.push(s));
+  const noAcc = Object.assign({}, ctx, { accs: [] });
+  let evaluated = 0;
+  const mustExclude = cfg.want.mustMode === 'exclude';
+  const ok = d => !(mustExclude && d.missingMust.length);
+  // 1) 彼女の組を上位いくつかに固定して冒険者を全通り
+  let stage = [];
+  for (const g of gfSets.slice(0, S.gfFix)) for (const o of otSets) {
+    const deck = [...mustGf, ...g, ...mustOt, ...o]; const d = scoreDeck(deck, noAcc); evaluated++;
+    if (ok(d)) stage.push({ o, t: d.total });
+  }
+  stage.sort((a, b) => b.t - a.t);
+  const seenO = new Set(); stage = stage.filter(x => { const k = x.o.map(m => m.c.id).join(); if (seenO.has(k)) return false; seenO.add(k); return true; }).slice(0, S.keep);
+  // 2) 残った組に彼女の組み合わせを全部
+  let stage2 = [];
+  for (const st of stage) for (const g of gfSets) { const deck = [...mustGf, ...g, ...mustOt, ...st.o]; const d = scoreDeck(deck, noAcc); evaluated++; if (ok(d)) stage2.push({ deck, t: d.total }); }
+  stage2.sort((a, b) => b.t - a.t); stage2 = stage2.slice(0, S.keep);
+  // 3) アクセ込みで最終評価
+  const results = stage2.map(x => ({ deck: x.deck, ...scoreDeck(x.deck, ctx) })).filter(ok);
+  results.sort((a, b) => b.total - a.total);
+  const out = [], seen = new Set();
+  for (const r of results) { const key = r.deck.map(m => m.c.id).sort().join(','); if (seen.has(key)) continue; seen.add(key); out.push(r); if (out.length >= (opts.top || S.top)) break; }
+  if (!out.length && mustExclude && (Object.values(ctx.want).includes('must') || ctx.jc.needSpecial)) return { error: '「必須」の条件を満たすデッキがありません（必須スキル・必殺技を見直してください）', results: [], notes, evaluated };
+  return { results: out, evaluated, pool, ctx, notes: notes.concat(cfg.warnings || []), exhaustive };
+}
+
+function evaluate(chars, owned, ids, opts, userCfg) {
+  const cfg = userCfg && userCfg.warnings ? userCfg : resolveCfg(userCfg);
+  const ctx = makeCtx(opts, cfg);
+  const deck = ids.map(id => chars.find(c => c.id === id)).filter(Boolean).map(c => {
+    let rank = owned[c.id]; if (rank == null || rank < 0) rank = opts.assumeRank != null ? opts.assumeRank : 0;
+    return { c, rank, s: scoreChar(c, rank, ctx) };
+  });
+  return { deck, ...scoreDeck(deck, ctx) };
+}
+
+G.PawaEngine = { TRAININGS, EXP, STATS, ELEMENTS, GROUPS, DEFAULT_CFG, resolveCfg, deepMerge, normalize, scoreChar, scoreDeck, search, evaluate, eventGain, trainingFit, kotsuChance, elementOf, trainingsOf, assignAccessories, hungarianMax,
+  // 旧版との互換
+  get JOBS() { return DEFAULT_CFG.jobs; }, get SCENARIOS() { return DEFAULT_CFG.scenarios; }, get BONUS() { return DEFAULT_CFG.bonus; }, get MODES() { return DEFAULT_CFG.modes; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+// ===== 評価の細かい設定（すべての係数を画面から変更） =====
+(function () {
+'use strict';
+const E = window.PawaEngine;
+const S = window.PawaSettings = {};
+const SEP = '|';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getPath = (o, p) => p.split(SEP).reduce((a, k) => (a == null ? undefined : a[k]), o);
+function setPath(o, p, v) { const ks = p.split(SEP); let a = o; ks.slice(0, -1).forEach(k => { if (!a[k] || typeof a[k] !== 'object') a[k] = {}; a = a[k]; }); a[ks[ks.length - 1]] = v; }
+function delPath(o, p) {
+  const ks = p.split(SEP); const stack = []; let a = o;
+  for (const k of ks.slice(0, -1)) { if (!a || typeof a !== 'object') return; stack.push([a, k]); a = a[k]; }
+  if (a && typeof a === 'object') delete a[ks[ks.length - 1]];
+  for (let i = stack.length - 1; i >= 0; i--) { const [p0, k] = stack[i]; if (p0[k] && typeof p0[k] === 'object' && !Object.keys(p0[k]).length) delete p0[k]; }
+}
+const P = (...ks) => ks.join(SEP);
+
+const WEIGHT_LABEL = {
+  training: '訓練系ボーナス（訓練効果・得意訓練出現）', yaruki: 'やる気効果アップ', tag: 'タッグ・初期評価', ninzu: '訓練人数効果アップ', exp: '経験点ボーナス（筋力〜精神）',
+  kotsu: 'コツ系ボーナス（コツイベント・コツLv）', stamina: '体力系ボーナス', love: 'ラブパワー', other: 'その他のボーナス', kotsuSkill: 'もらえるコツ（スキル）', party: 'パーティスキル',
+  event: 'イベント経験点', balance: '得意訓練の配分', concentration: '同じ訓練に重ねる', special: '必殺技', tokko: '特効', combo: 'コンビイベント', status: 'ステータス配分',
+};
+S.WEIGHT_LABEL = WEIGHT_LABEL;
+
+// 1項目の入力欄
+function field(ctx, path, label, o = {}) {
+  const user = ctx.user, eff = getPath(ctx.cfg, path), changed = getPath(user, path) !== undefined;
+  const id = 'cf_' + Math.abs(hash(path));
+  let input;
+  if (o.type === 'bool') input = `<input type="checkbox" id="${id}" data-cfg="${esc(path)}" data-t="bool" ${eff ? 'checked' : ''}>`;
+  else if (o.type === 'select') input = `<select id="${id}" data-cfg="${esc(path)}" data-t="str">${o.options.map(x => `<option value="${esc(x[0])}" ${String(eff) === String(x[0]) ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`;
+  else if (o.type === 'text') input = `<input type="text" id="${id}" data-cfg="${esc(path)}" data-t="str" value="${esc(eff)}">`;
+  else if (o.type === 'list') input = `<input type="text" id="${id}" data-cfg="${esc(path)}" data-t="list" value="${esc((eff || []).join('、'))}">`;
+  else input = `<input type="number" inputmode="decimal" id="${id}" data-cfg="${esc(path)}" data-t="num" value="${eff == null ? '' : eff}" step="${o.step || 'any'}"${o.min != null ? ` min="${o.min}"` : ''}${o.max != null ? ` max="${o.max}"` : ''}>`;
+  return `<div class="cf ${changed ? 'chg' : ''}"><label for="${id}">${esc(label)}${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</label><div class="cf-in">${input}${changed ? `<button type="button" class="rs" data-cfg-reset="${esc(path)}" title="初期値に戻す" aria-label="初期値に戻す">↺</button>` : ''}</div></div>`;
+}
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+function group(key, title, desc, body, open) { return `<details class="cfg-g" data-g="${key}" ${open ? 'open' : ''}><summary>${esc(title)}</summary>${desc ? `<p class="small muted">${esc(desc)}</p>` : ''}<div class="cf-grid">${body}</div></details>`; }
+
+S.render = function (box, user, opts, openKey) {
+  const cfg = E.resolveCfg(user);
+  const ctx = { user, cfg };
+  const scenName = opts.scenario, jobName = opts.job;
+  const sc = cfg.scenarios[scenName], jc = cfg.jobs[jobName];
+  const bonusNames = [...new Set([...Object.keys(cfg.bonus), ...(S.extraBonus || [])])];
+  const G = [];
+  // 1 シナリオ
+  if (sc) {
+    let b = field(ctx, P('scenarios', scenName, 'jobs'), '育成できるジョブ', { type: 'list', hint: '「、」区切り' })
+      + field(ctx, P('scenarios', scenName, 'tokko'), '特効キャラ', { type: 'list', hint: '名前（3文字以上なら一部でも可）' })
+      + field(ctx, P('scenarios', scenName, 'note'), 'メモ', { type: 'text' })
+      + field(ctx, P('scenarios', scenName, 'tokkoPts'), '特効1人の点', { min: 0, max: 300 })
+      + field(ctx, P('scenarios', scenName, 'tokkoGfMul'), '彼女が特効のときの点の倍率', { min: 0, max: 5, step: 0.1 })
+      + field(ctx, P('scenarios', scenName, 'tokkoPct'), '特効の冒険者：本人の点に上乗せする割合', { min: 0, max: 2, step: 0.05, hint: '0.2＝+20%' })
+      + field(ctx, P('scenarios', scenName, 'tokkoGfPct'), '特効の彼女：本人の点に上乗せする割合', { min: 0, max: 2, step: 0.05 })
+      + field(ctx, P('scenarios', scenName, 'concentration'), '同じ訓練に重ねる効き（倍率）', { min: 0, max: 3, step: 0.1 })
+      + field(ctx, P('scenarios', scenName, 'dualTraining'), '得意訓練2種のキャラの倍率', { min: 0.5, max: 2, step: 0.05, hint: '得意訓練に連動するボーナスだけに掛かる' })
+      + field(ctx, P('scenarios', scenName, 'elementSpread'), '属性1種類あたりの点', { min: 0, max: 100, hint: 'カジナイト向け' })
+      + field(ctx, P('scenarios', scenName, 'elementIncludeGf'), '彼女の属性も数える', { type: 'bool' })
+      + '<div class="cf-sub">このシナリオでのボーナス倍率（1＝そのまま）</div>'
+      + bonusNames.map(n => field(ctx, P('scenarios', scenName, 'mul', n), n, { min: 0, max: 5, step: 0.05 })).join('');
+    G.push(group('scen', `このシナリオ：${scenName}`, '選んでいるシナリオの特徴と倍率。', b));
+  }
+  // 2 ジョブ
+  if (jc) {
+    let b = field(ctx, P('jobs', jobName, 'type'), 'タイプ（コツの関連度に使う）', { type: 'select', options: ['物理', '魔法', '耐久', '回復'].map(x => [x, x]) })
+      + field(ctx, P('jobs', jobName, 'needSpecial'), '必殺技が取れないデッキは外す', { type: 'bool' })
+      + field(ctx, P('jobs', jobName, 'good'), 'おすすめスキル（持っていると加点）', { type: 'list', hint: '「、」区切り。名前の一部でも可' })
+      + '<div class="cf-sub">得意訓練の目標人数（彼女以外の5枠）</div>'
+      + E.TRAININGS.map(t => field(ctx, P('jobs', jobName, 'tr', t), t, { min: 0, max: 5, step: 0.5 })).join('')
+      + '<div class="cf-sub">経験点の重要度（0〜1）</div>'
+      + E.EXP.map(k => field(ctx, P('jobs', jobName, 'exp', k), k, { min: 0, max: 1, step: 0.05 })).join('');
+    G.push(group('job', `このジョブ：${jobName}`, '目標の得意訓練と、どの経験点を重く見るか。', b));
+  }
+  // 3 ボーナス単価
+  {
+    const gopts = Object.entries(E.GROUPS);
+    let b = bonusNames.map(n => `<div class="cf-row"><div class="cf-sub">${esc(n)}</div>`
+      + field(ctx, P('bonus', n, 'w'), '1あたりの点', { min: 0, max: 5, step: 0.01 })
+      + field(ctx, P('bonus', n, 'g'), '系統（重視度の対象）', { type: 'select', options: gopts })
+      + field(ctx, P('bonus', n, 'fit'), '得意訓練が合うほど効く', { type: 'bool' })
+      + field(ctx, P('bonus', n, 'useful'), 'そのキャラのコツの有用度で効きを変える', { type: 'bool' })
+      + field(ctx, P('bonus', n, 'cap'), '上限値（空欄＝なし）', { min: 0 }) + '</div>').join('')
+      + field(ctx, P('bonusOther', 'w'), '一覧にないボーナスの点', { min: 0, max: 2, step: 0.01 });
+    G.push(group('bonus', 'ボーナス単価', 'ボーナスの値1あたり何点にするか。経験点ボーナスは、さらにジョブの経験点の重要度が掛かります。', b));
+  }
+  // 4 重視度の初期値と特化モード
+  {
+    let b = '<div class="cf-sub">重視度の初期値（1＝標準）</div>' + Object.keys(cfg.weight).map(k => field(ctx, P('weight', k), WEIGHT_LABEL[k] || k, { min: 0, max: 5, step: 0.1 })).join('');
+    for (const m of Object.keys(cfg.modes)) {
+      b += `<div class="cf-sub">特化モード「${esc(m)}」で上書きする重視度</div>` + Object.keys(cfg.weight).map(k => field(ctx, P('modes', m, k), WEIGHT_LABEL[k] || k, { min: 0, max: 5, step: 0.1 })).join('');
+    }
+    G.push(group('weight', '重視度と特化モードの中身', '特化モードは「重視度」の組み合わせです。モードごとに数値を変えられます。', b));
+  }
+  // 5 得意訓練
+  G.push(group('bal', '得意訓練の評価', 'キャラの得意訓練がジョブの目標にどれだけ合うか（適合度）と、デッキ全体の配分の点。',
+    field(ctx, P('fit', 'floor'), '適合0でも効くボーナスの割合', { min: 0, max: 1, step: 0.05 })
+    + field(ctx, P('fit', 'second'), '2つ目の得意訓練を数える割合', { min: 0, max: 1, step: 0.05 })
+    + field(ctx, P('fit', 'gf'), '彼女の適合度', { min: 0, max: 1, step: 0.05 })
+    + field(ctx, P('fit', 'none'), '得意訓練なしの冒険者の適合度', { min: 0, max: 1, step: 0.05 })
+    + field(ctx, P('bal', 'meet'), '目標1人分を満たす点', { min: 0, max: 60 })
+    + field(ctx, P('bal', 'over'), '目標を超えた1人目の点', { min: -30, max: 30 })
+    + field(ctx, P('bal', 'overDecay'), '超過2人目以降の逓減率', { min: 0, max: 1, step: 0.05 })
+    + field(ctx, P('bal', 'stack'), '同じ訓練に重なる1人分の点', { min: 0, max: 40 })
+    + field(ctx, P('bal', 'stackCap'), '重なりを数える上限人数', { min: 2, max: 5, step: 1 })
+    + field(ctx, P('bal', 'unused'), 'ジョブで使わない訓練1人分', { min: -60, max: 0 })
+    + field(ctx, P('bal', 'dualCount'), '2種得意を1訓練あたり何人と数えるか', { min: 0.3, max: 1, step: 0.05 })
+    + field(ctx, P('bal', 'mainMissing'), '主軸の得意訓練が0人のときの点', { min: -200, max: 0 })
+    + '<div class="cf-sub">彼女の人数（デッキ全体に掛ける倍率）</div>'
+    + field(ctx, P('gf', 'noneMul'), '彼女0人のとき', { min: 0, max: 1.5, step: 0.05 })
+    + field(ctx, P('gf', 'twoMul'), '彼女2人（二股）のとき', { min: 0, max: 1.5, step: 0.05 })));
+  // 6 コツ
+  {
+    let b = '<div class="cf-sub">分類ごとの基礎点</div>' + Object.keys(cfg.kotsu.base).map(k => field(ctx, P('kotsu', 'base', k), k || '分類なし（イベントのみ）', { min: 0, max: 200 })).join('')
+      + '<div class="cf-sub">ジョブとの関連度</div>'
+      + field(ctx, P('kotsu', 'rel', 'match'), 'ジョブのタイプに合う', { min: 0, max: 1, step: 0.05 })
+      + field(ctx, P('kotsu', 'rel', 'near'), '耐久と回復のように近い', { min: 0, max: 1, step: 0.05 })
+      + field(ctx, P('kotsu', 'rel', 'other'), '別タイプ', { min: 0, max: 1, step: 0.05 })
+      + field(ctx, P('kotsu', 'rel', 'unknown'), '判定できない', { min: 0, max: 1, step: 0.05 })
+      + Object.keys(cfg.kotsu.keywords).map(k => field(ctx, P('kotsu', 'keywords', k), `「${k}」と判定する言葉`, { type: 'text', hint: '| で区切る' })).join('')
+      + '<div class="cf-sub">取りやすさ・重複・Lv</div>'
+      + field(ctx, P('kotsu', 'randomFactor'), '確率でしか取れないコツの割合', { min: 0, max: 1, step: 0.05 })
+      + field(ctx, P('kotsu', 'dupRatio'), '同じコツの2人目以降を数える割合', { min: 0, max: 1, step: 0.05 })
+      + field(ctx, P('kotsu', 'lvPt'), 'コツLv+1あたりの点', { min: 0, max: 20, step: 0.5 })
+      + field(ctx, P('kotsu', 'goodPts'), 'ジョブのおすすめスキルへの上乗せ', { min: 0, max: 200 })
+      + '<div class="cf-sub">必殺技・パーティスキル</div>'
+      + field(ctx, P('special', 'first'), '必殺技が1つ取れる点', { min: 0, max: 300 })
+      + field(ctx, P('special', 'extra'), '必殺技2つ目以降1つあたり', { min: 0, max: 100 })
+      + field(ctx, P('party', 'dup'), '同じパーティスキル2人目以降1人あたり', { min: 0, max: 100 });
+    G.push(group('kotsu', 'コツ・必殺技', 'もらえるコツの点＝基礎点×関連度×取りやすさ。必殺技は、今のジョブ・属性で取れるときだけ点になります。', b));
+  }
+  // 7 イベント
+  G.push(group('event', 'イベント・コンビ', 'イベントでもらえる経験点（ジョブの重要度を掛けたもの）の点。',
+    field(ctx, P('event', 'expPt'), '経験点1あたりの点', { min: 0, max: 1, step: 0.01 })
+    + field(ctx, P('event', 'hpPt'), '体力1あたりの点', { min: -1, max: 1, step: 0.01 })
+    + field(ctx, P('event', 'motPt'), 'やる気1段階あたりの点', { min: 0, max: 20, step: 0.5 })
+    + field(ctx, P('event', 'eventBonusMul'), 'イベントボーナスをイベント経験点に掛ける', { type: 'bool' })
+    + field(ctx, P('combo', 'base'), 'コンビ成立1件の点', { min: 0, max: 100 })
+    + field(ctx, P('combo', 'kotsu'), 'コンビでもらえるコツ1つの点', { min: 0, max: 100 })
+    + field(ctx, P('combo', 'expPt'), 'コンビの経験点1あたりの点', { min: 0, max: 1, step: 0.01 })));
+  // 8 ステータス配分
+  {
+    let b = field(ctx, P('status', 'pts'), '配分がぴったりのときの点', { min: 0, max: 300 })
+      + E.TRAININGS.map(t => `<div class="cf-row"><div class="cf-sub">${t}訓練で増える経験点（相対値）</div>` + E.EXP.map(k => field(ctx, P('trainExp', t, k), k, { min: 0, max: 2, step: 0.05 })).join('') + '</div>').join('')
+      + E.STATS.map(st => `<div class="cf-row"><div class="cf-sub">${st}を上げるのに使う経験点の割合（目安の表示用）</div>` + E.EXP.map(k => field(ctx, P('expToStat', st, k), k, { min: 0, max: 10, step: 1 })).join('') + '</div>').join('');
+    G.push(group('status', 'ステータス配分', 'デッキの得意訓練とイベントから見込める経験点の割合が、ジョブの「経験点の重要度」の割合に近いほど加点します。', b));
+  }
+  // 9 欲しいスキル・評価
+  G.push(group('want', '欲しいスキル・みんなの評価',
+    '',
+    field(ctx, P('want', 'bonus'), '「優先」スキルが取れるときの点（必須は1.5倍）', { min: 0, max: 500 })
+    + field(ctx, P('want', 'mustMode'), '「必須」スキルが取れないデッキ', { type: 'select', options: [['exclude', '外す'], ['penalty', '残す（点は付かない）']] })
+    + field(ctx, P('rating', 'w'), 'みんなの評価1点あたりの点', { min: 0, max: 50, step: 1 })
+    + field(ctx, P('rating', 'base'), '評価の基準点（これより上で加点）', { min: 0, max: 10, step: 0.1 })
+    + field(ctx, P('rating', 'field'), '使う評価', { type: 'select', options: [['all', '全期間の平均'], ['recent', '直近60日の平均']] })));
+  // 10 探索
+  G.push(group('search', '探索・アクセ・凸（上級）', '探索の幅を広げると、より確実になりますが時間がかかります。',
+    field(ctx, P('search', 'exhaustiveUpTo'), '冒険者がこの人数以下なら全部試す', { min: 0, max: 30, step: 1 })
+    + field(ctx, P('search', 'width'), '単体の点で残す人数', { min: 5, max: 40, step: 1 })
+    + field(ctx, P('search', 'perCond'), '条件ごとに必ず残す人数', { min: 0, max: 10, step: 1 })
+    + field(ctx, P('search', 'maxCand'), '候補の上限人数', { min: 10, max: 32, step: 1, hint: '22で約2.6万通り、28で約9.8万通り' })
+    + field(ctx, P('search', 'gfCand'), '彼女候補を試す人数', { min: 1, max: 15, step: 1 })
+    + field(ctx, P('search', 'gfFix'), '最初に固定して試す彼女の組数', { min: 1, max: 10, step: 1 })
+    + field(ctx, P('search', 'keep'), '途中で残す組数', { min: 50, max: 3000, step: 50 })
+    + field(ctx, P('search', 'top'), '結果の表示件数', { min: 5, max: 100, step: 5 })
+    + field(ctx, P('acc', 'perChar'), 'アクセの1人あたりの数', { min: 0, max: 3, step: 1 })
+    + field(ctx, P('acc', 'method'), 'アクセの割り当て方', { type: 'select', options: [['optimal', '最適（おすすめ）'], ['greedy', '簡易']] })
+    + field(ctx, P('lb', 'merge'), '凸ごとのボーナスの出し方', { type: 'select', options: [['add', '0凸の値＋上限開放の合計'], ['max', '表の値と大きい方'], ['table', '表の値を優先']] })));
+  box.innerHTML = (cfg.warnings.length ? `<p class="warn small">${cfg.warnings.map(esc).join('<br>')}</p>` : '')
+    + `<p class="small muted">変更した項目には印が付き、↺で初期値に戻せます。変更はすぐ保存され、次の探索から使われます。</p>` + G.join('')
+    + `<details class="cfg-g"><summary>まとめて保存・読み込み（JSON）</summary><p class="small muted">変更した項目だけがJSONに入ります。コピーして別の端末で貼り付ければ、同じ設定になります。</p><textarea id="cfg-json" spellcheck="false">${esc(JSON.stringify(user, null, 2))}</textarea>
+      <div class="row" style="margin-top:8px"><button type="button" class="sm" data-cfg-act="apply">このJSONで上書き</button><button type="button" class="sm" data-cfg-act="copy">コピー</button><button type="button" class="sm danger" data-cfg-act="resetall">すべて初期値に戻す</button></div></details>`;
+  if (openKey) { const d = box.querySelector(`details[data-g="${openKey}"]`); if (d) d.open = true; }
+};
+S.onChange = function (el, user) {
+  const path = el.dataset.cfg; if (!path) return false;
+  const t = el.dataset.t;
+  let v;
+  if (t === 'bool') v = el.checked;
+  else if (t === 'num') { if (el.value === '') { delPath(user, path); return true; } v = parseFloat(el.value); if (isNaN(v)) return false; }
+  else if (t === 'list') v = el.value.split(/[、,，\s]+/).map(x => x.trim()).filter(Boolean);
+  else v = el.value;
+  setPath(user, path, v);
+  return true;
+};
+S.reset = (user, path) => delPath(user, path);
+S.getPath = getPath; S.setPath = setPath; S.delPath = delPath;
+})();
+
+</script>
+<script>
+// ===== パワアド デッキシミュレーター 画面 =====
+(function () {
+'use strict';
+const E = window.PawaEngine;
+const KONAMI = 'https://pawafuru-connect.konami.net';
+const K_DATA = 'pawasim.v1.data', K_USER = 'pawasim.v1.user';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => (Math.round(n * 10) / 10).toLocaleString('ja-JP');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+// ---------- 保存 ----------
+function load(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('保存できませんでした（ブラウザの保存容量・プライベートモードを確認してください）'); return false; } }
+const NAMELESS = [
+  ['ハート', 'スペシャルタッグボーナス'], ['星形', 'コツイベント率アップ'], ['八角形', 'コツイベントボーナス'],
+  ['円形', '訓練人数効果アップ'], ['菱形', 'やる気効果アップ'], ['雫形', 'イベントボーナス'],
+].map(([n, b], i) => ({ id: 'nm' + i, name: '名もなき冒険者のアクセ（' + n + '）', effects: [{ name: b, value: 10 }], only: '', use: false }));
+
+// 特製（キャラ専用）アクセ：攻略サイトで分かっている分（Gamerch・AppMedia）
+const SPECIAL_ACC = [
+  ['ホロウ', [['スペシャルタッグボーナス', 20]]], ['クートル', [['スペシャルタッグボーナス', 20]]], ['アンリ', [['スペシャルタッグボーナス', 20]]],
+  ['ハンシス', [['訓練人数効果アップ', 20]]], ['リート', [['やる気効果アップ', 20]]], ['リタリー', [['やる気効果アップ', 20]]], ['ピータ', [['やる気効果アップ', 20]]],
+  ['ドミー', [['やる気効果アップ', 20]]], ['ヤンスロット', [['やる気効果アップ', 20]]], ['ミヤビ', [['コツイベント率アップ', 20]]], ['オードウェル', [['コツイベント率アップ', 20]]],
+  ['トレアーティ', [['コツイベントボーナス', 20]]], ['マリセア', [['イベントボーナス', 20]]], ['エシュナ', [['イベントボーナス', 10], ['初期評価', 10]]], ['ライズ', [['コツイベント率アップ', 10], ['コツイベントボーナス', 20]]],
+].map(([n, ef], i) => ({ id: 'sp' + i, name: n + 'の特製アクセ', effects: ef.map(([name, value]) => ({ name, value })), only: n, use: false }));
+let DATA = load(K_DATA, { chars: {}, listIds: [], updatedAt: '', firstSeen: {} });
+let USER = load(K_USER, null) || {
+  owned: {}, accs: NAMELESS.map(a => Object.assign({}, a)), decks: [], cfg: {},
+  opts: { scenario: 'アクアバレルアカデミー', job: '魔闘士', element: '風', mode: 'バランス', gfCount: 1, ownedOnly: true, assumeRank: 10, useAcc: true, want: {}, include: [], exclude: [], ratingW: 0 },
+};
+USER.opts = Object.assign({ want: {}, include: [], exclude: [] }, USER.opts);
+let NC = [];        // 正規化済みキャラ
+let LAST = null;    // 直近の探索結果
+function saveUser() { save(K_USER, USER); }
+let CFG_CACHE = null, CFG_KEY = '';
+function cfg() {
+  const k = JSON.stringify(USER.cfg || {});
+  if (k !== CFG_KEY || !CFG_CACHE) { CFG_CACHE = E.resolveCfg(USER.cfg || {}); CFG_KEY = k; }
+  return CFG_CACHE;
+}
+function rebuild() {
+  const mg = cfg().lb.merge; NC = Object.values(DATA.chars).map(c => E.normalize(c, mg));
+  const order = {}; (DATA.listIds || []).forEach((id, i) => order[id] = i);
+  NC.sort((a, b) => (order[a.id] ?? 9999) - (order[b.id] ?? 9999));
+  DATA_VER++;
+}
+const byId = id => NC.find(c => c.id === id);
+const isNew = c => { const f = DATA.firstSeen[c.id]; return f && (Date.now() - new Date(f).getTime()) < 14 * 864e5 && Object.keys(DATA.firstSeen).length > 0 && DATA.firstImport !== f.slice(0, 10); };
+const rankText = r => r == null || r < 0 ? '未所持' : r + '凸';
+
+// ---------- 取り込み ----------
+function importPayload(p) {
+  if (typeof p === 'string') p = JSON.parse(p);
+  if (p && p.owned && p.data) { // バックアップの復元
+    DATA = p.data; USER = Object.assign(USER, p.user || {}); save(K_DATA, DATA); saveUser(); rebuild(); renderAll(); return { count: NC.length, restored: true };
+  }
+  if (!p || !Array.isArray(p.chars)) throw new Error('取り込みデータの形式が違います');
+  const now = new Date().toISOString();
+  if (!Object.keys(DATA.chars).length) DATA.firstImport = now.slice(0, 10);
+  let added = 0, updated = 0;
+  for (const c of p.chars) {
+    if (!c || !c.id || !c.name) continue;
+    if (!DATA.chars[c.id]) { added++; DATA.firstSeen[c.id] = DATA.firstSeen[c.id] || now; } else updated++;
+    DATA.chars[c.id] = c;
+  }
+  if (Array.isArray(p.listIds) && p.listIds.length) DATA.listIds = p.listIds;
+  DATA.updatedAt = now;
+  save(K_DATA, DATA); rebuild(); renderAll();
+  return { count: p.chars.length, added, updated };
+}
+window.addEventListener('message', e => {
+  if (e.origin !== KONAMI || !e.data || e.data.type !== 'pawasim-data') return;
+  try {
+    const r = importPayload(e.data.payload);
+    e.source && e.source.postMessage({ type: 'pawasim-ok', count: r.count }, KONAMI);
+    toast(`取り込みました：新規 ${r.added} 件・更新 ${r.updated} 件`);
+    showTab('data');
+  } catch (err) { toast('取り込みに失敗：' + err.message); }
+});
+function announceReady() { if (location.hash === '#import' && window.opener) { try { window.opener.postMessage({ type: 'pawasim-ready' }, KONAMI); } catch (e) {} } }
+
+// ---------- 共通UI ----------
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
+function showTab(name) {
+  $$('.tab').forEach(t => t.hidden = t.id !== 'tab-' + name);
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  if (location.hash !== '#' + name && name !== 'sim') history.replaceState(null, '', '#' + name);
+  if (name === 'sim' && location.hash) history.replaceState(null, '', location.pathname);
+  window.scrollTo(0, 0);
+}
+function face(c, cls = '') {
+  const init = esc((c.name || '?').replace(/^\[.*?\]/, '').slice(0, 1));
+  return c.img ? `<span class="face ${cls}"><img src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${init}</i></span>` : `<span class="face ${cls}"><i>${init}</i></span>`;
+}
+function tags(c) {
+  const t = [];
+  if (c.girlfriend) t.push('<b class="tg gf">彼女</b>');
+  c.trainings.forEach(x => t.push(`<b class="tg tr">${esc(x)}</b>`));
+  if (c.job) t.push(`<b class="tg">${esc(c.job)}</b>`);
+  if (c.element && c.element !== '無') t.push(`<b class="tg el-${esc(c.element)}">${esc(c.element)}</b>`);
+  if (c.rarity) t.push(`<b class="tg rr">${esc(c.rarity)}</b>`);
+  return t.join('');
+}
+function modal(html) { const m = $('#modal'); $('#modal-body').innerHTML = html; m.hidden = false; m.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; }
+
+// ---------- シミュレーター ----------
+function allKotsu() { const s = new Map(); NC.forEach(c => c.kotsu.forEach(k => { if (!s.has(k.name)) s.set(k.name, k.cat); })); return [...s].sort((a, b) => a[0].localeCompare(b[0], 'ja')); }
+function renderSim() {
+  const C = cfg(), o = USER.opts;
+  const scen = C.scenarios[o.scenario];
+  const jobs = scen ? scen.jobs : Object.keys(C.jobs);
+  if (!jobs.includes(o.job)) o.job = jobs[0];
+  $('#s-scen').innerHTML = Object.keys(C.scenarios).map(s => `<option ${s === o.scenario ? 'selected' : ''}>${esc(s)}</option>`).join('') + `<option value="" ${!o.scenario ? 'selected' : ''}>指定しない</option>`;
+  $('#s-job').innerHTML = jobs.map(j => `<option ${j === o.job ? 'selected' : ''}>${esc(j)}</option>`).join('');
+  $('#s-el').innerHTML = E.ELEMENTS.map(e => `<option ${e === o.element ? 'selected' : ''}>${e}</option>`).join('');
+  $('#s-note').textContent = scen ? scen.note : '';
+  $('#s-mode').innerHTML = Object.keys(C.modes).map(m => `<button type="button" class="${m === o.mode ? 'on' : ''}" data-mode="${esc(m)}">${esc(m)}</button>`).join('');
+  $('#s-gf').innerHTML = [0, 1, 2].map(n => `<button type="button" class="${n === o.gfCount ? 'on' : ''}" data-gf="${n}">${n}人</button>`).join('');
+  renderWeights();
+  $('#s-needsp').checked = o.needSpecial != null ? !!o.needSpecial : !!(C.jobs[o.job] || {}).needSpecial;
+  $('#s-owned').value = o.ownedOnly ? 'owned' : 'all';
+  $('#s-assume').value = String(o.assumeRank);
+  $('#s-assume-wrap').hidden = o.ownedOnly;
+  $('#s-acc').checked = !!o.useAcc;
+  $('#s-acc-n').textContent = USER.accs.filter(a => a.use).length;
+  $('#s-rating').value = o.ratingW || 0;
+  $('#kotsu-list').innerHTML = allKotsu().map(([n, c]) => `<option value="${esc(n)}">${esc(c)}</option>`).join('');
+  $('#s-want').innerHTML = Object.entries(o.want).map(([n, v]) => `<span class="chip ${v}"><button type="button" data-want-tg="${esc(n)}">${v === 'must' ? '必須' : '優先'}</button>${esc(n)}<button type="button" class="x" data-want-rm="${esc(n)}" aria-label="外す">×</button></span>`).join('') || '<span class="muted">なし</span>';
+  const pin = (arr, kind) => arr.map(id => byId(id)).filter(Boolean).map(c => `<span class="chip"><span>${esc(c.name)}</span><button type="button" class="x" data-pin-rm="${kind}:${esc(c.id)}" aria-label="外す">×</button></span>`).join('') || '<span class="muted">なし</span>';
+  $('#s-inc').innerHTML = pin(o.include, 'include');
+  $('#s-exc').innerHTML = pin(o.exclude, 'exclude');
+  const nOwned = Object.keys(USER.owned).filter(id => DATA.chars[id]).length;
+  $('#s-status').innerHTML = NC.length ? `データ ${NC.length} 件・手持ち ${nOwned} 件` : 'まだキャラのデータがありません。「データ」タブから取り込んでください';
+  renderSaved(); renderManual();
+}
+// 探索は裏側（Web Worker）で動かして画面を止めない。使えない環境ではそのまま計算
+let WORKER = null, WORKER_VER = -1, DATA_VER = 0, REQ = 0;
+const PENDING = {};
+function getWorker() {
+  if (WORKER !== null) return WORKER;
+  try {
+    const src = window.PAWA_ENGINE_SRC + `;self.onmessage=e=>{const m=e.data;if(m.type==='data'){self.NC=m.chars;return;}if(m.type==='search'){let r;try{r=PawaEngine.search(self.NC,m.owned,m.opts,m.cfg);r.pool=null;r.ctx=null;}catch(err){r={error:String(err),results:[]};}self.postMessage({id:m.id,r});}};`;
+    WORKER = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    WORKER.onmessage = e => { const f = PENDING[e.data.id]; delete PENDING[e.data.id]; f && f(e.data.r); };
+    WORKER.onerror = () => { WORKER = false; };
+  } catch (e) { WORKER = false; }
+  return WORKER;
+}
+function searchAsync(owned, opts, conf) {
+  const w = getWorker();
+  if (!w) return Promise.resolve(E.search(NC, owned, opts, conf));
+  if (WORKER_VER !== DATA_VER) { w.postMessage({ type: 'data', chars: NC.map(c => Object.assign({}, c, { raw: { profile: '' } })) }); WORKER_VER = DATA_VER; }
+  const id = ++REQ;
+  return new Promise(res => { PENDING[id] = res; w.postMessage({ type: 'search', id, owned, opts, cfg: conf }); setTimeout(() => { if (PENDING[id]) { delete PENDING[id]; res(E.search(NC, owned, opts, conf)); } }, 25000); });
+}
+// 重視度スライダー（特化モードの値が初期値。動かすとこの探索だけ上書き）
+function effWeights() { const C = cfg(), o = USER.opts; return Object.assign({}, C.weight, C.modes[o.mode] || {}, o.weight || {}); }
+function renderWeights() {
+  const W = effWeights(), o = USER.opts, L = window.PawaSettings.WEIGHT_LABEL;
+  const custom = o.weight && Object.keys(o.weight).length;
+  $('#s-weights').innerHTML = Object.keys(W).map(k => `<label class="wt ${o.weight && o.weight[k] != null ? 'chg' : ''}"><span>${esc(L[k] || k)}</span><input type="range" min="0" max="3" step="0.1" value="${W[k]}" data-w="${esc(k)}"><output>${(+W[k]).toFixed(1)}</output></label>`).join('');
+  $('#s-wreset').hidden = !custom;
+}
+function runSearch() {
+  if (!NC.length) { toast('先にキャラのデータを取り込んでください'); showTab('data'); return; }
+  const o = USER.opts;
+  const nOwned = Object.keys(USER.owned).filter(id => DATA.chars[id]).length;
+  if (o.ownedOnly && nOwned < 6) { toast('手持ちが6人未満です。「手持ち」で凸数を登録するか、「未所持も含める」にしてください'); return; }
+  const btn = $('#s-run'); btn.disabled = true; btn.textContent = '計算中…';
+  const t0 = performance.now();
+  const accs = o.useAcc ? USER.accs.filter(a => a.use) : [];
+  const opts = JSON.parse(JSON.stringify(Object.assign({}, o, { accs })));
+  searchAsync(USER.owned, opts, cfg()).then(r => {
+    // Workerから戻ったキャラは複製なので、画面側のキャラに差し替える
+    (r.results || []).forEach(d => d.deck.forEach(m => { const c = byId(m.c.id); if (c) m.c = c; }));
+    LAST = { r, opts: JSON.parse(JSON.stringify(o)), accs, ms: performance.now() - t0 };
+    btn.disabled = false; btn.textContent = 'デッキを探す';
+    renderResults();
+    $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+const PART_ORDER = ['訓練系ボーナス', '経験点ボーナス', 'コツ系ボーナス', 'その他ボーナス', '得意訓練バランス', 'ステータス配分', 'コツ', '必殺技', 'イベント', '特効', 'アクセ', 'コンビ', 'パーティスキル', '属性', '欲しいスキル', '評価'];
+function partsBar(parts) {
+  const pos = PART_ORDER.filter(k => parts[k] > 0), tot = pos.reduce((a, k) => a + parts[k], 0) || 1;
+  return `<div class="bar">${pos.map((k, i) => `<span class="p${PART_ORDER.indexOf(k)}" style="width:${(100 * parts[k] / tot).toFixed(2)}%" title="${k} ${fmt(parts[k])}"></span>`).join('')}</div>
+    <div class="legend">${pos.map(k => `<span><i class="p${PART_ORDER.indexOf(k)}"></i>${k} ${fmt(parts[k])}</span>`).join('')}${PART_ORDER.filter(k => parts[k] < 0).map(k => `<span class="neg">${k} ${fmt(parts[k])}</span>`).join('')}</div>`;
+}
+function memberRow(m, accs, plan) {
+  const a = (plan || []).map(i => accs[i]).filter(Boolean);
+  return `<li>${face(m.c)}<div><div class="nm">${esc(m.c.name)} <span class="rk">${rankText(USER.owned[m.c.id] ?? -1) === '未所持' ? '未所持（仮' + m.rank + '凸）' : m.rank + '凸'}</span></div><div class="tags">${tags(m.c)}</div>${a.length ? `<div class="acc">アクセ：${a.map(x => esc(x.name)).join('／')}</div>` : ''}</div><div class="pt">${fmt(m.s.total)}</div></li>`;
+}
+function renderResults() {
+  const box = $('#results');
+  if (!LAST) { box.innerHTML = ''; return; }
+  const { r, accs, ms } = LAST;
+  if (r.error) { box.innerHTML = `<p class="warn">${esc(r.error)}</p>${(r.notes || []).map(n => `<p class="small muted">${esc(n)}</p>`).join('')}`; return; }
+  if (!r.results.length) { box.innerHTML = '<p class="warn">条件に合うデッキが作れませんでした。手持ちの人数や彼女枠、必ず入れるキャラを見直してください。</p>'; return; }
+  box.innerHTML = `<h2>探索結果 <small>${r.evaluated.toLocaleString()} 通りを計算${r.exhaustive ? '・全組み合わせ' : ''}（${Math.round(ms)}ms）</small></h2>` + ((r.notes && r.notes.length) ? `<ul class="notes">${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '') + r.results.map((d, i) => `
+    <article class="deck">
+      <header><b>#${i + 1}</b><span class="score">${fmt(d.total)}<small>点</small></span>
+        <button type="button" class="sm" data-detail="${i}">内訳</button><button type="button" class="sm" data-to-manual="${i}">組み替え</button><button type="button" class="sm" data-save="${i}">保存</button></header>
+      <ul class="members">${d.deck.map((m, j) => memberRow(m, accs, d.acc && d.acc.plan[j])).join('')}</ul>
+      ${partsBar(d.parts)}
+      <div class="trc">得意訓練：${E.TRAININGS.filter(t => d.trainingCount[t]).map(t => `${t}×${fmt(d.trainingCount[t])}`).join('　') || 'なし'}</div>
+      ${d.specials.length ? `<div class="trc">必殺技：${d.specials.map(esc).join('、')}</div>` : ''}
+      ${d.combos && d.combos.length ? `<div class="trc">コンビイベント：${d.combos.map(esc).join('、')}</div>` : ''}
+      ${d.notes.length ? `<ul class="notes">${d.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    </article>`).join('');
+}
+function deckDetail(d, accs) {
+  const rows = d.deck.map((m, j) => {
+    const p = m.s.parts;
+    const topB = m.s.detail.slice().sort((a, b) => b[2] - a[2]).slice(0, 8).map(x => `${esc(x[0])} ${x[1]}（${fmt(x[2])}点）`).join('<br>');
+    const kt = m.s.kotsu.map(k => `<span class="${k.avail ? '' : 'off'} ${k.good ? 'good' : ''}">${esc(k.name)}<small>${esc(k.cat || 'イベント')}${k.good ? '・おすすめ' : ''}${k.avail && k.chance < 1 ? '・確率' : ''}${k.lv > 1 ? '・Lv+' + k.lv : ''}</small></span>`).join('');
+    const ac = d.acc && d.acc.plan[j] ? d.acc.plan[j].map(i => esc(accs[i].name)).join('／') : '';
+    return `<section class="md"><h3>${face(m.c, 'sm')}${esc(m.c.name)} <small>${m.rank}凸・合計 ${fmt(m.s.total)}点・得意訓練の適合 ${Math.round(m.s.fit * 100)}%${m.s.tokko ? '・特効' : ''}</small></h3>
+      <div class="kv">${Object.entries(p).filter(x => x[1]).map(([k, v]) => `<span>${esc(k)}</span><b>${fmt(v)}</b>`).join('')}</div>
+      <p class="small"><b>効いているボーナス</b><br>${topB || 'なし'}</p>
+      <p class="small"><b>もらえるコツ</b>（灰色は今回のジョブ・属性では取れない）</p><div class="kts">${kt || 'なし'}</div>
+      ${ac ? `<p class="small"><b>アクセ</b>：${ac}</p>` : ''}</section>`;
+  }).join('');
+  return `<h2>デッキの内訳</h2><div class="score big">${fmt(d.total)}<small>点</small></div>${partsBar(d.parts)}
+    <table class="tbl"><tbody>${PART_ORDER.filter(k => d.parts[k]).map(k => `<tr><td>${k}</td><td class="num">${fmt(d.parts[k])}</td></tr>`).join('')}</tbody></table>
+    <p class="small">ステータス配分の一致度：${Math.round((d.statusFit || 0) * 100)}%</p>
+    ${statBars(d.statProfile)}
+    ${d.combos && d.combos.length ? `<p class="small">コンビイベント：${d.combos.map(esc).join('、')}</p>` : ''}
+    ${Object.keys(d.partySkills).length ? `<p class="small">パーティスキル：${Object.entries(d.partySkills).map(([k, v]) => `${esc(k)}×${v}`).join('、')}</p>` : ''}
+    ${rows}`;
+}
+function statBars(sp) {
+  if (!sp) return '';
+  const mx = Math.max(...Object.values(sp), 0.001);
+  return `<div class="stb"><div class="small muted">このデッキで伸びやすいステータス（目安）</div>${E.STATS.map(s => `<div class="stb-r"><span>${s}</span><i style="width:${(100 * sp[s] / mx).toFixed(1)}%"></i></div>`).join('')}</div>`;
+}
+// ---------- プリセット（5枠）・比較・組み替え ----------
+const NSLOT = 5;
+function presets() {
+  if (!Array.isArray(USER.presets)) {
+    USER.presets = new Array(NSLOT).fill(null);
+    (USER.decks || []).slice(0, NSLOT).forEach((d, i) => { USER.presets[i] = d; }); // 旧「保存したデッキ」を移す
+  }
+  while (USER.presets.length < NSLOT) USER.presets.push(null);
+  return USER.presets;
+}
+const accsNow = () => USER.opts.useAcc ? USER.accs.filter(a => a.use) : [];
+function evalPreset(p, useNow) {
+  const opts = Object.assign({}, useNow ? USER.opts : p.opts, { accs: (useNow ? USER.opts.useAcc : p.opts.useAcc) ? USER.accs.filter(a => a.use) : [] });
+  return E.evaluate(NC, USER.owned, p.ids, opts, cfg());
+}
+let PENDING_SAVE = null;
+function askSave(ids, opts, label) {
+  PENDING_SAVE = { ids: ids.slice(), opts: JSON.parse(JSON.stringify(opts)) };
+  const def = label || `${opts.scenario ? opts.scenario.replace('アカデミー', '') : '指定なし'}・${opts.job}・${opts.element}・${opts.mode}`;
+  const P = presets();
+  modal(`<h2>プリセットに保存</h2><label class="f">名前<input type="text" id="ps-name" value="${esc(def)}"></label>
+    <p class="small muted">保存する枠を選んでください（使用中の枠は上書きします）。</p>
+    <div class="slotpick">${P.map((p, i) => `<button type="button" class="sm" data-ps-save="${i}"><b>${i + 1}</b>${p ? esc(p.name) : '（空き）'}</button>`).join('')}</div>`);
+}
+function doSave(i) {
+  if (!PENDING_SAVE) return;
+  const name = ($('#ps-name').value || '').trim() || `プリセット${i + 1}`;
+  presets()[i] = { id: 'p' + Date.now(), name, savedAt: today(), opts: PENDING_SAVE.opts, ids: PENDING_SAVE.ids };
+  PENDING_SAVE = null; saveUser(); closeModal(); renderSaved(); toast(`プリセット${i + 1}に保存しました`);
+}
+function saveDeck(d, opts) { askSave(d.deck.map(m => m.c.id), opts); }
+function renderSaved() {
+  const box = $('#saved'), P = presets();
+  box.innerHTML = `<div class="presets">${P.map((p, i) => {
+    if (!p) return `<article class="deck mini empty"><header><b>${i + 1}</b><span class="muted">空き</span></header><p class="small muted">探索結果の「保存」、または手動編成の「プリセットに保存」から入れられます。</p></article>`;
+    const ev = evalPreset(p, false);
+    return `<article class="deck mini"><header><b>${i + 1}</b><span class="pname">${esc(p.name)}</span><span class="score">${fmt(ev.total)}<small>点</small></span></header>
+      <div class="names">${ev.deck.map(m => `${esc(m.c.name.replace(/^\[.*?\]/, ''))}<small>${rankText(USER.owned[m.c.id] ?? -1)}</small>`).join('、')}</div>
+      <div class="row"><button type="button" class="sm" data-ps-manual="${i}">組み替える</button><button type="button" class="sm" data-ps-load="${i}">条件を呼び出す</button><button type="button" class="sm" data-ps-rename="${i}">名前</button><button type="button" class="sm danger" data-ps-del="${i}">削除</button><small class="muted">${esc(p.savedAt)}</small></div></article>`;
+  }).join('')}</div>`;
+  renderCompare();
+}
+// 比較
+let CMP_NOW = false;
+function renderCompare() {
+  const box = $('#compare'), P = presets();
+  const used = P.map((p, i) => [p, i]).filter(x => x[0]);
+  if (used.length < 1) { box.innerHTML = '<p class="muted small">プリセットを2つ以上保存すると、ここで並べて比べられます。</p>'; return; }
+  const evs = used.map(([p, i]) => ({ p, i, ev: evalPreset(p, CMP_NOW) }));
+  const best = Math.max(...evs.map(x => x.ev.total));
+  const keys = PART_ORDER.filter(k => evs.some(x => x.ev.parts[k]));
+  const head = `<tr><th></th>${evs.map(x => `<th class="num">${x.i + 1}<br><small>${esc(x.p.name)}</small></th>`).join('')}</tr>`;
+  const rowMax = vals => Math.max(...vals);
+  const row = (label, vals, f = fmt, hl = true) => { const m = rowMax(vals); return `<tr><td>${label}</td>${vals.map(v => `<td class="num ${hl && v === m && vals.length > 1 ? 'top' : ''}">${f(v)}</td>`).join('')}</tr>`; };
+  let body = row('<b>合計</b>', evs.map(x => x.ev.total));
+  body += keys.map(k => row(k, evs.map(x => x.ev.parts[k] || 0))).join('');
+  body += row('ステータス配分の一致', evs.map(x => Math.round((x.ev.statusFit || 0) * 100)), v => v + '%');
+  body += `<tr><td>必殺技</td>${evs.map(x => `<td class="num small">${x.ev.specials.map(esc).join('、') || 'なし'}</td>`).join('')}</tr>`;
+  body += `<tr><td>得意訓練</td>${evs.map(x => `<td class="num small">${E.TRAININGS.filter(t => x.ev.trainingCount[t]).map(t => `${t.slice(0, 2)}${fmt(x.ev.trainingCount[t])}`).join(' ')}</td>`).join('')}</tr>`;
+  // 伸びやすいステータス
+  const stats = E.STATS.map(s => row(`伸び：${s}`, evs.map(x => (x.ev.statProfile || {})[s] || 0), v => fmt(v), true)).join('');
+  // メンバーの違い
+  const all = [...new Set(evs.flatMap(x => x.ev.deck.map(m => m.c.id)))];
+  const mem = all.map(id => { const c = byId(id); return `<tr><td>${esc(c ? c.name.replace(/^\[.*?\]/, '') : id)}</td>${evs.map(x => { const m = x.ev.deck.find(mm => mm.c.id === id); return `<td class="num">${m ? fmt(m.s.total) : '<span class="muted">―</span>'}</td>`; }).join('')}</tr>`; }).join('');
+  box.innerHTML = `<div class="row"><div class="seg"><button type="button" class="${CMP_NOW ? '' : 'on'}" data-cmp="0">保存したときの条件で</button><button type="button" class="${CMP_NOW ? 'on' : ''}" data-cmp="1">今の条件でそろえて</button></div></div>
+    <p class="small muted">${CMP_NOW ? `今の条件（${esc(USER.opts.scenario || '指定なし')}・${esc(USER.opts.job)}・${esc(USER.opts.element)}・${esc(USER.opts.mode)}）で全部を計算し直しています。` : 'それぞれ保存したときのシナリオ・ジョブ・モードで計算しています。'}どれも今の手持ち・凸で計算します。いちばん高い値を光らせています。</p>
+    <div class="scroll"><table class="tbl cmp"><thead>${head}</thead><tbody>${body}<tr class="sep"><td colspan="${evs.length + 1}">伸びやすいステータス（目安）</td></tr>${stats}<tr class="sep"><td colspan="${evs.length + 1}">メンバーごとの点</td></tr>${mem}</tbody></table></div>`;
+}
+// 手動編成と組み替え
+let MANUAL = [], SWAP_SLOT = null;
+function renderManual() {
+  const box = $('#manual');
+  const opts = NC.map(c => `<option value="${esc(c.id)}">${esc(c.name)}（${rankText(USER.owned[c.id] ?? -1)}${c.girlfriend ? '・彼女' : ''}）</option>`).join('');
+  box.querySelector('.slots').innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<div class="slotrow"><select data-slot="${i}"><option value="">― ${i === 0 ? '彼女枠' : '枠' + (i + 1)} ―</option>${opts}</select><button type="button" class="sm" data-swap="${i}" title="この枠の入れ替え候補">入替</button></div>`).join('');
+  $$('select[data-slot]', box).forEach(s => s.value = MANUAL[+s.dataset.slot] || '');
+  renderManualScore();
+}
+function manualEval(ids) { const o = USER.opts; return E.evaluate(NC, USER.owned, ids, Object.assign({}, o, { accs: accsNow() }), cfg()); }
+function renderManualScore() {
+  const ids = MANUAL.filter(Boolean);
+  const out = $('#manual-out');
+  if (!ids.length) { out.innerHTML = '<p class="small muted">枠を選ぶと、その場で点数が出ます。「入替」を押すと、その枠に誰を入れると何点上がるかを一覧にします。</p>'; return; }
+  const ev = manualEval(ids);
+  out.innerHTML = `<div class="score big">${fmt(ev.total)}<small>点</small></div>${partsBar(ev.parts)}${ev.notes.length ? `<ul class="notes">${ev.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    <div class="row" style="margin-top:8px"><button type="button" class="sm" id="manual-detail">内訳</button><button type="button" class="sm" id="manual-save">プリセットに保存</button><button type="button" class="sm" id="manual-clear">空にする</button></div><div id="swap-box"></div>`;
+  $('#manual-detail').onclick = () => modal(deckDetail(ev, accsNow()));
+  if (SWAP_SLOT != null) renderSwap(SWAP_SLOT);
+}
+function renderSwap(slot) {
+  SWAP_SLOT = slot;
+  const box = $('#swap-box'); if (!box) return;
+  const cur = MANUAL.slice(); const curId = cur[slot];
+  const base = manualEval(cur.filter(Boolean)).total;
+  const used = new Set(cur.filter(Boolean));
+  const wantGf = slot === 0;
+  const pool = NC.filter(c => !used.has(c.id) && (USER.owned[c.id] != null || !USER.opts.ownedOnly) && (wantGf ? c.girlfriend : !c.girlfriend));
+  const rows = pool.map(c => { const ids = cur.slice(); ids[slot] = c.id; const t = manualEval(ids.filter(Boolean)).total; return { c, t, d: t - base }; }).sort((a, b) => b.t - a.t).slice(0, 12);
+  const cn = curId && byId(curId) ? byId(curId).name : 'いまは空き';
+  box.innerHTML = `<h3>${slot === 0 ? '彼女枠' : '枠' + (slot + 1)}の入れ替え候補 <small class="muted">（${esc(cn)} と入れ替えた場合）</small></h3>
+    ${rows.length ? `<ul class="swaps">${rows.map(r => `<li><button type="button" data-swap-to="${esc(r.c.id)}">${face(r.c, 'sm')}<span class="nm">${esc(r.c.name)}<small>${rankText(USER.owned[r.c.id] ?? -1)}・${esc(r.c.trainings.join('/') || (r.c.girlfriend ? '彼女' : ''))}</small></span><b class="${r.d >= 0 ? 'up' : 'down'}">${r.d >= 0 ? '+' : ''}${fmt(r.d)}</b></button></li>`).join('')}</ul>` : '<p class="small muted">候補がいません（手持ちを登録するか、「未所持も含める」にしてください）</p>'}
+    <button type="button" class="sm" id="swap-close">閉じる</button>`;
+}
+// ---------- 手持ち ----------
+const F = { q: '', tr: '', job: '', el: '', own: '', gf: '' };
+function filterChars(f) {
+  return NC.filter(c => {
+    if (f.q && c.name.indexOf(f.q) < 0 && !c.kotsu.some(k => k.name.indexOf(f.q) >= 0)) return false;
+    if (f.tr && !c.trainings.includes(f.tr)) return false;
+    if (f.job && c.job !== f.job) return false;
+    if (f.el && c.element !== f.el) return false;
+    if (f.gf === 'gf' && !c.girlfriend) return false;
+    if (f.gf === 'nogf' && c.girlfriend) return false;
+    const r = USER.owned[c.id];
+    if (f.own === 'own' && r == null) return false;
+    if (f.own === 'not' && r != null) return false;
+    return true;
+  });
+}
+function filterBar(prefix) {
+  const jobs = [...new Set(NC.map(c => c.job).filter(Boolean))];
+  return `<input type="search" placeholder="名前・スキルで検索" data-f="q" value="${esc(F.q)}">
+    <select data-f="tr"><option value="">得意訓練</option>${E.TRAININGS.map(t => `<option ${F.tr === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <select data-f="job"><option value="">ジョブ</option>${jobs.map(t => `<option ${F.job === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    <select data-f="el"><option value="">属性</option>${E.ELEMENTS.map(t => `<option ${F.el === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <select data-f="gf"><option value="">彼女・冒険者</option><option value="gf" ${F.gf === 'gf' ? 'selected' : ''}>彼女候補</option><option value="nogf" ${F.gf === 'nogf' ? 'selected' : ''}>彼女以外</option></select>
+    <select data-f="own"><option value="">所持すべて</option><option value="own" ${F.own === 'own' ? 'selected' : ''}>所持</option><option value="not" ${F.own === 'not' ? 'selected' : ''}>未所持</option></select>`;
+}
+function renderOwn() {
+  if (!NC.length) { $('#own-list').innerHTML = '<p class="muted">データを取り込むと、ここに全キャラが並びます</p>'; $('#own-filter').innerHTML = ''; return; }
+  if (!$('#own-filter').innerHTML) $('#own-filter').innerHTML = filterBar('own');
+  const list = filterChars(F);
+  $('#own-count').textContent = `${list.length} 件表示・所持 ${Object.keys(USER.owned).filter(id => DATA.chars[id]).length} 件`;
+  $('#own-list').innerHTML = list.map(c => {
+    const r = USER.owned[c.id];
+    return `<li class="${r == null ? 'not' : ''}">${face(c)}<div class="info"><div class="nm">${esc(c.name)}${isNew(c) ? ' <b class="new">NEW</b>' : ''}</div><div class="tags">${tags(c)}</div></div>
+      <div class="rank"><button type="button" data-rk="${esc(c.id)}" data-d="-1" aria-label="凸を減らす">−</button><output>${rankText(r)}</output><button type="button" data-rk="${esc(c.id)}" data-d="1" aria-label="凸を増やす">＋</button></div></li>`;
+  }).join('') || '<p class="muted">該当なし</p>';
+}
+function setRank(id, d) {
+  let r = USER.owned[id];
+  r = r == null ? (d > 0 ? 0 : null) : r + d;
+  if (r == null || r < 0) delete USER.owned[id]; else USER.owned[id] = Math.min(10, r);
+  saveUser();
+}
+
+// ---------- 図鑑 ----------
+function renderLib() {
+  if (!NC.length) { $('#lib-list').innerHTML = '<p class="muted">データを取り込むと、ここで全キャラの詳細が見られます</p>'; $('#lib-filter').innerHTML = ''; return; }
+  if (!$('#lib-filter').innerHTML) $('#lib-filter').innerHTML = filterBar('lib');
+  const list = filterChars(F);
+  $('#lib-list').innerHTML = list.map(c => `<li data-open="${esc(c.id)}">${face(c)}<div class="info"><div class="nm">${esc(c.name)}${isNew(c) ? ' <b class="new">NEW</b>' : ''}</div><div class="tags">${tags(c)}</div></div><div class="rt">${c.rating && c.rating.all ? c.rating.all + '点' : ''}</div></li>`).join('') || '<p class="muted">該当なし</p>';
+}
+function charDetail(id) {
+  const c = byId(id); if (!c) return;
+  const r = USER.owned[c.id];
+  const names = Object.keys(c.bonusByRank[10] || {});
+  const ranks = [0, 3, 5, 7, 10];
+  const ev = c.events.map(e => {
+    let sum = { '筋力': 0, '敏捷': 0, '技術': 0, '知力': 0, '精神': 0 }; const ks = new Set();
+    e.steps.forEach(s => s.branches.forEach(b => { for (const k in sum) sum[k] = Math.max(sum[k], b.exp[k] || 0); b.kotsu.forEach(x => ks.add(x.name)); }));
+    return `<li><b>${esc(e.title)}</b>${e.multi ? '［複］' : ''}<small>（${e.steps.length}段階）</small> ${Object.entries(sum).filter(x => x[1]).map(([k, v]) => `${k}${v}`).join(' ')}${ks.size ? `<br><small>コツ：${[...ks].map(esc).join('、')}</small>` : ''}</li>`;
+  }).join('');
+  modal(`<div class="ch-head">${face(c, 'lg')}<div><h2>${esc(c.name)}</h2><div class="tags">${tags(c)}</div>
+      <div class="rank big"><button type="button" data-rk="${esc(c.id)}" data-d="-1">−</button><output>${rankText(r)}</output><button type="button" data-rk="${esc(c.id)}" data-d="1">＋</button></div></div></div>
+    <p class="small">${esc(c.raw.profile || '')}</p>
+    <div class="row"><button type="button" class="sm" data-pin="include:${esc(c.id)}">必ず入れる</button><button type="button" class="sm" data-pin="exclude:${esc(c.id)}">外す</button><a class="sm btnlike" href="${KONAMI}/characters/${esc(c.id)}" target="_blank" rel="noopener">公式ページ</a></div>
+    ${Object.values(c.stats).some(v => v != null) ? `<h3>能力</h3><div class="kv six">${Object.entries(c.stats).map(([k, v]) => `<span>${k}</span><b>${v ?? '-'}</b>`).join('')}</div>` : ''}
+    <h3>もらえるコツ</h3><div class="kts">${c.kotsu.map(k => `<span>${esc(k.name)}<small>${esc(k.cat)}</small></span>`).join('') || 'なし'}</div>
+    <h3>ボーナス（凸ごと）</h3><div class="scroll"><table class="tbl"><thead><tr><th>ボーナス</th>${ranks.map(x => `<th class="num">${x}凸</th>`).join('')}</tr></thead><tbody>
+      ${names.map(n => `<tr><td>${esc(n)}</td>${ranks.map(x => `<td class="num">${c.bonusByRank[x][n] || 0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <h3>上限開放で増えるもの</h3><ol class="lb">${c.lbText.map(l => `<li>${l.n}凸：${esc(l.text)}</li>`).join('')}</ol>
+    <h3>イベント</h3><ul class="evl">${ev || '<li>なし</li>'}</ul>
+    ${c.rating ? `<p class="small">公式サイトの評価：全期間 ${c.rating.all ?? '-'}点（${c.rating.count}件）・直近60日 ${c.rating.recent ?? '-'}点</p>` : ''}
+    <p class="small muted">取り込み：${esc((c.fetchedAt || '').slice(0, 10))}</p>`);
+}
+
+// ---------- アクセ ----------
+function bonusNames() { const s = new Set(Object.keys(cfg().bonus)); NC.forEach(c => Object.keys(c.bonusByRank[0] || {}).forEach(k => s.add(k))); return [...s]; }
+function renderAcc() {
+  const bn = bonusNames();
+  $('#acc-n').textContent = `${USER.accs.filter(a => a.use).length} 個を使用中（デッキ6人×2個＝最大12個まで割り当て）`;
+  $('#acc-list').innerHTML = USER.accs.map((a, i) => `<li class="acc-item">
+    <div class="row"><label class="ck"><input type="checkbox" data-acc-use="${i}" ${a.use ? 'checked' : ''}>使う</label><input type="text" data-acc-name="${i}" value="${esc(a.name)}" aria-label="アクセの名前"><button type="button" class="sm danger" data-acc-del="${i}">削除</button></div>
+    ${a.effects.map((e, j) => `<div class="row eff"><select data-acc-eff="${i}:${j}">${bn.map(n => `<option ${n === e.name ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><input type="number" inputmode="decimal" data-acc-val="${i}:${j}" value="${e.value}" aria-label="数値"><button type="button" class="sm" data-acc-effdel="${i}:${j}">−</button></div>`).join('')}
+    <div class="row"><button type="button" class="sm" data-acc-effadd="${i}">効果を追加</button><input type="text" data-acc-only="${i}" value="${esc(a.only || '')}" placeholder="専用キャラ名（専用アクセのみ）"></div></li>`).join('');
+}
+
+// ---------- データ ----------
+function bookmarkletCode() {
+  const app = location.origin + location.pathname;
+  // javascript: のURLは一度だけ%デコードされるので、%と改行だけ逃がす（日本語はそのまま。長さを抑えるため）
+  const body = `(function(){var APP=${JSON.stringify(app)};${window.PAWA_BM_CORE}})()`;
+  return 'javascript:' + body.replace(/%/g, '%25').replace(/\n/g, ' ').replace(/#/g, '%23');
+}
+function renderData() {
+  const n = NC.length;
+  const newC = NC.filter(isNew);
+  $('#d-status').innerHTML = n ? `<b>${n}</b> 件のイベキャラ（最終取り込み ${esc((DATA.updatedAt || '').slice(0, 10))}）${newC.length ? `<br>この2週間の新キャラ：${newC.map(c => esc(c.name)).join('、')}` : ''}` : 'まだ取り込んでいません';
+  const code = bookmarkletCode();
+  const local = location.protocol === 'file:';
+  $('#bm-link').href = code;
+  $('#bm-code').value = code;
+  $('#bm-warn').hidden = !local;
+
+}
+function backup() { return JSON.stringify({ app: 'pawasim', v: 1, savedAt: new Date().toISOString(), data: DATA, user: USER, owned: true }); }
+
+function renderAll() { renderSim(); renderResults(); renderOwn(); renderLib(); renderAcc(); renderData(); }
+
+// ---------- イベント ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-open], a'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { showTab(d.tab); return; }
+  if (d.mode) { USER.opts.mode = d.mode; USER.opts.weight = {}; saveUser(); renderSim(); return; }
+  if (d.gf != null && t.closest('#s-gf')) { USER.opts.gfCount = +d.gf; saveUser(); renderSim(); return; }
+  if (d.wantTg) { const o = USER.opts.want; o[d.wantTg] = o[d.wantTg] === 'must' ? 'want' : 'must'; saveUser(); renderSim(); return; }
+  if (d.wantRm) { delete USER.opts.want[d.wantRm]; saveUser(); renderSim(); return; }
+  if (d.pinRm) { const [k, id] = d.pinRm.split(':'); USER.opts[k] = USER.opts[k].filter(x => x !== id); saveUser(); renderSim(); return; }
+  if (d.pin) { const [k, id] = d.pin.split(':'); const other = k === 'include' ? 'exclude' : 'include'; USER.opts[other] = USER.opts[other].filter(x => x !== id); if (!USER.opts[k].includes(id)) USER.opts[k].push(id); saveUser(); renderSim(); toast(k === 'include' ? '「必ず入れる」に追加しました' : '「外す」に追加しました'); return; }
+  if (d.detail != null && LAST) { modal(deckDetail(LAST.r.results[+d.detail], LAST.accs)); return; }
+  if (d.save != null && LAST) { saveDeck(LAST.r.results[+d.save], LAST.opts); return; }
+  if (d.toManual != null && LAST) { MANUAL = LAST.r.results[+d.toManual].deck.map(m => m.c.id); const gi = MANUAL.findIndex(id => byId(id).girlfriend); if (gi > 0) MANUAL.unshift(MANUAL.splice(gi, 1)[0]); closeModal(); renderManual(); $('#manual').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (d.psSave != null) { doSave(+d.psSave); return; }
+  if (d.psManual != null) { const p = presets()[+d.psManual]; MANUAL = p.ids.slice(); const gi = MANUAL.findIndex(id => byId(id) && byId(id).girlfriend); if (gi > 0) MANUAL.unshift(MANUAL.splice(gi, 1)[0]); SWAP_SLOT = null; renderManual(); $('#manual').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (d.psLoad != null) { USER.opts = Object.assign(USER.opts, JSON.parse(JSON.stringify(presets()[+d.psLoad].opts))); saveUser(); renderSim(); toast('条件を呼び出しました'); return; }
+  if (d.psRename != null) { const i = +d.psRename, p = presets()[i]; modal(`<h2>名前を変える</h2><input type="text" id="ps-rn" value="${esc(p.name)}"><p></p><button type="button" class="sm" data-ps-rn="${i}">保存</button>`); return; }
+  if (d.psRn != null) { presets()[+d.psRn].name = ($('#ps-rn').value || '').trim() || presets()[+d.psRn].name; saveUser(); closeModal(); renderSaved(); return; }
+  if (d.psDel != null) { if (t.dataset.armed) { presets()[+d.psDel] = null; saveUser(); renderSaved(); } else { t.dataset.armed = 1; t.textContent = 'もう一度で削除'; } return; }
+  if (d.cmp != null) { CMP_NOW = d.cmp === '1'; renderCompare(); return; }
+  if (d.swap != null) { renderManualScore(); renderSwap(+d.swap); $('#swap-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (d.swapTo) { MANUAL[SWAP_SLOT] = d.swapTo; const keep = SWAP_SLOT; renderManual(); renderSwap(keep); toast('入れ替えました'); return; }
+  if (t.id === 'swap-close') { SWAP_SLOT = null; $('#swap-box').innerHTML = ''; return; }
+  if (t.id === 'manual-save') { askSave(MANUAL.filter(Boolean), USER.opts); return; }
+  if (t.id === 'manual-clear') { MANUAL = []; SWAP_SLOT = null; renderManual(); return; }
+  if (d.rk) { setRank(d.rk, +d.d); const out = t.parentElement.querySelector('output'); if (out) out.textContent = rankText(USER.owned[d.rk]); const li = t.closest('li'); if (li) li.classList.toggle('not', USER.owned[d.rk] == null); $('#own-count') && renderOwnCount(); return; }
+  if (d.open) { charDetail(d.open); return; }
+  if (d.accUse != null) return;
+  if (d.accDel != null) { USER.accs.splice(+d.accDel, 1); saveUser(); renderAcc(); return; }
+  if (d.accEffadd != null) { USER.accs[+d.accEffadd].effects.push({ name: 'スペシャルタッグボーナス', value: 5 }); saveUser(); renderAcc(); return; }
+  if (d.accEffdel) { const [i, j] = d.accEffdel.split(':').map(Number); USER.accs[i].effects.splice(j, 1); saveUser(); renderAcc(); return; }
+  if (t.id === 's-run') { runSearch(); return; }
+  if (t.id === 'open-settings' || t.id === 'open-settings2') { openSettings(); return; }
+  if (t.id === 's-wreset') { USER.opts.weight = {}; saveUser(); renderWeights(); return; }
+  if (d.cfgReset) { window.PawaSettings.reset(USER.cfg, d.cfgReset); afterCfg(t); return; }
+  if (d.cfgAct === 'copy') { copyText($('#cfg-json').value, '設定をコピーしました'); return; }
+  if (d.cfgAct === 'apply') { try { USER.cfg = JSON.parse($('#cfg-json').value || '{}'); afterCfg(t); toast('設定を上書きしました'); } catch (err) { toast('書き方に誤りがあります：' + err.message); } return; }
+  if (d.cfgAct === 'resetall') { if (t.dataset.armed) { USER.cfg = {}; afterCfg(t); toast('すべて初期値に戻しました'); } else { t.dataset.armed = 1; t.textContent = 'もう一度押すと全部戻ります'; } return; }
+  if (t.id === 'want-add') { addWant(); return; }
+  if (t.id === 'modal-close') { closeModal(); renderOwn(); renderSim(); return; }
+  if (t.id === 'acc-add') { USER.accs.push({ id: 'a' + Date.now(), name: '新しいアクセ', effects: [{ name: 'スペシャルタッグボーナス', value: 5 }], only: '', use: true }); saveUser(); renderAcc(); return; }
+  if (t.id === 'acc-special') { SPECIAL_ACC.forEach(a => { if (!USER.accs.some(x => x.id === a.id)) USER.accs.push(JSON.parse(JSON.stringify(a))); }); saveUser(); renderAcc(); toast('特製アクセを追加しました。持っているものだけ「使う」にしてください'); return; }
+  if (t.id === 'acc-preset') { NAMELESS.forEach(a => { if (!USER.accs.some(x => x.id === a.id)) USER.accs.push(Object.assign({}, a)); }); saveUser(); renderAcc(); return; }
+  if (t.id === 'bm-copy') { copyText($('#bm-code').value, 'ブックマークレットをコピーしました'); return; }
+  if (t.id === 'imp-paste') { const v = $('#imp-text').value.trim(); if (!v) { toast('貼り付ける枠が空です'); return; } try { const r = importPayload(v); $('#imp-text').value = ''; toast(r.restored ? 'バックアップを復元しました' : `取り込みました：新規 ${r.added} 件・更新 ${r.updated} 件`); } catch (err) { toast('取り込めませんでした：' + err.message); } return; }
+  if (t.id === 'bk-copy') { copyText(backup(), 'バックアップをコピーしました。メモ帳などに保存しておくと、別の端末でも復元できます'); return; }
+  if (t.id === 'bk-file') { const b = new Blob([backup()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'pawasim-backup-' + today() + '.json'; a.click(); return; }
+  if (t.id === 'own-none') { if (t.dataset.armed) { USER.owned = {}; saveUser(); renderOwn(); delete t.dataset.armed; t.textContent = '全部を未所持にする'; } else { t.dataset.armed = 1; t.textContent = 'もう一度押すと全部消えます'; setTimeout(() => { delete t.dataset.armed; t.textContent = '全部を未所持にする'; }, 4000); } return; }
+});
+function openSettings(openKey) {
+  modal('<h2>評価の細かい設定</h2><div id="cfg-box"></div>');
+  window.PawaSettings.extraBonus = bonusNames();
+  window.PawaSettings.render($('#cfg-box'), USER.cfg, USER.opts, openKey);
+}
+function afterCfg(el) {
+  saveUser(); CFG_CACHE = null;
+  const g = el && el.closest('details[data-g]'); const open = g ? g.dataset.g : null;
+  const y = $('#modal').scrollTop;
+  rebuild(); window.PawaSettings.render($('#cfg-box'), USER.cfg, USER.opts, open); $('#modal').scrollTop = y;
+  renderSim();
+}
+function renderOwnCount() { $('#own-count').textContent = `所持 ${Object.keys(USER.owned).filter(id => DATA.chars[id]).length} 件`; }
+function copyText(s, msg) { navigator.clipboard.writeText(s).then(() => toast(msg), () => { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(msg); } catch (e) { toast('コピーできませんでした'); } ta.remove(); }); }
+function addWant() { const v = $('#want-in').value.trim(); if (!v) return; USER.opts.want[v] = USER.opts.want[v] || 'want'; $('#want-in').value = ''; saveUser(); renderSim(); }
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset, o = USER.opts;
+  if (t.id === 's-scen') { o.scenario = t.value; saveUser(); renderSim(); return; }
+  if (t.id === 's-job') { o.job = t.value; delete o.needSpecial; saveUser(); renderSim(); return; }
+  if (t.id === 's-el') { o.element = t.value; saveUser(); return; }
+  if (t.id === 's-owned') { o.ownedOnly = t.value === 'owned'; saveUser(); renderSim(); return; }
+  if (t.id === 's-assume') { o.assumeRank = +t.value; saveUser(); return; }
+  if (t.id === 's-acc') { o.useAcc = t.checked; saveUser(); return; }
+  if (t.id === 's-rating') { o.ratingW = +t.value; saveUser(); return; }
+  if (d.slot != null) { MANUAL[+d.slot] = t.value; renderManualScore(); return; }
+  if (d.cfg) { if (window.PawaSettings.onChange(t, USER.cfg)) afterCfg(t); return; }
+  if (t.id === 's-needsp') { o.needSpecial = t.checked; saveUser(); return; }
+  if (d.f) { F[d.f] = t.value; renderOwn(); renderLib(); syncFilters(t); return; }
+  if (d.accUse != null) { USER.accs[+d.accUse].use = t.checked; saveUser(); renderAcc(); renderSim(); return; }
+  if (d.accName != null) { USER.accs[+d.accName].name = t.value; saveUser(); return; }
+  if (d.accOnly != null) { USER.accs[+d.accOnly].only = t.value.trim(); saveUser(); return; }
+  if (d.accEff) { const [i, j] = d.accEff.split(':').map(Number); USER.accs[i].effects[j].name = t.value; saveUser(); return; }
+  if (d.accVal) { const [i, j] = d.accVal.split(':').map(Number); USER.accs[i].effects[j].value = parseFloat(t.value) || 0; saveUser(); return; }
+  if (t.id === 'imp-file') { const f = t.files[0]; if (!f) return; f.text().then(txt => { try { const r = importPayload(txt); toast(r.restored ? 'バックアップを復元しました' : `取り込みました：新規 ${r.added} 件・更新 ${r.updated} 件`); } catch (err) { toast('取り込めませんでした：' + err.message); } t.value = ''; }); }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.w) { const k = e.target.dataset.w; USER.opts.weight = USER.opts.weight || {}; USER.opts.weight[k] = +e.target.value; e.target.nextElementSibling.textContent = (+e.target.value).toFixed(1); e.target.parentElement.classList.add('chg'); $('#s-wreset').hidden = false; saveUser(); return; } if (e.target.dataset.f === 'q') { F.q = e.target.value; renderOwn(); renderLib(); syncFilters(e.target); } });
+document.addEventListener('keydown', e => { if (e.target.id === 'want-in' && e.key === 'Enter') { e.preventDefault(); addWant(); } if (e.key === 'Escape' && !$('#modal').hidden) { closeModal(); } });
+function syncFilters(src) { $$('[data-f]').forEach(el => { if (el !== src && el.dataset.f === src.dataset.f) el.value = src.value; }); }
+
+// ---------- 起動 ----------
+rebuild();
+renderAll();
+const h = location.hash.replace('#', '');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+announceReady();
+showTab(['own', 'lib', 'acc', 'data'].includes(h) ? h : (h === 'import' ? 'data' : 'sim'));
+})();
+
+</script>
+</body>
+</html>

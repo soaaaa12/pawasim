@@ -52,13 +52,17 @@ footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
 
 <style>
 .urlbox{display:flex;gap:18px;align-items:center;margin:14px 0 6px;padding:16px 18px;border:1px solid rgba(94,234,212,.45);border-radius:14px;background:rgba(94,234,212,.06)}
-.urlbox img{width:120px;height:120px;border-radius:8px;background:#fff;padding:6px;flex:none}
+.urlbox img{width:116px;height:116px;border-radius:8px;background:#fff;padding:6px;flex:none}
 .urlbox .u{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:#7ff5e1;word-break:break-all}
 .urlbox p{margin:6px 0 0}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;padding:0;list-style:none;font-size:14px}
+.toc li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.toc b{color:var(--acc);font-family:'Chakra Petch',sans-serif;margin-right:6px}
 @page{size:A4;margin:0}
 @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- main{padding:16mm 14mm !important}
- h2{break-after:avoid} #c{break-before:page;margin-top:0} ol.steps li,.box,table,.urlbox{break-inside:avoid}}
+ main{padding:14mm 14mm !important}
+ h2{break-after:avoid} .pb{break-before:page;margin-top:0}
+ ol.steps li,.box,table,.urlbox,.toc{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -66,7 +70,7 @@ footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
 <header>
   <div class="sys">PAWA-AD / DECK SIMULATOR</div>
   <h1>使い方ガイド</h1>
-  <p><b>準備はいりません。</b>下のURLを開くだけで、パソコンでもスマホでも使えます。</p>
+  <p><b>インストール不要。</b>下のURLを開くだけで、パソコンでもスマホでも使えます。</p>
 </header>
 
 <div class="urlbox">
@@ -75,71 +79,85 @@ footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
   <p>パソコンはこのURLを <span class="key">Chrome</span> で開いてブックマーク。スマホはQRコードを読み取ります。</p></div>
 </div>
 
-<div class="meta"><span>はじめて：約25分（ほとんど待ち時間）</span><span>2回目から：すぐ</span><span>無料</span></div>
+<ul class="toc">
+  <li><b>1</b>開く・パスワード</li><li><b>2</b>使う人を決める</li>
+  <li><b>3</b>キャラのデータを入れる</li><li><b>4</b>手持ちと凸を入れる</li>
+  <li><b>5</b>デッキを作る</li><li><b>6</b>新キャラ・新シナリオ</li>
+</ul>
 
-<h2 id="s1">1．開く・スマホのホーム画面に置く</h2>
-<div class="meta"><span>全2ステップ</span><span>約1分</span></div>
-<ol class="steps">
-  <li><b class="t">URLを開く</b><p><b>パソコン：</b>Chromeで開いて、ブックマークしておきます。<br><b>iPhone：</b><span class="key">Safari</span> で開きます（LINEやDiscordの中で開いたら「Safariで開く」）。Androidは Chrome。</p></li>
-  <li><b class="t">スマホは 共有ボタン → <span class="ui">ホーム画面に追加</span> → <span class="ui">追加</span></b><p>ホーム画面にアイコンができます。<span class="key">次からはこのアイコンから開いてください。</span>（Androidは「︙」→「アプリをインストール」）</p></li>
-</ol>
-<div class="box note"><b>大事：</b>データは<b>その端末の中だけ</b>に保存されます（ほかの人には見えません）。iPhoneはSafariのタブで開くだけだと、しばらく使わないうちにデータが消えることがあるので、<b>ホーム画面のアイコンから使ってください。</b></div>
-
-<hr>
-<!-- ======================= C ======================= -->
-<h2 id="c">2．はじめての取り込み<small>パワフルコネクト（公式）のキャラのデータをアプリに入れます</small></h2>
-<div class="meta"><span>全4ステップ</span><span>約20分（ほとんど待ち時間）</span></div>
-<ol class="steps">
-  <li><b class="t">取り込み用のブックマークを作る（最初の1回だけ）</b>
-    <p><b>パソコン：</b>アプリの <span class="ui">データ</span> タブにある <span class="ui">デッキシミュに取り込む</span> ボタンを、ブックマークバーへドラッグ。</p>
-    <p><b>iPhone：</b>①アプリの <span class="ui">データ</span> → <span class="ui">コードをコピー</span>　②Safariで適当なページを「ブックマークに追加」　③そのブックマークを「編集」して、<span class="key">URL欄を全部消してコピーしたコードを貼り付け</span>。</p></li>
-  <li><b class="t"><a href="https://pawafuru-connect.konami.net/characters" target="_blank" rel="noopener">パワフルコネクトのイベキャラ一覧</a> を開いて、作ったブックマークを押す</b><p>画面の下に「デッキシミュ 取り込み」のパネルが出ます。</p></li>
-  <li><b class="t"><span class="ui">全キャラを取り込む</span> を押して待つ</b><p><span class="key">約15分。画面は開いたまま</span>にしてください（スマホは画面を消さない）。</p></li>
-  <li><b class="t">アプリに送る</b>
-    <p><span class="ui">アプリに送る</span> を押すだけ。アプリが開いて自動で保存されます。<br>うまくいかないときは <span class="ui">コピーして貼り付け</span> → アプリの <span class="ui">データ</span> → 枠に貼り付けて <span class="ui">貼り付けて取り込む</span>。</p></li>
-</ol>
-
-<!-- ======================= D ======================= -->
-<h2 id="d">3．デッキを作る</h2>
-<div class="meta"><span>全3ステップ</span><span>約5分</span></div>
-<ol class="steps">
-  <li><b class="t"><span class="ui">手持ち</span> タブで凸数を登録</b><p><span class="ui">＋</span> を押すと「0凸」→ 押すごとに1凸ずつ上がります（最大10凸）。<span class="ui">−</span> で下げ、0凸から下げると「未所持」。</p></li>
-  <li><b class="t"><span class="ui">シミュ</span> タブで条件を選ぶ</b><p>シナリオ・ジョブ・属性・特化モードを選びます。欲しいスキルがあれば追加（<span class="ui">優先</span>＝加点／<span class="ui">必須</span>＝取れないデッキを外す）。</p></li>
-  <li><b class="t"><span class="ui">デッキを探す</span> を押す</b><p>点数の高い順に並びます。<span class="ui">内訳</span> で理由が見られ、<span class="ui">保存</span> でプリセット（5枠）に保存できます。</p></li>
-</ol>
-<table>
-  <tr><th>もっと使う</th><th>やり方</th></tr>
-  <tr><td>比べる</td><td>保存したデッキが「プリセットの比較」に並びます。<b>今の条件でそろえて</b> にすると同じ条件で比較。</td></tr>
-  <tr><td>入れ替える</td><td>結果の <b>組み替え</b> → 枠の <b>入替</b> を押すと、誰を入れると何点上がるかが出ます。押すとそのまま入れ替わります。</td></tr>
-  <tr><td>点数の決まり方を変える</td><td><b>評価の細かい設定（全係数）</b> で全部変えられます。変えた所には印、<b>↺</b> で元に戻ります。</td></tr>
-  <tr><td>アクセを使う</td><td><b>アクセ</b> タブで持っているものを登録して「使う」にすると、12枠に自動で割り当てます。</td></tr>
-</table>
-
-<hr>
-
-<!-- ======================= E ======================= -->
-<h2 id="e">4．新キャラが出たら（2週間ごと）</h2>
+<h2 id="s1">1．開く・パスワード</h2>
 <div class="meta"><span>全3ステップ</span><span>約1分</span></div>
 <ol class="steps">
-  <li><b class="t">パワフルコネクトのイベキャラ一覧を開いて、ブックマークを押す</b></li>
-  <li><b class="t"><span class="ui">新キャラだけ取り込む</span> を押す</b><p>新キャラ2人なら数十秒。</p></li>
-  <li><b class="t"><span class="ui">アプリに送る</span></b></li>
+  <li><b class="t">URLを開く</b><p><b>パソコン：</b>Chromeで開く。<b>iPhone：</b><span class="key">Safari</span> で開く（LINEやDiscordの中で開いたら「Safariで開く」）。Androidは Chrome。</p></li>
+  <li><b class="t">パスワードを入れて <span class="ui">開く</span></b><p>パスワードは<span class="key">配った人に聞いてください</span>。「このブラウザで覚えておく」にチェックしておけば、次からは聞かれません。</p></li>
+  <li><b class="t">スマホは 共有ボタン → <span class="ui">ホーム画面に追加</span></b><p>アイコンができます。<span class="key">次からはアイコンから開いてください。</span>（Androidは「︙」→「アプリをインストール」）</p></li>
+</ol>
+<div class="box note"><b>大事：</b>データは<b>その端末のブラウザの中だけ</b>に保存されます（ほかの人には見えません）。iPhoneはSafariのタブで開くだけだと、しばらく使わないうちにデータが消えることがあるので、<b>ホーム画面のアイコンから使ってください。</b></div>
+
+<h2 id="s2">2．使う人を決める<small>1台を何人かで使うとき</small></h2>
+<div class="meta"><span>全2ステップ</span><span>約1分</span></div>
+<ol class="steps">
+  <li><b class="t">右上の名前（最初は「メイン」）を押す</b><p>「だれが使う？」の画面が出ます。<span class="key">人数の上限はありません。</span></p></li>
+  <li><b class="t"><span class="ui">＋ 新しい人を追加</span> → 名前（とパスワード）を入れる</b><p>パスワードは入れなくても使えます。入れると、その人を開くときに聞かれます。</p></li>
+</ol>
+<table>
+  <tr><th>人ごとに分かれるもの</th><td>手持ち・凸、アクセ、プリセット、評価の細かい設定</td></tr>
+  <tr><th>全員で共通のもの</th><td>キャラのデータ（顔の画像も）、シナリオ・ジョブの設定</td></tr>
+</table>
+<div class="box info">自分のスマホで1人で使うなら、このステップは飛ばしてOKです。</div>
+
+<h2 id="s3" class="pb">3．キャラのデータを入れる<small>最初の1回だけ</small></h2>
+<div class="meta"><span>全4ステップ</span><span>約20分（ほとんど待ち時間）</span></div>
+<div class="box info"><b>近道：</b>仲間がすでに取り込んでいたら、その人に<span class="ui">データ</span>→<span class="ui">キャラのデータだけ渡す</span>の<span class="ui">コピー</span>をしてもらい、送ってもらった文字を<span class="ui">データ</span>→<span class="ui">貼り付けて取り込む</span>に貼るだけで終わります。</div>
+<ol class="steps">
+  <li><b class="t">取り込み用のブックマークを作る</b>
+    <p><b>パソコン：</b>アプリの <span class="ui">データ</span> タブの <span class="ui">デッキシミュに取り込む</span> ボタンを、ブックマークバーへドラッグ。</p>
+    <p><b>iPhone：</b>①<span class="ui">データ</span> → <span class="ui">コードをコピー</span>　②Safariで適当なページを「ブックマークに追加」　③そのブックマークを「編集」して、<span class="key">URL欄を全部消してコピーしたコードを貼り付け</span>。</p></li>
+  <li><b class="t"><a href="https://pawafuru-connect.konami.net/characters">パワフルコネクトのイベキャラ一覧</a> を開いて、ブックマークを押す</b><p>画面の下に「デッキシミュ 取り込み」のパネルが出ます。</p></li>
+  <li><b class="t"><span class="ui">全キャラを取り込む</span> を押して待つ</b><p><span class="key">約15分。画面は開いたまま</span>にしてください。スクショ読み取り用の<b>顔の画像</b>も一緒に入ります。</p></li>
+  <li><b class="t"><span class="ui">アプリに送る</span></b><p>アプリが開いて、自動で保存されます。うまくいかないときは <span class="ui">コピーして貼り付け</span> → アプリの <span class="ui">データ</span> → <span class="ui">貼り付けて取り込む</span>。</p></li>
 </ol>
 
-<!-- ======================= 困ったとき ======================= -->
+<h2 id="s4">4．手持ちと凸を入れる</h2>
+<h3 style="margin:10px 0 0;color:var(--acc)">おすすめ：スクショから反映</h3>
+<div class="meta"><span>全4ステップ</span><span>約3分</span></div>
+<ol class="steps">
+  <li><b class="t">パワアドで「イベキャラ」→「イベキャラBOX」を開いてスクショ</b><p>下にスクロールしながら、全部のキャラが写るまで何枚か撮ります（重なってもOK）。</p></li>
+  <li><b class="t">アプリの <span class="ui">手持ち</span> → <span class="ui">スクショから反映</span> → <span class="ui">スクショを選ぶ</span></b><p>何枚でもまとめて選べます。顔でキャラを、右上の「+数字」で凸を読み取ります（<span class="key">虹色の星は10凸</span>、何もなければ0凸）。</p></li>
+  <li><b class="t">左のスクショと右の顔を見比べる</b><p><span class="key">黄色の枠は自信がないもの</span>です。違っていたら、下の候補の顔を押すか「ほかから選ぶ」で直します。凸も0〜10を押して直せます。</p></li>
+  <li><b class="t"><span class="ui">◯人の凸を反映する</span></b><p>「スクショに写っていない所持キャラ」を「未所持にする」にすると、写っていないキャラは未所持になります。</p></li>
+</ol>
+<div class="box note"><b>見分けの正確さ：</b>凸の読み取りはほぼ正確です。顔は<b>10人に7人くらい</b>が自動で当たります（公式サイトの絵とゲームの顔アイコンで、ポーズや表情が違うキャラは間違えやすいです）。必ず見比べてから反映してください。</div>
+<h3 style="margin:16px 0 0;color:var(--acc)">手で入れる：まとめて入力</h3>
+<p style="font-size:14px;color:var(--mut);margin:4px 0">手持ちタブの <span class="ui">まとめて入力</span> を押すと、各キャラに「未・0〜10」のボタンが出ます。押した凸にすぐ保存されます。</p>
+
+<h2 id="s5" class="pb">5．デッキを作る</h2>
+<div class="meta"><span>全3ステップ</span><span>約2分</span></div>
+<ol class="steps">
+  <li><b class="t"><span class="ui">シミュ</span> タブで条件を選ぶ</b><p>シナリオ・ジョブ・属性・特化モード。欲しいスキルがあれば追加（<span class="ui">優先</span>＝加点／<span class="ui">必須</span>＝取れないデッキを外す）。</p></li>
+  <li><b class="t"><span class="ui">デッキを探す</span></b><p>点数の高い順に並びます。<span class="ui">内訳</span>で理由、<span class="ui">組み替え</span>で入れ替えたときの点が見られます。</p></li>
+  <li><b class="t"><span class="ui">保存</span> でプリセット（5枠）へ</b><p>保存したデッキは「プリセットの比較」に並びます。</p></li>
+</ol>
+
+<h2 id="s6">6．新キャラ・新シナリオが来たら</h2>
+<table>
+  <tr><th>新キャラ（2週間ごと）</th><td>イベキャラ一覧でブックマーク → <b>新キャラだけ取り込む</b> → <b>アプリに送る</b>（数十秒）。取り込んだ人は「キャラのデータだけ渡す」で仲間にも配れます。</td></tr>
+  <tr><th>新シナリオ</th><td><b>シミュ</b> → <b>シナリオの追加・編集</b> → <b>新しいシナリオを追加</b>。名前・育成できるジョブ・特効キャラ・強いボーナスの倍率を入れて保存。新しいジョブも追加できます。</td></tr>
+  <tr><th>シナリオを仲間に配る</th><td>シナリオの追加・編集 → <b>共有</b> → <b>コピー</b>。受け取った人は同じ画面の「取り込む」に貼るだけ。</td></tr>
+</table>
+
 <h2 id="q">困ったとき</h2>
 <table>
   <tr><th>こんなとき</th><th>こうする</th></tr>
+  <tr><td>パスワードを忘れた</td><td>サイトのパスワードは、配った人に聞いてください。人ごとのパスワードは元に戻せません（その人を削除して作り直せます）。</td></tr>
+  <tr><td>スクショで「カードが見つからない」</td><td>「イベキャラBOX」の画面を、切り取らずにそのまま撮ったスクショを選ぶ。</td></tr>
+  <tr><td>スクショで見分けられないキャラがいる</td><td>公式サイトでブックマーク → <b>顔の画像だけ取り込む</b>（1分ほど）。</td></tr>
   <tr><td>「アプリに送る」で何も起きない</td><td><b>コピーして貼り付け</b> を使う。</td></tr>
-  <tr><td>取り込みで「失敗」が出た</td><td>もう一度 <b>新キャラだけ取り込む</b>。足りない分だけ取り込みます。</td></tr>
-  <tr><td>何度やっても読み取れない</td><td>公式サイトの作りが変わった可能性があります。そうたに連絡してください。</td></tr>
+  <tr><td>機種変更・別の端末でも使いたい</td><td>前の端末で <b>データ → 今の人のバックアップ → コピー</b>、新しい端末で開いて <b>データ → 貼り付けて取り込む</b>。</td></tr>
   <tr><td>データが消えた</td><td><b>バックアップを貼り付け</b> て戻す。月1回くらいバックアップを取っておくと安心です。</td></tr>
-  <tr><td>キャラの画像が出ない</td><td>名前の頭文字が出るだけで、動作には影響ありません。</td></tr>
-  <tr><td>機種変更・別の端末でも使いたい</td><td>前の端末で <b>データ → バックアップ → コピー</b>、新しい端末で開いて <b>データ → 貼り付けて取り込む</b>。</td></tr>
-  <tr><td>ホーム画面のウィジェットに置きたい</td><td>ウェブアプリなのでウィジェットにはできません。<b>アイコンとして置く</b> 形になります。</td></tr>
 </table>
 
-<div class="box note"><b>ご注意：</b>キャラのデータの権利は KONAMI にあります。データの再配布はしないでください（バックアップを知り合いに渡す程度の、個人の範囲で使ってください）。点数は攻略情報をもとにした<b>目安</b>で、ゲーム内の計算式そのものではありません。</div>
+<div class="box note"><b>ご注意：</b>キャラのデータ・画像の権利は KONAMI にあります。データの再配布はしないでください（仲間うちで渡す程度の、個人の範囲で使ってください）。点数は攻略情報をもとにした<b>目安</b>で、ゲーム内の計算式そのものではありません。</div>
 
 <footer>制作：そうた</footer>
 </main>
